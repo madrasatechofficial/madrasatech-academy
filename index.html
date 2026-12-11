@@ -676,6 +676,12 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     @keyframes bpsk{to{background-position:-200% 0}}
     .lm-close{display:none;margin:-6px 0 8px;background:none;border:0;color:var(--muted,#888);font:600 13px Poppins,Arial,sans-serif;cursor:pointer;padding:6px 0}
     body.beranda-on .lm-close{display:inline-flex}
+    /* V3.18: tombol mata di kolom PIN/sandi */
+    .mata-wrap{position:relative;display:block}
+    .mata-wrap > input{width:100%;padding-right:46px !important;box-sizing:border-box}
+    .mata-btn{position:absolute;right:4px;top:0;height:100%;max-height:52px;width:42px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:#6b7f74;padding:0}
+    .mata-btn:hover{color:#0b6b3d}
+    .mata-btn svg{width:22px;height:22px}
     #loginModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px); z-index:10002; align-items:center; justify-content:center; padding:20px; }
     #loginModal .login-card { width:100%; max-width:420px; background:#0c2014; border:1px solid #28553a; border-radius:16px; padding:24px; box-shadow:0 12px 32px rgba(0,0,0,0.6); }
     #loginModal h3 { margin:0 0 4px; font-size:20px; }
@@ -1452,6 +1458,35 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
           <span>TikTok &amp; IG @madrasatech.official · WA Admin 0857-1935-7948</span>
         </div></footer>`;
     }
+
+    // V3.18: tombol mata (tampilkan/sembunyikan) otomatis di semua kolom PIN/sandi
+    const SVG_MATA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const SVG_MATA_TUTUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg>';
+    function pasangMata() {
+      document.querySelectorAll('input[type="password"]:not([data-mata])').forEach(inp => {
+        inp.setAttribute('data-mata', '1');
+        const wrap = document.createElement('span');
+        wrap.className = 'mata-wrap';
+        wrap.style.marginBottom = getComputedStyle(inp).marginBottom;
+        inp.style.marginBottom = '0';
+        inp.parentNode.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'mata-btn';
+        b.setAttribute('aria-label', 'Tampilkan PIN'); b.innerHTML = SVG_MATA;
+        b.addEventListener('click', () => {
+          const lihat = inp.type === 'password';
+          inp.type = lihat ? 'text' : 'password';
+          b.innerHTML = lihat ? SVG_MATA_TUTUP : SVG_MATA;
+          b.setAttribute('aria-label', lihat ? 'Sembunyikan PIN' : 'Tampilkan PIN');
+        });
+        wrap.appendChild(b);
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      pasangMata();
+      try { new MutationObserver(() => pasangMata()).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    });
 
     // V3.16: dipakai login email/PIN dan login Google
     function terimaHasilLogin(res, email) {
