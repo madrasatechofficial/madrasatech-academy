@@ -9,7 +9,7 @@ window.MT_CONFIG = {
 
   // 2. Client ID Google untuk tombol "Masuk dengan Google".
   //    Boleh dikosongkan dulu ('') — tombol Google tidak tampil, login email & PIN tetap jalan.
-  GOOGLE_CLIENT_ID: ''
+  GOOGLE_CLIENT_ID: '428651332304-cdvm2lbmvgfh3lr196bobiss9pmpsqn9.apps.googleusercontent.com'
 };
 if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(window.MT_CONFIG.API_URL)) {
   window.MT_CONFIG.API_URL = '';
