@@ -688,6 +688,15 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     #loginModal h3 { margin:0 0 4px; font-size:20px; }
     @media (max-width:600px){ #loginModal{ padding:10px 8px 40px; } #loginModal .login-card{ padding:18px 16px; } }
     #rgKodeInfo{ margin:0 0 6px; font-size:13px; line-height:1.5; }
+    .lib-img[style*="background-image"], .sc-img[style*="background-image"]{background-size:cover !important;background-position:center top !important}
+    .kur-banner{background:#ecfdf5;border:1px solid #a7f3d0;color:#064e3b;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+    .kur-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.kur-head h3{margin:0;font-size:18px}.kur-head span{font-size:12px;color:var(--muted)}
+    .kur-step{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#065f46;background:#d1fae5;border-radius:99px;padding:3px 10px;margin-bottom:6px}.kur-step.opsi{color:#475569;background:#e2e8f0}
+    .kur-zoom{font-size:12px;font-weight:600;color:#1d4ed8;margin-top:6px}
+    .card.course.kur-utama{border:1.5px solid #6ee7b7}.card.course.kur-next{box-shadow:0 0 0 3px rgba(16,185,129,.35)}
+    .kur-opt{margin-top:18px;border:1px dashed #cbd5e1;border-radius:14px;padding:12px 14px;background:rgba(148,163,184,.06)}
+    .kur-opt summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.kur-opt summary::-webkit-details-marker{display:none}.kur-opt summary span{font-weight:800;font-size:16px}.kur-opt summary small{color:var(--muted);font-size:12px}
+    .kur-fase{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 8px}
     .bp-kode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fef9c3;border:2px dashed #ca8a04;color:#713f12;border-radius:14px;padding:12px 14px;margin:16px 0 4px;font-size:14px;line-height:1.45}
     .bp-kode b{color:#422006}
     #loginModal p.sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
@@ -2048,17 +2057,36 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     }
 
     // Komponen Kartu Modul
-    function renderCourseCard(mod) {
+    // V3.23: kurikulum dipisah — Jalur Utama (Metode 1-3, wajib & berurutan) vs Modul Pendalaman 0-12 (opsional)
+    function isMetode(m) { return /^mt\d/i.test(String(m.id)) || /^METODE/i.test(String(m.title)); }
+    const METODE_INFO = { mt1: { n: 1, zoom: 'Zoom 1 • Sab, 26 Des' }, mt2: { n: 2, zoom: 'Zoom 2 • Sab, 2 Jan' }, mt3: { n: 3, zoom: 'Zoom 3 • Sab, 9 Jan' } };
+    function modAktif() { return APP_DATA.modules.filter(m => String(m.active) !== 'false'); }
+    function modMetode() { return modAktif().filter(isMetode).sort((a, b) => String(a.id).localeCompare(String(b.id), 'id', { numeric: true })); }
+    function modPendalaman() { return modAktif().filter(m => !isMetode(m)).sort((a, b) => Number(a.order) - Number(b.order)); }
+    function modulUrut() { return modMetode().concat(modPendalaman()); }
+    function progresModul(m) {
+      const ls = APP_DATA.lessons.filter(l => l.moduleId === m.id);
+      const done = ls.filter(l => isLessonDone(l.id)).length;
+      return { total: ls.length, done: done, pc: ls.length ? Math.round(done / ls.length * 100) : 0 };
+    }
+    function metodeBerikutnya() { return modMetode().find(m => progresModul(m).pc < 100); }
+
+    function renderCourseCard(mod, opsi) {
+      opsi = opsi || {};
       const modLessons = APP_DATA.lessons.filter(l => l.moduleId === mod.id);
       const completed = modLessons.filter(l => isLessonDone(l.id)).length;
       const pc = modLessons.length ? Math.round((completed / modLessons.length) * 100) : 0;
+      const info = METODE_INFO[mod.id] || {};
 
       return `
-        <div class="card course">
+        <div class="card course ${opsi.utama ? 'kur-utama' : ''} ${opsi.next ? 'kur-next' : ''}">
           <div>
+            ${opsi.utama ? `<div class="kur-step">LANGKAH ${info.n || ''} • WAJIB${opsi.next ? ' • ▶ MULAI DI SINI' : ''}</div>` : ''}
+            ${opsi.pendalaman ? '<div class="kur-step opsi">OPSIONAL • PENDALAMAN</div>' : ''}
             <span class="badge">${escapeHtml(mod.phase || 'Modul')}</span>
             <h3 style="margin-top: 8px;">${escapeHtml(mod.title)}</h3>
             <p>${escapeHtml(mod.subtitle || 'Materi dan latihan terstruktur.')}</p>
+            ${info.zoom ? `<div class="kur-zoom">📹 ${info.zoom} • 19.45 WIB</div>` : ''}
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:4px;">
@@ -2080,14 +2108,43 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
         ${viewModulesMobile()}
         <div class="d-only">
         <div class="section-title">
-          <h2>Kurikulum Lengkap MadrasaTech Academy</h2>
+          <h2>Kurikulum MadrasaTech Academy</h2>
           <small>${completedLessonsCount()} dari ${totalLessons()} materi selesai</small>
         </div>
-        <div class="course-grid">
-          ${APP_DATA.modules.map(m => renderCourseCard(m)).join('')}
-        </div>
+        ${viewKurikulumIsi(false)}
         </div>
       `;
+    }
+    function viewKurikulumIsi(hp) {
+      const utama = modMetode(), dalam = modPendalaman(), next = metodeBerikutnya();
+      const fase = [...new Set(dalam.map(m => m.phase || 'Lainnya'))];
+      const kartuHp = (m, i, opsi) => {
+        const p = progresModul(m), info = METODE_INFO[m.id] || {};
+        return `
+          <div class="m-class" onclick="openModuleDetail('${m.id}')">
+            <div class="m-cover" style="background:${M_COLORS[i % M_COLORS.length]};">${opsi.utama ? (info.n || '🎯') : M_COVER_EMOJI[i % M_COVER_EMOJI.length]}<span class="ph">${opsi.utama ? 'LANGKAH ' + (info.n || '') : escapeHtml(m.phase || 'Modul')}</span></div>
+            <div class="b">
+              <h4 style="min-height:0;">${escapeHtml(m.title)}</h4>
+              ${info.zoom ? `<div class="kur-zoom" style="margin:0 0 6px;">📹 ${info.zoom}</div>` : ''}
+              <div class="progress-bar-bg" style="margin:0 0 8px;"><div class="progress-bar-fill" style="width:${p.pc}%;"></div></div>
+              <div class="meta"><span>▶ ${p.total} Materi • ${p.pc}%</span><span class="m-aktif">${p.pc === 100 ? 'Selesai' : opsi.next ? 'Mulai di sini' : opsi.utama ? 'Wajib' : 'Opsional'}</span></div>
+            </div>
+          </div>`;
+      };
+      const grid = (list, opsi) => hp
+        ? `<div class="m-vlist">${list.map((m, i) => kartuHp(m, i, Object.assign({ next: opsi.utama && next && next.id === m.id }, opsi))).join('')}</div>`
+        : `<div class="course-grid">${list.map(m => renderCourseCard(m, Object.assign({ next: opsi.utama && next && next.id === m.id }, opsi))).join('')}</div>`;
+      return `
+        <div class="kur-banner">🧭 <b>Urutan belajar:</b> ① Metode 1 → ② Metode 2 → ③ Metode 3 (masing-masing didampingi 1× Zoom).
+          Modul 0–12 adalah <b>bacaan pendalaman</b>: boleh dibuka kapan saja, paling pas setelah Metode 1 selesai.</div>
+        ${utama.length ? `
+          <div class="kur-head"><h3>🎯 Jalur Utama Bootcamp</h3><span>Wajib • berurutan • ${utama.length} metode</span></div>
+          ${grid(utama, { utama: true })}` : ''}
+        ${dalam.length ? `
+          <details class="kur-opt" ${utama.length ? '' : 'open'}>
+            <summary><span>📚 Modul Pendalaman 0–12</span><small>Opsional • ${dalam.length} modul teori, otomasi & bisnis — ketuk untuk membuka</small></summary>
+            ${fase.map(f => `<div class="kur-fase">${escapeHtml(f)}</div>${grid(dalam.filter(m => (m.phase || 'Lainnya') === f), { pendalaman: true })}`).join('')}
+          </details>` : ''}`;
     }
 
     // Rincian Materi dalam Satu Modul
@@ -4259,7 +4316,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     // Urutan materi: modul lalu nomor urut
     function sortedLessons() {
       const modOrder = {};
-      APP_DATA.modules.forEach((m, i) => { modOrder[m.id] = i; });
+      modulUrut().forEach((m, i) => { modOrder[m.id] = i; });
       return APP_DATA.lessons.slice().sort((a, b) =>
         ((modOrder[a.moduleId] ?? 999) - (modOrder[b.moduleId] ?? 999)) || (Number(a.order) - Number(b.order)));
     }
@@ -4366,8 +4423,9 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
             <div><small>Total Kelas Terdaftar</small><strong>${mods.length} Kelas</strong></div>
             <div style="align-self:center;"><span style="background:rgba(255,255,255,.22); color:#fff; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px;">🎓 Aktif</span></div>
           </div>
-          <div class="m-sec"><h3><span class="sq">📚</span>Daftar Kelas</h3><small style="color:var(--muted); font-size:11px;">${completedLessonsCount()}/${APP_DATA.lessons.length} materi selesai</small></div>
-          <div class="m-vlist">${mods.map((m, i) => {
+          <div class="m-sec"><h3><span class="sq">📚</span>Kurikulum</h3><small style="color:var(--muted); font-size:11px;">${completedLessonsCount()}/${APP_DATA.lessons.length} materi selesai</small></div>
+          ${viewKurikulumIsi(true)}
+          <div style="display:none;">${mods.map((m, i) => {
             const ls = APP_DATA.lessons.filter(l => l.moduleId === m.id);
             const done = ls.filter(l => isLessonDone(l.id)).length;
             const pc = ls.length ? Math.round(done / ls.length * 100) : 0;
@@ -4387,7 +4445,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     function viewPending() {
       const all = sortedLessons();
       const pending = all.filter(l => !isLessonDone(l.id));
-      const mods = APP_DATA.modules.filter(m => pending.some(l => l.moduleId === m.id));
+      const mods = modulUrut().filter(m => pending.some(l => l.moduleId === m.id));
       return `
         <div class="section-title"><h2>📌 Materi Belum Dipelajari</h2><small>Ketuk ▶ untuk mulai belajar</small></div>
         <div class="m-summary">
