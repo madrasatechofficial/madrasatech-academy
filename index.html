@@ -1524,6 +1524,9 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
           google.accounts.id.initialize({ client_id: cfg.GOOGLE_CLIENT_ID, callback: handleGoogleCredential, ux_mode: 'popup' });
           google.accounts.id.renderButton($('#googleBtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'id', width: 280 });
           $('#googleLoginWrap').style.display = 'block';
+          // V3.21: tombol "Daftar dengan Google" di form daftar (isi nama & email otomatis)
+          const bd = $('#googleBtnDaftar');
+          if (bd) { google.accounts.id.renderButton(bd, { theme: 'outline', size: 'large', text: 'signup_with', shape: 'pill', locale: 'id', width: 280 }); $('#googleDaftarWrap').style.display = 'block'; }
         } catch (e) {}
       };
       if (window.google && google.accounts && google.accounts.id) { mulai(); return; }
@@ -1533,11 +1536,39 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       document.head.appendChild(sc);
     }
     function handleGoogleCredential(resp) {
+      const modeDaftar = $('#registerView') && $('#registerView').style.display === 'block';
+      if (modeDaftar) {
+        rgErr('');
+        const gi = $('#rgGoogleInfo'); gi.textContent = 'Memeriksa akun Google...'; gi.style.display = 'block';
+        apiCall('loginWithGoogle', resp && resp.credential)
+          .then(res => { if (res && res.notRegistered) isiDariGoogle(res); else { gi.style.display = 'none'; terimaHasilLogin(res, res && res.email); } })
+          .catch(err => { gi.style.display = 'none'; rgErr(err.message || 'Akun Google gagal dibaca. Silakan isi manual.'); });
+        return;
+      }
       showLoginModal('');
       const eb = $('#loginError'); if (eb) { eb.style.display = 'block'; eb.textContent = 'Memeriksa akun Google...'; }
       apiCall('loginWithGoogle', resp && resp.credential)
-        .then(res => terimaHasilLogin(res, res && res.email))
+        .then(res => { if (res && res.notRegistered && res.dariGoogle) isiDariGoogle(res); else terimaHasilLogin(res, res && res.email); })
         .catch(err => showLoginModal(err.message || 'Login Google gagal.'));
+    }
+
+    // V3.21: email Google belum terdaftar -> buka form daftar, nama & email terisi otomatis
+    function isiDariGoogle(res) {
+      if ($('#registerView').style.display !== 'block') toggleRegister(true);
+      else rgGo(1, true);
+      const em = $('#regEmail');
+      em.value = res.email || ''; em.readOnly = true; em.style.background = '#f0fdf4';
+      if (res.googleNama && !$('#regName').value.trim()) $('#regName').value = res.googleNama;
+      const gi = $('#rgGoogleInfo');
+      gi.innerHTML = '✅ Terhubung dengan Google: <b>' + escapeHtml(res.email || '') + '</b><br>Lengkapi profesi, nomor WA, dan buat PIN, lalu tekan <b>Lanjut →</b>. Setelah terdaftar, Anda bisa masuk cukup dengan tombol Google. <a href="#" onclick="event.preventDefault(); lepasGoogleDaftar();">Pakai email lain</a>';
+      gi.style.display = 'block';
+      const w = $('#googleDaftarWrap'); if (w) w.style.display = 'none';
+      if (!layarSentuh()) setTimeout(() => $('#regProf').focus(), 50);
+    }
+    function lepasGoogleDaftar() {
+      const em = $('#regEmail'); em.readOnly = false; em.style.background = ''; em.value = '';
+      $('#rgGoogleInfo').style.display = 'none';
+      const w = $('#googleDaftarWrap'); if (w && window.google && google.accounts) w.style.display = 'block';
     }
 
     // V3.1: Tukar tampilan Masuk <-> Daftar (form 2 langkah)
@@ -1635,6 +1666,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
             CURRENT_USER = res.user;
             const prev = RG_PREVIEW;
             ['#regCode', '#regName', '#regProf', '#regEmail', '#regWa', '#regPass', '#regPass2'].forEach(id => { $(id).value = ''; });
+            lepasGoogleDaftar();
             $('#rgPreview').innerHTML = '';
             toggleRegister(false);
             hideLoginModal();
@@ -5468,6 +5500,12 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
         <div class="rg-steps"><span id="rgS1" class="on"><b>1</b> Data Diri</span><span id="rgS2"><b>2</b> Kode Akses</span></div>
         <div id="rgStep1">
           <div id="rgKodeInfo" class="rg-box ok" style="display:none;"></div>
+          <div id="googleDaftarWrap" style="display:none; margin:4px 0 6px;">
+            <div id="googleBtnDaftar" style="display:flex; justify-content:center; min-height:44px;"></div>
+            <div style="text-align:center; font-size:12px; color:var(--muted); margin-top:6px;">Nama &amp; email terisi otomatis dari akun Google Anda</div>
+            <div style="display:flex; align-items:center; gap:10px; margin-top:10px; color:var(--muted); font-size:12px;"><span style="flex:1; height:1px; background:currentColor; opacity:.3;"></span>atau isi manual<span style="flex:1; height:1px; background:currentColor; opacity:.3;"></span></div>
+          </div>
+          <div id="rgGoogleInfo" class="rg-box ok" style="display:none;"></div>
           <label for="regName">Nama Lengkap * <small>(dipakai di sertifikat)</small></label>
           <input type="text" id="regName" placeholder="Contoh: Ahmad Fauzi, S.Pd">
           <label for="regProf">Profesi *</label>
