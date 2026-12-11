@@ -3535,6 +3535,8 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
                     <td>
                       <span class="badge" style="background:${b.status === 'open' ? '#14532d' : '#5c1d1d'}; color:#fff;">${b.status === 'open' ? 'Dibuka' : 'Ditutup'}</span>
                       <button class="btn secondary small" style="margin-left:6px;" onclick="handleToggleBatch('${escapeHtml(b.id)}')">${b.status === 'open' ? 'Tutup' : 'Buka'}</button>
+                      <button class="btn secondary small" style="margin-left:6px;" onclick="bukaEditAngkatan('${escapeHtml(b.id)}')">✏️ Ubah</button>
+                      ${Number(b.filled) === 0 ? `<button class="btn secondary small" style="margin-left:6px;" onclick="hapusAngkatan('${escapeHtml(b.id)}')" aria-label="Hapus angkatan">🗑️</button>` : ''}
                     </td>
                   </tr>`).join('') : '<tr><td colspan="5" class="empty-state">Belum ada angkatan.</td></tr>'}
               </tbody>
@@ -4009,6 +4011,48 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       const name = ($('#batchName').value || '').trim();
       if (!name) { showToast('Nama angkatan wajib diisi.', true); return; }
       apiCallAuth('saveBatch', { name, startDate: $('#batchStart').value, quota: $('#batchQuota').value || 0, status: 'open' })
+        .then(res => reloadAcademy(res.message))
+        .catch(err => showToast(err.message, true));
+    }
+
+    // V3.19: ubah & hapus angkatan
+    function bukaEditAngkatan(batchId) {
+      const b = (ACADEMY_DATA.batches || []).find(x => String(x.id) === String(batchId));
+      if (!b) return;
+      let box = $('#batchModal');
+      if (!box) { box = document.createElement('div'); box.id = 'batchModal'; document.body.appendChild(box); }
+      box.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:9998; display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:40px 12px;';
+      box.innerHTML = `
+        <div class="card" style="width:100%; max-width:480px; margin:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0;">✏️ Ubah Angkatan</h3><button class="btn secondary small" onclick="tutupEditAngkatan()" aria-label="Tutup">✕</button></div>
+          <label style="font-size:12px; color:var(--muted); display:block; margin-top:12px;">Nama angkatan</label>
+          <input type="text" id="ebName" maxlength="80" value="${escapeHtml(b.name)}">
+          <label style="font-size:12px; color:var(--muted); display:block; margin-top:10px;">Tanggal mulai</label>
+          <input type="date" id="ebStart" value="${escapeHtml(b.startDate ? String(b.startDate).substring(0, 10) : '')}">
+          <label style="font-size:12px; color:var(--muted); display:block; margin-top:10px;">Kuota (0 = tanpa batas) · terisi ${Number(b.filled) || 0} peserta</label>
+          <input type="number" id="ebQuota" min="0" value="${Number(b.quota) || 0}">
+          <label style="font-size:12px; color:var(--muted); display:block; margin-top:10px;">Pendaftaran</label>
+          <select id="ebStatus"><option value="open" ${b.status === 'open' ? 'selected' : ''}>Dibuka</option><option value="closed" ${b.status !== 'open' ? 'selected' : ''}>Ditutup</option></select>
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+            <button class="btn secondary" onclick="tutupEditAngkatan()">Batal</button>
+            <button class="btn" id="ebSimpan" onclick="simpanEditAngkatan('${escapeHtml(b.id)}')">💾 Simpan</button>
+          </div>
+        </div>`;
+    }
+    function tutupEditAngkatan() { const b = $('#batchModal'); if (b) b.remove(); }
+    function simpanEditAngkatan(id) {
+      const name = ($('#ebName').value || '').trim();
+      if (!name) { showToast('Nama angkatan wajib diisi.', true); return; }
+      const btn = $('#ebSimpan'); btn.disabled = true; btn.textContent = 'Menyimpan...';
+      apiCallAuth('saveBatch', { id: id, name: name, startDate: $('#ebStart').value, quota: $('#ebQuota').value || 0, status: $('#ebStatus').value })
+        .then(res => { tutupEditAngkatan(); reloadAcademy(res.message); })
+        .catch(err => { btn.disabled = false; btn.textContent = '💾 Simpan'; showToast(err.message, true); });
+    }
+    function hapusAngkatan(id) {
+      const b = (ACADEMY_DATA.batches || []).find(x => String(x.id) === String(id));
+      if (!b) return;
+      if (!confirm('Hapus angkatan "' + b.name + '"? Kode akses yang belum dipakai (' + (b.codesUnused || 0) + ') ikut terhapus. Tindakan ini tidak bisa dibatalkan.')) return;
+      apiCallAuth('deleteBatch', id)
         .then(res => reloadAcademy(res.message))
         .catch(err => showToast(err.message, true));
     }
