@@ -632,6 +632,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     .bp-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;line-height:1.1;min-width:0}
     .bp-logo img{width:38px;height:38px;border-radius:10px;object-fit:cover}
     .bp-logo small{display:block;font-size:10px;letter-spacing:2px;color:#bbf7d0;font-weight:600}
+    @media (max-width:430px){ .bp-logo{font-size:14px;gap:8px} .bp-logo img{width:32px;height:32px} .bp-logo small{display:none} .bp-top .bp-btn.kecil{padding:8px 11px;font-size:13px;min-height:38px} }
     .bp-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;min-height:46px;font:700 15px Poppins,Arial,sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box}
     .bp-btn.kuning{background:#fde047;color:#0a3a23}
     .bp-btn.hijau{background:#0b6b3d;color:#fff}
@@ -682,9 +683,13 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     .mata-btn{position:absolute;right:4px;top:0;height:100%;max-height:52px;width:42px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:#6b7f74;padding:0}
     .mata-btn:hover{color:#0b6b3d}
     .mata-btn svg{width:22px;height:22px}
-    #loginModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px); z-index:10002; align-items:center; justify-content:center; padding:20px; }
-    #loginModal .login-card { width:100%; max-width:420px; background:#0c2014; border:1px solid #28553a; border-radius:16px; padding:24px; box-shadow:0 12px 32px rgba(0,0,0,0.6); }
+    #loginModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px); z-index:10002; align-items:flex-start; justify-content:center; padding:20px; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+    #loginModal .login-card { margin:auto 0; width:100%; max-width:420px; background:#0c2014; border:1px solid #28553a; border-radius:16px; padding:24px; box-shadow:0 12px 32px rgba(0,0,0,0.6); }
     #loginModal h3 { margin:0 0 4px; font-size:20px; }
+    @media (max-width:600px){ #loginModal{ padding:10px 8px 40px; } #loginModal .login-card{ padding:18px 16px; } }
+    #rgKodeInfo{ margin:0 0 6px; font-size:13px; line-height:1.5; }
+    .bp-kode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fef9c3;border:2px dashed #ca8a04;color:#713f12;border-radius:14px;padding:12px 14px;margin:16px 0 4px;font-size:14px;line-height:1.45}
+    .bp-kode b{color:#422006}
     #loginModal p.sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
     #loginModal label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
     #loginModal input { width:100%; box-sizing:border-box; }
@@ -1296,8 +1301,9 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       const errBox = $('#loginError');
       if (msg) { errBox.textContent = msg; errBox.style.display = 'block'; }
       else { errBox.style.display = 'none'; }
-      setTimeout(() => { const el = $('#loginEmail'); if (el) el.focus(); }, 50);
+      if (!layarSentuh()) setTimeout(() => { const el = $('#loginEmail'); if (el) el.focus(); }, 50);
     }
+    function layarSentuh() { try { return window.matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } }
     function hideLoginModal() {
       $('#loginModal').style.display = 'none';
       $('#loginError').style.display = 'none';
@@ -1372,7 +1378,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       return `
         <div class="bp-top"><div class="bp-wrap">
           <div class="bp-logo">${logo ? `<img src="${escapeHtml(logo)}" alt="Logo MadrasaTech">` : ''}<div>Madrasa<span style="color:#86efac">Tech</span> Academy<small>IDE JADI APLIKASI</small></div></div>
-          <button type="button" class="bp-btn kuning kecil" onclick="berandaMasuk()">🔐 Masuk Member</button>
+          <div style="display:flex;gap:6px;"><button type="button" class="bp-btn putih kecil" onclick="berandaDaftar()">📝 Daftar</button><button type="button" class="bp-btn kuning kecil" onclick="berandaMasuk()">🔐 Masuk</button></div>
         </div></div>
 
         <section class="bp-hero"><div class="bp-wrap">
@@ -1384,6 +1390,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
               <button type="button" class="bp-btn kuning" onclick="berandaKe('bpBootcamp')">Lihat Bootcamp →</button>
               <a class="bp-btn garis" href="${escapeHtml(wa)}" target="_blank" rel="noopener">💬 Tanya Admin</a>
             </div>
+            <div class="bp-kode"><div style="flex:1;min-width:180px;">🔑 <b>Sudah bayar &amp; dapat kode akses?</b><br>Daftar sekali saja, setelah itu cukup tekan <b>Masuk</b>.</div><button type="button" class="bp-btn hijau kecil" onclick="berandaDaftar()">Daftar pakai kode →</button></div>
             <ul class="bp-poin"><li>Materi bisa dibuka kapan saja dari HP &amp; laptop</li><li>Bootcamp live via Zoom + rekaman</li><li>Grup diskusi &amp; bimbingan founder</li></ul>
           </div>
           <div class="bp-hero-kartu">
@@ -1544,7 +1551,8 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
         if (emailPrefill) $('#regEmail').value = emailPrefill;
         rgGo(1, true);
       }
-      setTimeout(() => { const el = show ? $('#regName') : $('#loginEmail'); if (el) el.focus(); }, 50);
+      if (!layarSentuh()) setTimeout(() => { const el = show ? $('#regName') : $('#loginEmail'); if (el) el.focus(); }, 50);
+      const lm = $('#loginModal'); if (lm) lm.scrollTop = 0;
     }
     function rgErr(m) { const e = $('#registerError'); e.textContent = m; e.style.display = m ? 'block' : 'none'; }
     function rgGo(step, skipCheck) {
@@ -1567,7 +1575,11 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       $('#rgBack').style.display = step === 2 ? '' : 'none';
       $('#rgNext').style.display = step === 1 ? '' : 'none';
       $('#btnRegister').style.display = step === 2 ? '' : 'none';
-      if (step === 2) setTimeout(() => $('#regCode').focus(), 50);
+      const lm = $('#loginModal'); if (lm) lm.scrollTop = 0;
+      if (step === 2) {
+        if ($('#regCode').value.trim() && !RG_PREVIEW) rgPreviewCode();
+        else if (!layarSentuh()) setTimeout(() => $('#regCode').focus(), 50);
+      }
     }
     let RG_TIMER = null;
     function rgCodeTyped() {
@@ -3956,11 +3968,16 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       const daftar = batches.filter(b => b.status === 'open').map(b => escapeHtml(b.name) + ': ' + codes.filter(c => String(c.batchId) === String(b.id) && c.jalur === 'Gratis').length + '/' + k);
       return daftar.length ? '🎁 Kode jalur Gratis yang sudah dibuat — ' + daftar.join(' · ') : '';
     }
+    // V3.20: link daftar yang sudah membawa kode akses (form daftar langsung terbuka & kode terisi)
+    function linkDenganKode(link, kode) {
+      if (!link || !kode) return link || '';
+      return String(link).split('?')[0].replace(/\/+$/, '') + '/?kode=' + encodeURIComponent(kode);
+    }
     function pesanCfg() { return (ACADEMY_DATA && ACADEMY_DATA.pesan) || {}; }
     function msgUndangan(c) {
       if (!c) return '';
       const p = pesanCfg(), a = infoAngkatan(c.batchId);
-      return isiPesan(p.undangan, { kode: c.code, jalur: jalurLabel(c.jalur), angkatan: a.angkatan, mulai: a.mulai, link: p.link, grup: p.grup });
+      return isiPesan(p.undangan, { kode: c.code, jalur: jalurLabel(c.jalur), angkatan: a.angkatan, mulai: a.mulai, link: linkDenganKode(p.link, c.code), grup: p.grup });
     }
     function msgSambutan(st) {
       const p = pesanCfg(), a = infoAngkatan(st.batchId);
@@ -3975,7 +3992,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
             <small style="color:var(--muted);">Tanda yang bisa dipakai: {nama} {kode} {jalur} {angkatan} {link} {grup} {mulai} {email}</small>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
-            <div><label style="font-size:12px; color:var(--muted);">Link aplikasi (otomatis, boleh diganti)</label><input type="text" id="psLink" value="${escapeHtml(p.link || '')}" placeholder="https:&#47;&#47;script.google.com/macros/s/.../exec"></div>
+            <div><label style="font-size:12px; color:var(--muted);">Link aplikasi (otomatis, boleh diganti)</label><input type="text" id="psLink" value="${escapeHtml(p.link || '')}" placeholder="https:&#47;&#47;madrasatech-academy.madrasatech-official.workers.dev"></div>
             <div><label style="font-size:12px; color:var(--muted);">Link grup WA peserta (opsional)</label><input type="text" id="psGrup" value="${escapeHtml(p.grup || '')}" placeholder="https:&#47;&#47;chat.whatsapp.com/..."></div>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
@@ -5345,6 +5362,19 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     setGreeting();
     fetchInitialData();
     document.addEventListener('DOMContentLoaded', siapkanLoginGoogle);
+    // V3.20: link undangan berisi ?kode=... -> langsung buka form daftar dengan kode terisi
+    const LINK_KODE = (function () {
+      try { const k = String(new URLSearchParams(location.search).get('kode') || '').trim(); return /^[A-Za-z0-9-]{6,30}$/.test(k) ? k.toUpperCase() : ''; } catch (e) { return ''; }
+    })();
+    function bukaLinkKode() {
+      if (!LINK_KODE || SESSION_TOKEN) return;
+      tampilkanBeranda();
+      berandaDaftar();
+      $('#regCode').value = LINK_KODE;
+      const info = $('#rgKodeInfo');
+      if (info) { info.innerHTML = '✅ Kode akses <b>' + escapeHtml(LINK_KODE) + '</b> sudah terisi otomatis. Cukup isi data diri di bawah, lalu tekan <b>Lanjut →</b>.'; info.style.display = 'block'; }
+    }
+    document.addEventListener('DOMContentLoaded', bukaLinkKode);
   </script>
 
   <!-- Modal Tambah / Edit Modul (V2.1) -->
@@ -5437,6 +5467,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
         <h3 style="margin-top:2px;">MadrasaTech Academy</h3>
         <div class="rg-steps"><span id="rgS1" class="on"><b>1</b> Data Diri</span><span id="rgS2"><b>2</b> Kode Akses</span></div>
         <div id="rgStep1">
+          <div id="rgKodeInfo" class="rg-box ok" style="display:none;"></div>
           <label for="regName">Nama Lengkap * <small>(dipakai di sertifikat)</small></label>
           <input type="text" id="regName" placeholder="Contoh: Ahmad Fauzi, S.Pd">
           <label for="regProf">Profesi *</label>
