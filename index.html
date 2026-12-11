@@ -2864,6 +2864,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
 
           <div class="card">
             <h2>Riwayat Transaksi</h2>
+            <div class="sub" style="color:var(--muted); font-size:12px;">🤖 Pendaftaran peserta baru dan invoice klien yang Lunas tercatat otomatis di sini.</div>
             <div style="overflow-x: auto; margin-top: 10px;">
               <table class="data-table">
                 <thead>
@@ -2939,7 +2940,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
             <small>Kelola modul, materi, konten video, dokumen PDF, dan tugas praktik</small>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            ${CURRENT_USER.role === 'admin' ? '<button class="btn small secondary" onclick="handlePasangMetode1()">📦 Pasang Paket METODE 1</button> <button class="btn small secondary" onclick="handlePasangMetode2()">📦 Pasang Paket METODE 2</button> <button class="btn small secondary" onclick="handlePasangMetode3()">📦 Pasang Paket METODE 3</button> <button class="btn small secondary" onclick="handlePasangJadwalBootcamp()">📅 Pasang Jadwal Bootcamp</button>' : ''}
+            ${CURRENT_USER.role === 'admin' ? '<button class="btn small secondary" onclick="handlePasangMetode1()">📦 Pasang Paket METODE 1</button> <button class="btn small secondary" onclick="handlePasangMetode2()">📦 Pasang Paket METODE 2</button> <button class="btn small secondary" onclick="handlePasangMetode3()">📦 Pasang Paket METODE 3</button> <button class="btn small secondary" onclick="handlePasangJadwalBootcamp()">📅 Pasang/Sesuaikan Jadwal Bootcamp</button> <button class="btn small secondary" onclick="handlePasangKonten()">🎁 Pasang Konten Awal (Karya, Library, Skill, Prompt)</button>' : ''}
             <button class="btn small" onclick="openModuleFormModal()">+ Tambah Modul Baru</button>
           </div>
         </div>
@@ -4674,8 +4675,14 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     function handlePasangMetode2() { handlePasangPaket('pasangMetode2', 'METODE 2'); }
     function handlePasangMetode3() { handlePasangPaket('pasangMetode3', 'METODE 3'); }
     function handlePasangJadwalBootcamp() {
-      if (!confirm('Pasang 3 jadwal Bootcamp Zoom (19 Des, 26 Des 2026, 2 Jan 2027 pukul 19.45 WIB)?')) return;
+      if (!confirm('Pasang / sesuaikan 3 jadwal Bootcamp Zoom (26 Des 2026, 2 Jan & 9 Jan 2027 pukul 19.45 WIB)? Tanggal mulai angkatan Bootcamp ikut disesuaikan.')) return;
       apiCallAuth('pasangJadwalBootcamp').then(res => { alert(res.message); refreshDataSilent(); }).catch(err => showToast(err.message, true));
+    }
+    // V3.22: isi Pameran Karya, Library, Bank Skill, dan Master Prompt dari folder Drive "Kumpulan Skill"
+    function handlePasangKonten() {
+      if (!confirm('Pasang konten awal MadrasaTech (aplikasi di Pameran Karya & Library, skill di Bank Skill, master prompt)? Aman diklik ulang, tidak dobel.')) return;
+      showToast('Memasang konten... (bisa sampai 1 menit)');
+      apiCallAuth('pasangKontenMadrasaTech').then(res => { alert(res.message); refreshDataSilent(); }).catch(err => showToast(err.message, true));
     }
     function handlePasangPaket(fn, nama) {
       if (!confirm('Pasang paket ' + nama + '? Modul, episode, dan berkas dari Google Drive akan ditambahkan (tidak dobel).')) return;
@@ -4697,7 +4704,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     function viewAppLib() {
       const all = APP_DATA.appLibrary || [];
       const cats = [...new Set(all.map(x => x.category || 'Lainnya'))];
-      const list = all.filter(x => LIB_FILTER === 'Semua' || (LIB_FILTER === 'Gratis' ? x.price === 0 : LIB_FILTER === 'Berbayar' ? x.price > 0 : x.category === LIB_FILTER));
+      const list = all.filter(x => LIB_FILTER === 'Semua' || (LIB_FILTER === 'Gratis' ? (x.price === 0 && !!x.downloadUrl) : LIB_FILTER === 'Berbayar' ? x.price > 0 : x.category === LIB_FILTER));
       const isAdmin = CURRENT_USER.role === 'admin';
       const ed = LIB_EDIT ? all.find(x => x.id === LIB_EDIT) : null;
       const v = k => escapeHtml(ed ? (k === 'features' ? (ed.features || []).join('\n') : (ed[k] == null ? '' : ed[k])) : '');
@@ -4718,8 +4725,8 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
                 <input id="lbPrice" type="number" min="0" placeholder="Harga (0 = gratis)" value="${v('price')}">
                 <input id="lbOrig" type="number" min="0" placeholder="Harga coret (opsional)" value="${v('originalPrice')}">
               </div>
-              <input id="lbBuy" placeholder="Link beli (lynk.id) — wajib untuk produk berbayar" value="${v('buyUrl')}">
-              <input id="lbDl" placeholder="Link unduh / buat salinan — wajib untuk produk gratis" value="${v('downloadUrl')}">
+              <input id="lbBuy" placeholder="Link beli (lynk.id) untuk produk berbayar, atau link WA pesan untuk produk custom" value="${v('buyUrl')}">
+              <input id="lbDl" placeholder="Link unduh / buat salinan (produk gratis). Kosongkan bila produk dibuat sesuai pesanan" value="${v('downloadUrl')}">
               <div class="form-row">
                 <input id="lbDemo" placeholder="Link demo (opsional)" value="${v('demoUrl')}">
                 <input id="lbImg" placeholder="Link gambar sampul (opsional, boleh Google Drive)" value="${v('imageUrl')}">
@@ -4741,18 +4748,19 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
                 <div class="lib-img" style="${img ? `background-image:url('${escapeHtml(img)}');` : `background:${M_COLORS[i % M_COLORS.length]};`}">
                   ${img ? '' : (LIB_EMOJI[x.category] || '🧩')}
                   ${x.badge ? `<span class="bd">${escapeHtml(x.badge)}</span>` : ''}
-                  ${x.price === 0 ? '<span class="free">GRATIS</span>' : ''}
+                  ${x.price === 0 && dl ? '<span class="free">GRATIS</span>' : ''}
                 </div>
                 <div class="lib-body">
                   <span class="sd-tag" style="align-self:flex-start;">${escapeHtml(x.category || 'Template')}</span>
                   <h4>${escapeHtml(x.title)}</h4>
-                  <div class="lib-price">${x.price === 0 ? '<b>Gratis</b>' : `<b>${rupiah(x.price)}</b>${x.originalPrice > x.price ? `<s>${rupiah(x.originalPrice)}</s>` : ''}${off ? `<span class="off">-${off}%</span>` : ''}`}</div>
+                  <div class="lib-price">${x.price === 0 ? (dl ? '<b>Gratis</b>' : '<b style="font-size:14px;">Harga sesuai kebutuhan</b>') : `<b>${rupiah(x.price)}</b>${x.originalPrice > x.price ? `<s>${rupiah(x.originalPrice)}</s>` : ''}${off ? `<span class="off">-${off}%</span>` : ''}`}</div>
                   <p class="sc-desc">${escapeHtml(x.description || '')}</p>
                   ${(x.features || []).length ? `<ul class="lib-feat">${x.features.slice(0, 4).map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>` : ''}
                   <div class="lib-actions">
                     ${demo ? `<a class="btn secondary small" href="${escapeHtml(demo)}" target="_blank">👀 Demo</a>` : ''}
                     ${x.price === 0 && dl ? `<a class="btn small" href="${escapeHtml(dl)}" target="_blank">⬇️ Unduh Gratis</a>` : ''}
                     ${x.price > 0 && buy ? `<a class="btn small" href="${escapeHtml(buy)}" target="_blank">🛒 Beli Sekarang</a>` : ''}
+                    ${x.price === 0 && !dl && buy ? `<a class="btn small" href="${escapeHtml(buy)}" target="_blank" rel="noopener">💬 Pesan via WA</a>` : ''}
                   </div>
                   ${isAdmin ? `<div style="display:flex; gap:6px; margin-top:6px;">
                     ${x.price > 0 && dl ? `<a class="btn small secondary" href="${escapeHtml(dl)}" target="_blank" title="Hanya terlihat admin">🔒 File</a>` : ''}
