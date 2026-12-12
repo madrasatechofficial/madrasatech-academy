@@ -1176,6 +1176,21 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     .fp-box { background:#fff; border-radius:16px; width:min(960px,100%); height:min(88vh,900px); display:flex; flex-direction:column; overflow:hidden; }
     .fp-head { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid #e5e7eb; color:#111827; }
     .fp-box iframe { flex:1; border:0; width:100%; }
+
+    /* ===== V3.25: tampilan laptop & layar lebar lebih rapi ===== */
+    .m-profile-top .m-avatar { align-items:center; justify-content:center; border-radius:50%; background:linear-gradient(135deg,#16a34a,#15803d); color:#fff; font-weight:800; }
+    @media (min-width: 961px) {
+      .top-header { align-items:flex-start; }
+      .top-header .welcome-text { flex:1; min-width:0; }
+      .header-right { flex-shrink:0; max-width:46%; }
+      .top-header .profile-badge { flex-wrap:nowrap; white-space:nowrap; }
+      .top-header .profile-badge .pb-name { display:inline-block; max-width:170px; overflow:hidden; text-overflow:ellipsis; vertical-align:bottom; }
+      .top-header .profile-badge button { white-space:nowrap; }
+      .pf-wrap { max-width:640px; margin:0 auto; }
+    }
+    @media (min-width: 1500px) {
+      .main-content > .top-header, .main-content > #pageContainer { max-width:1360px; margin-left:auto; margin-right:auto; }
+    }
   </style>
 </head>
 <body>
@@ -5653,7 +5668,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
         { ic: '🗺️', t: 'Tur Panduan Aplikasi', go: 'startTour(true)' },
         { ic: '🛍️', t: 'Kelas & Produk MadrasaTech', href: 'https:\/\/lynk.id/madrasatech' }
       ];
-      return `
+      return `<div class="pf-wrap">
         <div class="m-card m-profile-top">
           <div class="m-avatar">${userInitials()}</div>
           <div style="font-weight:800; font-size:17px;">${escapeHtml(CURRENT_USER.name || 'Tamu')}</div>
@@ -5666,12 +5681,12 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
             : `<div class="row" onclick="${r.go}"><span>${r.ic}</span>${r.t}<span class="arr">›</span></div>`).join('')}
         </div>
         <div class="m-card" style="font-size:12px; color:var(--muted);">
-          <div style="display:flex; justify-content:space-between;"><span>Versi Aplikasi</span><strong style="color:var(--text);">3.13</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Versi Aplikasi</span><strong style="color:var(--text);">3.25</strong></div>
           <div style="display:flex; justify-content:space-between; margin-top:6px;"><span>Database</span><span>Google Sheets</span></div>
           <div style="color:var(--green); margin-top:8px;">✔ MadrasaTech Academy • Ide Jadi Aplikasi</div>
         </div>
         <button class="m-logout" onclick="handleLogout()">⎋ Keluar</button>
-      `;
+      </div>`;
     }
 
     // Pasang Event Listener Navigasi
