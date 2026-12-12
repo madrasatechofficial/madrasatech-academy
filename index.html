@@ -639,6 +639,80 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     .bp-btn.garis{background:transparent;color:#fff;border:2px solid #86efac}
     .bp-btn.putih{background:#fff;color:#0a3a23;border:1px solid #d5e9dc}
     .bp-btn.kecil{min-height:40px;padding:8px 16px;font-size:14px}
+
+    /* ===== V3.24: beranda lebih hidup (slider, chip, etalase, drawer, FAQ, animasi) ===== */
+    .bp-ikon{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+    .bp-ikon svg{width:20px;height:20px}
+    .bp-slider{position:relative;background:#072a19;padding:14px 0 6px}
+    .bp-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 16px;scrollbar-width:none}
+    .bp-track::-webkit-scrollbar{display:none}
+    .bp-slide{flex:0 0 min(92%,980px);scroll-snap-align:center;border-radius:22px;min-height:230px;position:relative;overflow:hidden;display:flex;align-items:stretch;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+    .bp-slide .tx{position:relative;z-index:2;padding:22px 20px;flex:1 1 55%;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+    .bp-slide .kk{font-size:11px;font-weight:800;letter-spacing:1.2px;opacity:.9}
+    .bp-slide h3{margin:0;font-family:Montserrat,Poppins,sans-serif;font-weight:900;font-size:clamp(22px,4.6vw,38px);line-height:1.05}
+    .bp-slide p{margin:0;font-size:14px;line-height:1.5;opacity:.92;max-width:430px}
+    .bp-slide .hg{font-size:13px}.bp-slide .hg b{font-size:22px;font-weight:900}.bp-slide .hg s{opacity:.7;margin-left:6px}
+    .bp-slide .im{flex:1 1 45%;position:relative;min-width:0}
+    .bp-slide .im img{position:absolute;right:-30px;bottom:-12px;width:118%;max-width:none;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-4deg);transition:transform .6s}
+    .bp-slide.aktif .im img{transform:rotate(-2deg) translateY(-6px)}
+    .bp-slide .bp-btn{align-self:flex-start;margin-top:6px}
+    .bp-sl-nav{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0 4px}
+    .bp-dot{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);border:0;padding:0;cursor:pointer;transition:all .3s}
+    .bp-dot.on{width:26px;background:#fde047}
+    .bp-pause{margin-left:6px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:10px;cursor:pointer}
+    @media (max-width:600px){.bp-slide{min-height:300px;flex-direction:column}.bp-slide .im{min-height:120px}.bp-slide .im img{position:relative;right:auto;bottom:auto;width:86%;margin:0 0 -26px 24px}}
+    .bp-chipbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+    .bp-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:1100px;margin:0 auto}
+    .bp-chips::-webkit-scrollbar{display:none}
+    .bp-chip{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;border:1.5px solid #d1d5db;background:#fff;border-radius:99px;padding:7px 14px 7px 8px;font-weight:700;font-size:13.5px;color:#111827;cursor:pointer;white-space:nowrap}
+    .bp-chip i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ecfdf5;font-size:14px}
+    .bp-chip.on{background:#0a3a23;border-color:#0a3a23;color:#fff}.bp-chip.on i{background:rgba(255,255,255,.18)}
+    .bp-marquee{overflow:hidden;background:#fde047;color:#0a3a23;font-weight:800;font-size:13.5px;white-space:nowrap}
+    .bp-marquee div{display:inline-block;padding:9px 0;animation:bpJalan 26s linear infinite}
+    .bp-marquee span{margin:0 22px}
+    @keyframes bpJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .bp-cari{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+    .bp-cari input{flex:1 1 220px;border:1.5px solid #d1d5db;border-radius:99px;padding:11px 16px 11px 40px;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http:\/\/www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236b7280' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 14px center no-repeat}
+    .bp-fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+    .bp-fil::-webkit-scrollbar{display:none}
+    .bp-fil button{flex-shrink:0;border:1.5px solid #d1d5db;background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;color:#111827}
+    .bp-fil button.on{background:#0b6b3d;border-color:#0b6b3d;color:#fff}
+    .bp-etalase{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+    @media (max-width:520px){.bp-etalase{grid-template-columns:1fr 1fr;gap:10px}}
+    .bp-prod{background:#fff;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+    .bp-prod:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,23,42,.12)}
+    .bp-prod .cv{aspect-ratio:16/11;background:#0b6b3d center top/cover no-repeat;position:relative}
+    .bp-prod .cv .nm{position:absolute;left:10px;top:10px;right:10px;font-family:Montserrat,Poppins,sans-serif;font-weight:900;font-style:italic;color:#fff;font-size:15px;line-height:1.1;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+    .bp-prod .cv .bd{position:absolute;right:8px;bottom:8px;background:#fde047;color:#0a3a23;font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 9px}
+    .bp-prod .bo{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+    .bp-prod .st{font-size:12px;color:#6b7280}.bp-prod .st b{font-weight:700}
+    .bp-prod .st .ok{color:#15803d}.bp-prod .st .wt{color:#c2410c}
+    .bp-prod h4{margin:0;font-size:14.5px;line-height:1.3;color:#111827}
+    .bp-prod .hr{margin-top:auto;padding-top:6px;font-size:12px;color:#6b7280}.bp-prod .hr b{font-size:17px;color:#111827}.bp-prod .hr s{margin-left:4px}
+    .bp-prod .pl{margin-top:8px;display:block;text-align:center;background:#fde047;color:#0a3a23;font-weight:800;border-radius:12px;padding:10px;text-decoration:none;font-size:14px;border:0;cursor:pointer;width:100%}
+    .bp-kosong{grid-column:1/-1;text-align:center;color:#6b7280;padding:26px 0}
+    .bp-faq details{background:#fff;border:1px solid #e5e7eb;border-radius:14px;margin-bottom:10px;overflow:hidden}
+    .bp-faq summary{cursor:pointer;padding:15px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+    .bp-faq summary::-webkit-details-marker{display:none}.bp-faq summary::after{content:'+';font-size:20px;line-height:1;color:#0b6b3d}
+    .bp-faq details[open] summary::after{content:'−'}
+    .bp-faq details p{margin:0;padding:0 16px 15px;color:#374151;line-height:1.6}
+    .bp-laci-latar{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+    .bp-laci{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);background:#fff;z-index:21;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;overflow-y:auto}
+    body.bp-laci-buka .bp-laci{transform:none}body.bp-laci-buka .bp-laci-latar{opacity:1;pointer-events:auto}
+    .bp-laci .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #f1f5f9;font-weight:800;font-size:17px}
+    .bp-laci .hd button{border:0;background:none;font-size:22px;cursor:pointer;color:#111827}
+    .bp-laci nav{padding:10px}.bp-laci nav button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:12px;border-radius:12px;font-size:15px;font-weight:600;color:#111827;cursor:pointer;text-align:left}
+    .bp-laci nav button:hover,.bp-laci nav button:first-child{background:#ecfdf5;color:#0b6b3d}
+    .bp-laci .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 18px 12px}
+    .bp-laci .tiles button{display:flex;align-items:center;gap:8px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:10px;font-weight:700;font-size:13px;cursor:pointer}
+    .bp-laci .tiles i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ecfdf5}
+    .bp-laci .bw{margin-top:auto;padding:14px 18px 22px;display:grid;gap:8px;border-top:1px solid #f1f5f9}
+    .bp-wa{position:fixed;right:16px;bottom:18px;z-index:15;width:56px;height:56px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(34,197,94,.45);animation:bpDenyut 2.4s infinite}
+    .bp-wa svg{width:28px;height:28px}
+    @keyframes bpDenyut{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}60%{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
+    @media (max-width:430px){.bp-top .bp-btn.putih.kecil{display:none}}
+    .bp-rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.bp-rv.muncul{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.bp-rv{opacity:1;transform:none}.bp-marquee div,.bp-wa{animation:none}.bp-track{scroll-behavior:auto}}
     .bp-hero{background:radial-gradient(900px 500px at 20% 0%,#0f5a36,#0a3a23 60%,#072a19);color:#fff;padding:40px 0 56px}
     .bp-hero .bp-wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
     .bp-hero-teks{flex:999 1 420px;min-width:0}
@@ -1350,19 +1424,26 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       el.innerHTML = viewBeranda();
       el.style.display = 'block';
       document.body.classList.add('beranda-on');
+      berandaHidup();
       apiCall('getBerandaPublik')
         .then(res => {
           if (!res || !res.success) return;
           BERANDA = res;
           try { localStorage.setItem(BERANDA_CACHE, JSON.stringify(res)); } catch (e) {}
-          if (el.style.display === 'block') { const y = el.scrollTop; el.innerHTML = viewBeranda(); el.scrollTop = y; }
+          if (el.style.display === 'block') {
+            const y = el.scrollTop, sl = ($('#bpTrack') || {}).scrollLeft || 0;
+            el.innerHTML = viewBeranda(); el.scrollTop = y;
+            const t = $('#bpTrack'); if (t) t.scrollLeft = sl;
+            document.querySelectorAll('.bp-rv').forEach(x => x.classList.add('muncul'));
+            berandaHidup();
+          }
         })
         .catch(() => {});
     }
     function sembunyikanBeranda() {
       const el = $('#berandaPublik');
       if (el) el.style.display = 'none';
-      document.body.classList.remove('beranda-on');
+      document.body.classList.remove('beranda-on', 'bp-laci-buka');
     }
     function berandaMasuk() { toggleRegister(false); showLoginModal(); }
     function berandaDaftar() { showLoginModal(); toggleRegister(true); }
@@ -1387,9 +1468,19 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       return `
         <div class="bp-top"><div class="bp-wrap">
           <div class="bp-logo">${logo ? `<img src="${escapeHtml(logo)}" alt="Logo MadrasaTech">` : ''}<div>Madrasa<span style="color:#86efac">Tech</span> Academy<small>IDE JADI APLIKASI</small></div></div>
-          <div style="display:flex;gap:6px;"><button type="button" class="bp-btn putih kecil" onclick="berandaDaftar()">📝 Daftar</button><button type="button" class="bp-btn kuning kecil" onclick="berandaMasuk()">🔐 Masuk</button></div>
+          <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="bp-btn putih kecil" onclick="berandaDaftar()">📝 Daftar</button><button type="button" class="bp-btn kuning kecil" onclick="berandaMasuk()">🔐 Masuk</button><button type="button" class="bp-ikon" onclick="bpLaci(true)" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
         </div></div>
 
+        ${bpSlider(B, wa)}
+        <div class="bp-chipbar"><div class="bp-chips">
+          <button type="button" class="bp-chip on" onclick="bpChip(this,'berandaPublik')"><i>🏠</i>Beranda</button>
+          <button type="button" class="bp-chip" onclick="bpChip(this,'bpBootcamp')"><i>🎓</i>Bootcamp</button>
+          <button type="button" class="bp-chip" onclick="bpChip(this,'bpEtalase')"><i>🛍️</i>Etalase</button>
+          <button type="button" class="bp-chip" onclick="bpChip(this,'bpKarya')"><i>🏆</i>Karya</button>
+          <button type="button" class="bp-chip" onclick="bpChip(this,'bpFaq')"><i>❓</i>Tanya Jawab</button>
+          <a class="bp-chip" href="${escapeHtml(wa)}" target="_blank" rel="noopener" style="text-decoration:none;"><i>💬</i>Admin</a>
+        </div></div>
+        <div class="bp-marquee" aria-hidden="true"><div>${('<span>✓ Tanpa jago coding</span><span>✓ Zoom live + rekaman</span><span>✓ Materi bisa diputar kapan saja</span><span>✓ Sertifikat</span><span>✓ Bank Skill AI</span><span>✓ Grup diskusi</span><span>✓ Data tetap milik Anda</span>').repeat(2)}</div></div>
         <section class="bp-hero"><div class="bp-wrap">
           <div class="bp-hero-teks">
             <span class="bp-badge">PORTAL BELAJAR · MADRASATECH</span>
@@ -1412,7 +1503,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
           </div>
         </div></section>
 
-        <section class="bp-sec" id="bpBootcamp"><div class="bp-wrap">
+        <section class="bp-sec bp-rv" id="bpBootcamp"><div class="bp-wrap">
           <div class="bp-kicker">PROGRAM INTENSIF</div>
           <h2>Bootcamp &amp; Kelas Live</h2>
           <p class="bp-sub">Belajar terjadwal bersama mentor. Daftar, lalu masuk kelas memakai kode akses yang dikirim admin.</p>
@@ -1434,7 +1525,15 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
           </div>
         </div></section>
 
-        <section class="bp-sec gelap"><div class="bp-wrap">
+        <section class="bp-sec bp-rv" id="bpEtalase" style="background:#f8fafc;"><div class="bp-wrap">
+          <div class="bp-kicker">ETALASE</div><h2>Kelas &amp; Aplikasi MadrasaTech</h2>
+          <p class="bp-sub">Ikut kelas untuk membuat sendiri, atau pesan aplikasi yang siap dipakai lembaga Anda.</p>
+          <div class="bp-cari"><input type="search" placeholder="Cari, contoh: rapor, tasmi, kas…" oninput="BP_CARI=this.value;bpEtalase()" value="${escapeHtml(BP_CARI)}" aria-label="Cari produk"></div>
+          <div class="bp-fil">${BP_FILTERS.map(f => `<button type="button" class="${BP_FILTER === f ? 'on' : ''}" onclick="BP_FILTER='${f}';bpEtalase()">${f}</button>`).join('')}</div>
+          <div class="bp-etalase" id="bpEtalaseGrid">${bpEtalaseIsi()}</div>
+        </div></section>
+
+        <section class="bp-sec gelap bp-rv"><div class="bp-wrap">
           <div class="bp-kicker">MATERI</div>
           <h2>3 Metode, dari Dasar sampai Mahir</h2>
           <div class="bp-grid" style="margin-top:16px;">
@@ -1449,7 +1548,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
           <div class="bp-grid">${B.testimoni.map(t => `<div class="bp-kartu"><div class="bp-bintang">${'★'.repeat(t.bintang)}<span style="color:#d1d5db;">${'★'.repeat(5 - t.bintang)}</span></div><p style="margin:8px 0 12px;font-style:italic;">“${escapeHtml(t.isi)}”</p><b>${escapeHtml(t.nama)}</b><div style="font-size:12.5px;color:#4b6a59;">${escapeHtml([t.profesi, t.angkatan].filter(Boolean).join(' · '))}</div></div>`).join('')}</div>
         </div></section>` : ''}
 
-        ${(B.karya || []).length ? `<section class="bp-sec" style="background:#fff;"><div class="bp-wrap">
+        ${(B.karya || []).length ? `<section class="bp-sec bp-rv" id="bpKarya" style="background:#fff;"><div class="bp-wrap">
           <div class="bp-kicker">PAMERAN KARYA</div><h2>Aplikasi Buatan Member</h2><p class="bp-sub">Hasil karya terbaik para peserta.</p>
           <div class="bp-grid">${B.karya.map(c => `<div class="bp-kartu">${String(c.gambar).indexOf('https:') === 0 ? `<img class="bp-karya-img" src="${escapeHtml(c.gambar)}" alt="${escapeHtml(c.judul)}" loading="lazy">` : ''}<span class="bp-status" style="background:#e8f5ec;color:#0b6b3d;">${escapeHtml(c.kategori || 'Aplikasi')}</span><h3>${escapeHtml(c.judul)}</h3><p>${escapeHtml(c.deskripsi)}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#4b6a59;"><span>oleh ${escapeHtml(c.oleh)}</span>${String(c.demo).indexOf('https:') === 0 ? `<a href="${escapeHtml(c.demo)}" target="_blank" rel="noopener" style="color:#0b6b3d;font-weight:700;">Lihat →</a>` : ''}</div></div>`).join('')}</div>
         </div></section>` : ''}
@@ -1459,7 +1558,17 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
           <div class="bp-grid">${B.panduan.map(p => `<a class="bp-kartu" href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="text-decoration:none;display:block;"><div style="font-size:28px;">▶️</div><h3>${escapeHtml(p.judul)}</h3><p>${escapeHtml(p.ket)}</p></a>`).join('')}</div>
         </div></section>` : ''}
 
-        <section class="bp-sec" style="background:#e8f5ec;"><div class="bp-wrap">
+        <section class="bp-sec bp-rv bp-faq" id="bpFaq"><div class="bp-wrap" style="max-width:820px;">
+          <div class="bp-kicker">TANYA JAWAB</div><h2>Pertanyaan yang Sering Ditanyakan</h2>
+          <details><summary>Harus bisa coding dulu?</summary><p>Tidak. Kelas dirancang untuk guru dan pemula. Anda menceritakan kebutuhan aplikasi, AI membantu menulis kodenya, dan kami dampingi langkah demi langkah.</p></details>
+          <details><summary>Bagaimana cara membeli dan mendaftar?</summary><p>Beli kelas di lynk.id/madrasatech, lalu kirim WA ke admin. Admin mengirim link pendaftaran yang kode aksesnya sudah terisi. Isi data diri, buat PIN, dan langsung masuk kelas.</p></details>
+          <details><summary>Kapan Bootcamp Zoom dimulai?</summary><p>Tiga sesi setiap Sabtu pukul 19.45 WIB: 26 Desember 2026, 2 Januari 2027, dan 9 Januari 2027. Semua sesi direkam dan bisa diputar ulang di aplikasi kelas.</p></details>
+          <details><summary>Bisa belajar lewat HP?</summary><p>Materi dan aplikasi kelas bisa dibuka di HP. Untuk praktik membuat aplikasi, laptop paling nyaman, tetapi HP sudah cukup untuk mulai.</p></details>
+          <details><summary>Apakah akun dan data saya aman?</summary><p>Kami tidak pernah meminta password akun Google Anda. Aplikasi yang Anda buat tersimpan di Google Sheets dan Apps Script milik Anda sendiri.</p></details>
+          <details><summary>Saya mau dibuatkan aplikasi, bukan ikut kelas.</summary><p>Bisa. Pilih aplikasi di Etalase lalu tekan Pesan, atau ceritakan kebutuhan Anda ke admin lewat WhatsApp.</p></details>
+        </div></section>
+
+        <section class="bp-sec bp-rv" style="background:#e8f5ec;"><div class="bp-wrap">
           <div class="bp-kicker">MULAI SEKARANG</div><h2>Siap Mulai Belajar &amp; Berkarya?</h2><p class="bp-sub">Pilih jalur masuk yang sesuai.</p>
           <div class="bp-mulai">
             <button type="button" onclick="berandaDaftar()"><span class="ik" style="background:#fef3c7;">🔑</span><span><b>Punya Kode Akses</b><small>Daftar akun dengan kode dari admin / lynk.id</small></span></button>
@@ -1472,7 +1581,126 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
         <footer class="bp-foot"><div class="bp-wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
           <span>© 2026 MadrasaTech · Ide Jadi Aplikasi</span>
           <span>TikTok &amp; IG @madrasatech.official · WA Admin 0857-1935-7948</span>
-        </div></footer>`;
+        </div></footer>
+        <div class="bp-laci-latar" onclick="bpLaci(false)"></div>
+        <aside class="bp-laci" aria-label="Menu">
+          <div class="hd">Menu <button type="button" onclick="bpLaci(false)" aria-label="Tutup menu">✕</button></div>
+          <nav>
+            <button type="button" onclick="bpLaci(false);berandaKe('bpTop')">🏠 Beranda</button>
+            <button type="button" onclick="bpLaci(false);berandaKe('bpBootcamp')">🎓 Bootcamp &amp; Harga</button>
+            <button type="button" onclick="bpLaci(false);berandaKe('bpEtalase')">🛍️ Etalase Aplikasi</button>
+            <button type="button" onclick="bpLaci(false);berandaKe('bpKarya')">🏆 Pameran Karya</button>
+            <button type="button" onclick="bpLaci(false);berandaKe('bpFaq')">❓ Tanya Jawab</button>
+          </nav>
+          <div class="tiles">
+            ${['Aplikasi Sekolah', 'Aplikasi Tahfidz', 'Aplikasi UMKM', 'Kelas'].map((f, i) => `<button type="button" onclick="bpLaci(false);BP_FILTER='${f}';bpEtalase();berandaKe('bpEtalase')"><i>${['🏫', '📖', '💰', '🎓'][i]}</i>${f.replace('Aplikasi ', '')}</button>`).join('')}
+          </div>
+          <div class="bw">
+            <button type="button" class="bp-btn kuning" onclick="bpLaci(false);berandaDaftar()">🔑 Daftar pakai kode</button>
+            <button type="button" class="bp-btn hijau" onclick="bpLaci(false);berandaMasuk()">🔐 Masuk member</button>
+            <a class="bp-btn putih" href="${escapeHtml(lynk)}" target="_blank" rel="noopener">🛒 Beli di lynk.id</a>
+          </div>
+        </aside>
+        <a class="bp-wa" href="${escapeHtml(wa)}" target="_blank" rel="noopener" aria-label="Chat WhatsApp admin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.1-.9-3.2-2.8-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg></a>`;
+    }
+
+    // ===== V3.24: komponen beranda yang hidup =====
+    const BP_IMG = 'https:\/\/madrasatech-academy.madrasatech-official.workers.dev/thumbs/';
+    const BP_FILTERS = ['Semua', 'Kelas', 'Aplikasi Sekolah', 'Aplikasi Tahfidz', 'Aplikasi UMKM', 'Template Aplikasi', 'Gratis'];
+    let BP_FILTER = 'Semua', BP_CARI = '', BP_TIMER = null, BP_JEDA = false, BP_OBS = null;
+    const rpBp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    function bpSlider(B, wa) {
+      const S = [
+        { bg: 'linear-gradient(135deg,#0b6b3d,#064e3b)', kk: 'BOOTCAMP • ZOOM MULAI 26 DES', h: 'Bikin Aplikasi Sendiri, <span style="color:#fde047">Tanpa Jago Coding</span>', p: '3 metode, 3× Zoom live + rekaman. Cocok untuk guru, sekolah, dan UMKM.', hg: true, img: 'madrasatech-academy.jpg', btn: '<button type="button" class="bp-btn kuning" onclick="berandaKe(\'bpBootcamp\')">Lihat Kelas →</button>' },
+        { bg: 'linear-gradient(135deg,#f59e0b,#d97706)', kk: 'ANGKATAN PERINTIS', h: '10 Kursi Gratis &amp; Harga Teman', p: 'Syarat mudah: bagikan info kelas dan follow @madrasatech.official. Tanyakan sisa kursi ke admin.', img: 'absensi-template.jpg', btn: '<a class="bp-btn hijau" href="' + escapeHtml(wa) + '" target="_blank" rel="noopener">💬 Tanya Sisa Kursi</a>' },
+        { bg: 'linear-gradient(135deg,#1d4ed8,#1e3a8a)', kk: 'JASA PEMBUATAN APLIKASI', h: 'Butuh Aplikasi untuk Sekolah?', p: 'Rapor, tasmi\' Al-Qur\'an, presensi, literasi, kas UMKM — dibuatkan sesuai kebutuhan Anda.', img: 'simtaq.jpg', btn: '<button type="button" class="bp-btn kuning" onclick="berandaKe(\'bpEtalase\')">Lihat Etalase →</button>' },
+        { bg: 'linear-gradient(135deg,#111827,#0a3a23)', kk: 'AMAN & AMANAH', h: 'Data Tetap Milik Anda', p: 'Kami tidak pernah meminta password akun Google Anda. Aplikasi tersimpan di Google Sheets milik Anda sendiri.', img: 'rapor-kokurikuler.jpg', btn: '<button type="button" class="bp-btn kuning" onclick="berandaKe(\'bpFaq\')">Tanya Jawab →</button>' }
+      ];
+      return `<section class="bp-slider" id="bpTop" aria-roledescription="carousel" aria-label="Promo MadrasaTech">
+        <div class="bp-track" id="bpTrack" onscroll="bpSlideScroll()" ontouchstart="BP_JEDA_SENTUH=true" ontouchend="setTimeout(function(){BP_JEDA_SENTUH=false},4000)">
+          ${S.map((x, i) => `<div class="bp-slide ${i === 0 ? 'aktif' : ''}" style="background:${x.bg}" role="group" aria-label="${i + 1} dari ${S.length}">
+            <div class="tx"><div class="kk">${x.kk}</div><h3>${x.h}</h3><p>${x.p}</p>
+              ${x.hg ? '<div class="hg">Mulai <b>Rp145.000</b><s>Rp350.000</s></div>' : ''}${x.btn}</div>
+            <div class="im"><img src="${BP_IMG + x.img}" alt="" loading="${i ? 'lazy' : 'eager'}"></div></div>`).join('')}
+        </div>
+        <div class="bp-sl-nav">${S.map((x, i) => `<button type="button" class="bp-dot ${i === 0 ? 'on' : ''}" onclick="bpKeSlide(${i})" aria-label="Slide ${i + 1}"></button>`).join('')}
+          <button type="button" class="bp-pause" id="bpPause" onclick="BP_JEDA=!BP_JEDA;this.textContent=BP_JEDA?'▶':'❚❚';this.setAttribute('aria-label',BP_JEDA?'Putar slide':'Jeda slide')" aria-label="Jeda slide">❚❚</button></div>
+      </section>`;
+    }
+    let BP_JEDA_SENTUH = false;
+    function bpKeSlide(i) {
+      const t = $('#bpTrack'); if (!t) return;
+      const sl = t.children[i]; if (!sl) return;
+      t.scrollTo({ left: sl.offsetLeft - (t.clientWidth - sl.clientWidth) / 2, behavior: 'smooth' });
+    }
+    function bpSlideAktif() {
+      const t = $('#bpTrack'); if (!t) return 0;
+      const tengah = t.scrollLeft + t.clientWidth / 2; let best = 0, jarak = 1e9;
+      [...t.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - tengah); if (d < jarak) { jarak = d; best = i; } });
+      return best;
+    }
+    function bpSlideScroll() {
+      const i = bpSlideAktif();
+      document.querySelectorAll('.bp-dot').forEach((d, k) => d.classList.toggle('on', k === i));
+      document.querySelectorAll('.bp-slide').forEach((d, k) => d.classList.toggle('aktif', k === i));
+    }
+    function bpEtalaseIsi() {
+      const B = BERANDA || {};
+      const k = B.kontak || {};
+      const kelas = { judul: 'Kelas MadrasaTech Academy + 3× Bootcamp Zoom', kategori: 'Kelas', deskripsi: 'Bikin aplikasi sendiri tanpa jago coding.', harga: 145000, hargaCoret: 350000, badge: 'Terlaris', gambar: BP_IMG + 'madrasatech-academy.jpg', link: k.lynk || 'https:\/\/lynk.id/madrasatech' };
+      let list = [kelas].concat(B.produk || []);
+      const q = String(BP_CARI || '').trim().toLowerCase();
+      list = list.filter(x => {
+        if (BP_FILTER === 'Gratis' && !x.gratisMember) return false;
+        if (BP_FILTER !== 'Semua' && BP_FILTER !== 'Gratis' && x.kategori !== BP_FILTER) return false;
+        return !q || (x.judul + ' ' + x.kategori + ' ' + x.deskripsi).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!B.produk && !list.length) return '<div class="bp-skel"></div><div class="bp-skel"></div>';
+      if (!list.length) return '<div class="bp-kosong">Belum ada yang cocok. Coba kata lain, atau tanyakan ke admin.</div>';
+      return list.map(x => {
+        const img = String(x.gambar || '').indexOf('https:') === 0 ? x.gambar : '';
+        const segera = /segera/i.test(x.badge);
+        const status = x.gratisMember ? '<b class="ok">● Gratis untuk member</b>' : segera ? '<b class="wt">● Segera hadir</b>' : '<b class="ok">● Tersedia</b>';
+        const harga = x.harga > 0 ? `Mulai <b>${rpBp(x.harga)}</b>${x.hargaCoret > x.harga ? `<s>${rpBp(x.hargaCoret)}</s>` : ''}` : x.gratisMember ? '<b>Gratis</b>' : '<b style="font-size:14px;">Harga sesuai kebutuhan</b>';
+        const tombol = x.gratisMember ? '<button type="button" class="pl" onclick="berandaDaftar()">Daftar untuk unduh</button>'
+          : x.link ? `<a class="pl" href="${escapeHtml(safeLink(x.link))}" target="_blank" rel="noopener">${x.harga > 0 ? 'Pilih paket' : 'Pesan via WA'}</a>` : '';
+        return `<div class="bp-prod">
+          <div class="cv" style="${img ? `background-image:url('${escapeHtml(img)}')` : 'background:linear-gradient(135deg,#0b6b3d,#064e3b)'}">${img ? '' : `<div class="nm">${escapeHtml(x.judul)}</div>`}${x.badge ? `<span class="bd">${escapeHtml(x.badge)}</span>` : ''}</div>
+          <div class="bo"><div class="st">${escapeHtml(x.kategori || 'Produk')} • ${status}</div><h4>${escapeHtml(x.judul)}</h4>
+            <div class="hr">${harga}</div>${tombol}</div></div>`;
+      }).join('');
+    }
+    function bpEtalase() {
+      const g = $('#bpEtalaseGrid'); if (g) g.innerHTML = bpEtalaseIsi();
+      document.querySelectorAll('.bp-fil button').forEach(b => b.classList.toggle('on', b.textContent === BP_FILTER));
+    }
+    function bpChip(btn, id) {
+      document.querySelectorAll('.bp-chip').forEach(c => c.classList.toggle('on', c === btn));
+      if (id === 'berandaPublik') { const el = $('#berandaPublik'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); } else berandaKe(id);
+    }
+    function bpLaci(buka) { document.body.classList.toggle('bp-laci-buka', !!buka); }
+    function berandaHidup() {
+      // slider otomatis tiap 5 detik, berhenti saat dijeda / disentuh / tab tersembunyi
+      if (BP_TIMER) clearInterval(BP_TIMER);
+      const gerakOk = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (gerakOk) BP_TIMER = setInterval(() => {
+        const el = $('#berandaPublik'), t = $('#bpTrack');
+        if (!el || el.style.display !== 'block' || !t || BP_JEDA || BP_JEDA_SENTUH || document.hidden) return;
+        const n = t.children.length; bpKeSlide((bpSlideAktif() + 1) % n);
+      }, 5000);
+      // animasi muncul saat digulir
+      const root = $('#berandaPublik');
+      if (BP_OBS) BP_OBS.disconnect();
+      if ('IntersectionObserver' in window && root) {
+        BP_OBS = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('muncul'); BP_OBS.unobserve(e.target); } }), { root: root, threshold: 0.08 });
+        document.querySelectorAll('.bp-rv').forEach(x => BP_OBS.observe(x));
+      } else document.querySelectorAll('.bp-rv').forEach(x => x.classList.add('muncul'));
+      // angka member naik pelan
+      document.querySelectorAll('.bp-angka').forEach(a => {
+        const target = parseInt(a.textContent, 10); if (!(target > 0) || a.dataset.jalan) return;
+        a.dataset.jalan = '1'; let v = 0; const step = Math.max(1, Math.round(target / 30));
+        const iv = setInterval(() => { v = Math.min(target, v + step); a.textContent = v; if (v >= target) clearInterval(iv); }, 30);
+      });
     }
 
     // V3.18: tombol mata (tampilkan/sembunyikan) otomatis di semua kolom PIN/sandi
