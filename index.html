@@ -5444,6 +5444,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
           <input class="sd-search" placeholder="🔍 Cari master prompt..." value="${escapeHtml(SD_QUERY.prompts)}" oninput="sdSearch('prompts', this.value)">
         </div>
         ${sdChips('prompts', cats)}
+        ${CURRENT_USER && CURRENT_USER.role === 'admin' ? `<div style="margin-bottom:10px;"><button class="btn small secondary" onclick="handleRapikanPrompt()">🔧 Rapikan Master Prompt</button></div>` : ''}
         ${canManageInfo() ? `
           <details class="card" style="margin-bottom:14px;"><summary style="cursor:pointer; font-weight:700;">➕ Tambah Prompt Baru</summary>
             <div style="margin-top:10px;">
@@ -5481,6 +5482,11 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       const data = { title: $('#prTitle').value.trim(), category: $('#prCat').value.trim() || 'Umum', description: $('#prDesc').value.trim(), content: $('#prContent').value.trim() };
       if (!data.title || !data.content) { showToast('Judul dan isi prompt wajib diisi.', true); return; }
       apiCallAuth('savePrompt', data).then(res => { showToast(res.message); refreshDataSilent(); }).catch(err => showToast(err.message, true));
+    }
+    // V3.25: urutkan Tahap 1-3 paling atas, ganti nama prompt desain jadi Opsional, perbaiki kategori
+    function handleRapikanPrompt() {
+      if (!confirm('Rapikan Master Prompt? Urutan jadi Tahap 1, Opsional Desain, Tahap 2, Tahap 3, lalu prompt lanjutan. Tidak ada prompt yang dihapus.')) return;
+      apiCallAuth('rapikanMasterPrompt').then(res => { alert(res.message); refreshDataSilent(); }).catch(err => showToast(err.message, true));
     }
     function handleDeletePrompt(id) {
       if (!confirm('Hapus prompt ini?')) return;
