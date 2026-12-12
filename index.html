@@ -660,6 +660,17 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     .bp-dot{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);border:0;padding:0;cursor:pointer;transition:all .3s}
     .bp-dot.on{width:26px;background:#fde047}
     .bp-pause{margin-left:6px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:10px;cursor:pointer}
+    /* V3.25: slider di laptop = satu slide penuh di tengah, rapi, tidak terpotong */
+    @media (min-width:900px){
+      .bp-slider{padding:22px 0 8px}
+      .bp-track{max-width:1120px;margin:0 auto;padding:0;gap:20px;scroll-snap-type:x mandatory}
+      .bp-slide{flex:0 0 100%;min-height:310px;border-radius:26px}
+      .bp-slide .tx{flex:0 0 50%;padding:36px 8px 36px 44px;gap:12px}
+      .bp-slide h3{font-size:40px}
+      .bp-slide p{font-size:15.5px}
+      .bp-slide .im{flex:1 1 50%}
+      .bp-slide .im img{right:28px;bottom:-26px;width:96%}
+    }
     @media (max-width:600px){.bp-slide{min-height:300px;flex-direction:column}.bp-slide .im{min-height:120px}.bp-slide .im img{position:relative;right:auto;bottom:auto;width:86%;margin:0 0 -26px 24px}}
     .bp-chipbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
     .bp-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:1100px;margin:0 auto}
@@ -712,7 +723,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     @keyframes bpDenyut{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}60%{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
     @media (max-width:430px){.bp-top .bp-btn.putih.kecil{display:none}}
     .bp-rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.bp-rv.muncul{opacity:1;transform:none}
-    @media (prefers-reduced-motion:reduce){.bp-rv{opacity:1;transform:none}.bp-marquee div,.bp-wa{animation:none}.bp-track{scroll-behavior:auto}}
+    @media (prefers-reduced-motion:reduce){.bp-rv{opacity:1;transform:none}.bp-wa{animation:none}.bp-marquee div{animation-duration:40s}}
     .bp-hero{background:radial-gradient(900px 500px at 20% 0%,#0f5a36,#0a3a23 60%,#072a19);color:#fff;padding:40px 0 56px}
     .bp-hero .bp-wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
     .bp-hero-teks{flex:999 1 420px;min-width:0}
@@ -1646,12 +1657,13 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     function bpKeSlide(i) {
       const t = $('#bpTrack'); if (!t) return;
       const sl = t.children[i]; if (!sl) return;
-      t.scrollTo({ left: sl.offsetLeft - (t.clientWidth - sl.clientWidth) / 2, behavior: 'smooth' });
+      const halus = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      t.scrollTo({ left: (sl.offsetLeft - t.offsetLeft) - (t.clientWidth - sl.clientWidth) / 2, behavior: halus ? 'smooth' : 'auto' });
     }
     function bpSlideAktif() {
       const t = $('#bpTrack'); if (!t) return 0;
       const tengah = t.scrollLeft + t.clientWidth / 2; let best = 0, jarak = 1e9;
-      [...t.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - tengah); if (d < jarak) { jarak = d; best = i; } });
+      [...t.children].forEach((c, i) => { const d = Math.abs((c.offsetLeft - t.offsetLeft) + c.clientWidth / 2 - tengah); if (d < jarak) { jarak = d; best = i; } });
       return best;
     }
     function bpSlideScroll() {
@@ -1697,8 +1709,8 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     function berandaHidup() {
       // slider otomatis tiap 5 detik, berhenti saat dijeda / disentuh / tab tersembunyi
       if (BP_TIMER) clearInterval(BP_TIMER);
-      const gerakOk = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      if (gerakOk) BP_TIMER = setInterval(() => {
+      // V3.25: tetap berputar walau efek animasi Windows dimatikan (pindahnya langsung, tanpa geser halus)
+      BP_TIMER = setInterval(() => {
         const el = $('#berandaPublik'), t = $('#bpTrack');
         if (!el || el.style.display !== 'block' || !t || BP_JEDA || BP_JEDA_SENTUH || document.hidden) return;
         const n = t.children.length; bpKeSlide((bpSlideAktif() + 1) % n);
