@@ -1,0 +1,14 @@
+{
+  "name": "MadrasaTech Academy",
+  "short_name": "MTA Academy",
+  "description": "Portal kelas online MadrasaTech: Ide Jadi Aplikasi",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#064E3B",
+  "theme_color": "#064E3B",
+  "icons": [
+    { "src": "logo_icon_1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
