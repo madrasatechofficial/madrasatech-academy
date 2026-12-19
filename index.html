@@ -1486,8 +1486,22 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     function berandaMasuk() { toggleRegister(false); showLoginModal(); }
     function berandaDaftar() { showLoginModal(); toggleRegister(true); }
     function berandaKe(id) { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function karyaQuran() {
+      return {
+        judul: "Qur'an Harian MadrasaTech",
+        kategori: 'Tahfidz/TPQ',
+        oleh: 'Enep Syamsudin, S.Pd.',
+        deskripsi: 'Baca 114 surat dengan terjemahan Indonesia, latih hafalan dengan membuka dan menutup ayat, lalu atur target khatam. Gratis dan bisa dibaca offline setelah data tersimpan.',
+        demo: 'https://quran-harian-madrasatech.madrasatech-official.workers.dev/?r=ENEP5LH7V',
+        gambar: 'https://quran-harian-madrasatech.madrasatech-official.workers.dev/logo_icon_1024.png'
+      };
+    }
+    function sudahAdaQuran(url) {
+      return String(url || '').split(/[?#]/)[0].replace(/\/$/, '') === karyaQuran().demo.split('?')[0].slice(0,-1);
+    }
     function viewBeranda() {
-      const B = BERANDA || {};
+      const B = { ...(BERANDA || {}) };
+      B.karya = [karyaQuran(), ...(B.karya || []).filter(k => !sudahAdaQuran(k.demo))];
       const k = B.kontak || {};
       const wa = waLink(k.wa || '6285719357948', "Assalamu'alaikum Admin MadrasaTech, saya mau tanya tentang kelas MadrasaTech Academy.");
       const lynk = k.lynk || 'https:\/\/lynk.id/madrasatech';
@@ -1588,7 +1602,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
 
         ${(B.karya || []).length ? `<section class="bp-sec bp-rv" id="bpKarya" style="background:#fff;"><div class="bp-wrap">
           <div class="bp-kicker">PAMERAN KARYA</div><h2>Aplikasi Buatan Member</h2><p class="bp-sub">Hasil karya terbaik para peserta.</p>
-          <div class="bp-grid">${B.karya.map(c => `<div class="bp-kartu">${String(c.gambar).indexOf('https:') === 0 ? `<img class="bp-karya-img" src="${escapeHtml(c.gambar)}" alt="${escapeHtml(c.judul)}" loading="lazy">` : ''}<span class="bp-status" style="background:#e8f5ec;color:#0b6b3d;">${escapeHtml(c.kategori || 'Aplikasi')}</span><h3>${escapeHtml(c.judul)}</h3><p>${escapeHtml(c.deskripsi)}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#4b6a59;"><span>oleh ${escapeHtml(c.oleh)}</span>${String(c.demo).indexOf('https:') === 0 ? `<a href="${escapeHtml(c.demo)}" target="_blank" rel="noopener" style="color:#0b6b3d;font-weight:700;">Lihat →</a>` : ''}</div></div>`).join('')}</div>
+          <div class="bp-grid">${B.karya.map(c => `<div class="bp-kartu">${String(c.gambar).indexOf('https:') === 0 ? `<img class="bp-karya-img" ${sudahAdaQuran(c.demo) ? 'style="object-fit:contain"' : ''} src="${escapeHtml(c.gambar)}" alt="${escapeHtml(c.judul)}" loading="lazy">` : ''}<span class="bp-status" style="background:#e8f5ec;color:#0b6b3d;">${escapeHtml(c.kategori || 'Aplikasi')}</span><h3>${escapeHtml(c.judul)}</h3><p>${escapeHtml(c.deskripsi)}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#4b6a59;"><span>oleh ${escapeHtml(c.oleh)}</span>${String(c.demo).indexOf('https:') === 0 ? `<a href="${escapeHtml(c.demo)}" target="_blank" rel="noopener" style="color:#0b6b3d;font-weight:700;">Lihat →</a>` : ''}</div></div>`).join('')}</div>
         </div></section>` : ''}
 
         ${(B.panduan || []).length ? `<section class="bp-sec"><div class="bp-wrap">
@@ -5128,6 +5142,19 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     }
     function viewShowcase() {
       const all = APP_DATA.showcase || [];
+      const qh = karyaQuran();
+      const tampilQh = (SC_FILTER === 'Semua' || SC_FILTER === qh.kategori)
+        && !all.some(k => k.status === 'approved' && sudahAdaQuran(k.demoUrl));
+      const kartuQh = tampilQh ? `
+        <div class="sc-card">
+          <img class="sc-img" style="object-fit:contain;width:100%" src="${qh.gambar}" alt="">
+          <div class="sc-body">
+            <span class="sd-tag" style="align-self:flex-start">${qh.kategori}</span>
+            <h4>${qh.judul}</h4><div class="sc-by">${qh.oleh}</div>
+            <p class="sc-desc">${qh.deskripsi}</p>
+            <div class="sc-actions"><a class="btn small" href="${qh.demo}" target="_blank" rel="noopener">Buka aplikasi ↗</a></div>
+          </div>
+        </div>` : '';
       const pend = all.filter(x => x.status === 'pending');
       const shown = all.filter(x => (x.status === 'approved' || x.mine) && (SC_FILTER === 'Semua' || x.category === SC_FILTER));
       const card = (k, i) => {
@@ -5177,7 +5204,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
               <button class="btn small danger" onclick="handleReviewShowcase('${escapeHtml(k.id)}', 'rejected')">✕ Tolak</button></div>`).join('')}
           </div>` : ''}
         <div class="sd-chips">${['Semua'].concat(SC_CATS).map(c => `<button class="${SC_FILTER === c ? 'on' : ''}" onclick="SC_FILTER='${c}'; renderCurrentPage();">${c}</button>`).join('')}</div>
-        <div class="sc-grid">${shown.length ? shown.map(card).join('') : '<div class="card"><div class="empty-state">🖼️ Belum ada karya di kategori ini. Jadilah yang pertama!</div></div>'}</div>
+        <div class="sc-grid">${kartuQh}${shown.length ? shown.map(card).join('') : tampilQh ? '' : '<div class="card"><div class="empty-state">🖼️ Belum ada karya di kategori ini. Jadilah yang pertama!</div></div>'}</div>
       `;
     }
     function handleSubmitShowcase() {
