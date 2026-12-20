@@ -1406,6 +1406,15 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     // Pemanggilan Google Apps Script Backend via Promise
     // V3.16: versi Vercel memakai fetch ke Apps Script (REST API), versi Apps Script memakai google.script.run
     function apiCall(funcName, ...args) {
+      const run=()=>apiRequest(funcName,...args);
+      // Ulangi hanya pembacaan data. Jangan mengirim formulir atau WA dua kali.
+      if(!['getInitialData','getKursiGratis','getAcademyAdminData','getBerandaPublik','getWaStatus','getInvoices','previewAccessCode'].includes(funcName))return run();
+      return run().catch(err=>{
+        if(!/terhubung ke server|server sedang sibuk|network|failed to fetch/i.test(err.message))throw err;
+        return new Promise(resolve=>setTimeout(resolve,1000)).then(run);
+      });
+    }
+    function apiRequest(funcName, ...args) {
       const cfg = window.MT_CONFIG || {};
       if (cfg.API_URL) {
         return fetch(cfg.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: funcName, args: args }) })
@@ -2287,6 +2296,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
           answered = true;
           $('#loadingOverlay').style.display = 'none';
           if (dariCache) return; // tetap pakai data terakhir saat internet putus
+          if(!SESSION_TOKEN){tampilkanBeranda();showToast('Koneksi tidak stabil. Silakan coba lagi.',true);return;}
           showToast(err.message || 'Koneksi ke backend terputus.', true);
           // Render mockup data agar antarmuka tetap bisa dipelajari
           renderCurrentPage();
@@ -4155,9 +4165,9 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
 
         ${viewPesanSettings()}
 
-        ${viewWaSettings()}
+        <div id="adminWaSettings">${viewWaSettings()}</div>
 
-        ${viewInvoices()}
+        <div id="adminInvoices">${viewInvoices()}</div>
 
         <div class="card" style="margin-top:20px;">
           <h3>Daftar Angkatan</h3>
@@ -4267,8 +4277,8 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       if (INV_LOADING) return;
       INV_LOADING = true;
       apiCallAuth('getInvoices')
-        .then(res => { INV_LOADING = false; INV_DATA = res; if (currentPage === 'academy') renderCurrentPage(); })
-        .catch(err => { INV_LOADING = false; INV_DATA = { error: err.message }; if (currentPage === 'academy') renderCurrentPage(); });
+        .then(res => { INV_LOADING = false; INV_DATA = res; if (currentPage === 'academy' && $('#adminInvoices')) $('#adminInvoices').innerHTML=viewInvoices(); })
+        .catch(err => { INV_LOADING = false; INV_DATA = { error: err.message }; if (currentPage === 'academy' && $('#adminInvoices')) $('#adminInvoices').innerHTML=viewInvoices(); });
     }
     function invBadge(st) {
       const c = { 'Lunas': ['#dcfce7', '#14532d'], 'Belum Lunas': ['#fef3c7', '#92400e'], 'Batal': ['#e5e7eb', '#374151'] }[st] || ['#e5e7eb', '#374151'];
@@ -4489,8 +4499,8 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       if (WA_LOADING) return;
       WA_LOADING = true;
       apiCallAuth('getWaStatus')
-        .then(res => { WA_LOADING = false; WA_STATUS = res; if (currentPage === 'academy') renderCurrentPage(); })
-        .catch(err => { WA_LOADING = false; WA_STATUS = { error: err.message }; if (currentPage === 'academy') renderCurrentPage(); });
+        .then(res => { WA_LOADING = false; WA_STATUS = res; if (currentPage === 'academy' && $('#adminWaSettings')) $('#adminWaSettings').innerHTML=viewWaSettings(); })
+        .catch(err => { WA_LOADING = false; WA_STATUS = { error: err.message }; if (currentPage === 'academy' && $('#adminWaSettings')) $('#adminWaSettings').innerHTML=viewWaSettings(); });
     }
     function viewWaSettings() {
       if (!WA_STATUS) { setTimeout(loadWaStatus, 0); return '<div class="card" style="margin-top:20px;"><h3>📲 Notifikasi WhatsApp Otomatis</h3><div class="empty-state">Memuat pengaturan WhatsApp...</div></div>'; }
@@ -5671,7 +5681,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       if ($('#loginModal').style.display === 'flex' || $('#rgSuccess').style.display === 'flex') return;
       let done = false;
       try { done = !!localStorage.getItem(tourKey()); } catch (e) { done = true; }
-      if (!done) startTour(false);
+      if (!done && currentPage==='home') startTour(false);
     }
     function startTour(manual) {
       closeMenuSheet();
@@ -6015,12 +6025,14 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
 
     // Inisialisasi Saat Halaman Pertama Kali Dibuka
     setGreeting();
-    if (!SESSION_TOKEN && !new URLSearchParams(location.search).has('kode') && (/^#(gratis|teman)$/i.test(location.hash) || new URLSearchParams(location.search).has('gratis') || new URLSearchParams(location.search).has('teman'))) {
+    const mtParams=new URLSearchParams(location.search);
+    const directForm=/^#(gratis|teman|mandiri)$/i.test(location.hash)||['gratis','teman','mandiri'].some(k=>mtParams.has(k))||/^[A-Za-z0-9-]{6,30}$/.test(mtParams.get('kode')||'');
+    if (!SESSION_TOKEN && directForm) {
       $('#loadingOverlay').style.display = 'none';
     } else { fetchInitialData(); }
     document.addEventListener('DOMContentLoaded', siapkanLoginGoogle);
     // V3.20: link undangan berisi ?kode=... -> langsung buka form daftar dengan kode terisi
-    const LINK_KODE = (function () {
+    let LINK_KODE = (function () {
       try { const k = String(new URLSearchParams(location.search).get('kode') || '').trim(); return /^[A-Za-z0-9-]{6,30}$/.test(k) ? k.toUpperCase() : ''; } catch (e) { return ''; }
     })();
     function bukaLinkKode() {
@@ -6038,13 +6050,30 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       let ada = false;
       try { ada = /^#gratis$/i.test(location.hash) || new URLSearchParams(location.search).has('gratis'); } catch (e) {}
       const teman = /^#teman$/i.test(location.hash) || new URLSearchParams(location.search).has('teman');
-      const md=/^#mandiri$/i.test(location.hash);
+      const md=/^#mandiri$/i.test(location.hash)||mtParams.has('mandiri');
       if (!ada && !teman && !md) return;
       tampilkanBeranda();
       bukaGratis(md?'MD':teman);
     }
     document.addEventListener('DOMContentLoaded', bukaLinkGratis);
     window.addEventListener('hashchange', bukaLinkGratis);
+    // Apps Script menampilkan HTML di iframe sehingga parameter berasal dari halaman induk.
+    if (window.google?.script?.url && !SESSION_TOKEN) {
+      document.addEventListener('DOMContentLoaded',()=>google.script.url.getLocation(loc=>{
+        if(SESSION_TOKEN)return;
+        const prm=loc.parameter||{};
+        if(/^[A-Za-z0-9-]{6,30}$/.test(prm.kode||'')){
+          LINK_KODE=prm.kode.toUpperCase();
+          bukaLinkKode();
+          return;
+        }
+        const jalur=['mandiri','teman','gratis'].find(k=>prm[k]||loc.hash===k);
+        if(jalur){
+          tampilkanBeranda();
+          bukaGratis(jalur==='mandiri'?'MD':jalur==='teman');
+        }
+      }));
+    }
   </script>
 
   <!-- Modal Tambah / Edit Modul (V2.1) -->
