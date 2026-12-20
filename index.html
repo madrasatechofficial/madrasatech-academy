@@ -4045,6 +4045,67 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         .catch(err => { ACADEMY_LOADING = false; showToast(err.message, true); });
     }
 
+    function panelTeman() {
+      const t=ACADEMY_DATA.teman;
+      if (!t) return '';
+      const e=escapeHtml;
+      return `<section class="card" style="margin:14px 0;overflow-wrap:anywhere">
+        <h3>Sahabat Pendidik · Rp75.000</h3>
+        <p>${t.otomatis?'WhatsApp otomatis aktif. Persetujuan akan mengirim pesan melalui Fonnte.':'Mode manual. Buka draf lalu tekan Kirim di WhatsApp. Untuk otomatis, aktifkan Fonnte di pengaturan WhatsApp.'}</p>
+        <details><summary>Petunjuk pembayaran untuk verifikasi baru</summary>
+        <textarea id="tmBayar" rows="4" maxlength="600" style="width:100%">${e(t.bayar)}</textarea>
+        <button class="btn small" onclick="tmSimpan(this)">Simpan petunjuk</button></details>
+        <input type="search" placeholder="Cari kode TM, nama atau WA" aria-label="Cari pengajuan Sahabat Pendidik" style="margin:12px 0;width:100%" oninput="tmCari(this.value)">
+        <div id="tmRows">${t.rows.map((r,i)=>{
+          const cek=r.status==='Menunggu verifikasi', bayar=r.status==='Menunggu pembayaran';
+          const used=r.kodeTM && ACADEMY_DATA.codes.some(c=>c.code===r.kodeTM&&c.status==='used');
+          return `<details style="border-top:1px solid #94a3b844;padding:12px 0">
+          <summary style="cursor:pointer"><b>${e(r.referensi)} · ${e(r.nama)}</b> — ${e(used?'Akun aktif':r.status)}</summary>
+          <p>${e(r.angkatan)} · ${e(r.whatsapp)} · ${e(r.email)}</p>
+          <p>IG ${e(r.instagram)} · TikTok ${e(r.tiktok)} · YouTube ${e(r.youtube)}</p>
+          <div>${String(r.bukti||'').split('\n').filter(url=>url.startsWith('https://drive.google.com/')).map((url,n)=>`<a href="${e(url)}" target="_blank" rel="noopener">Bukti ${n+1}</a>`).join(' · ')}</div>
+          <p>${e(r.waTM||'')}</p>
+          ${cek?'<p>Periksa bukti berbagi ke 3 grup WA, follow IG dan TikTok, serta subscribe YouTube.</p>':''}
+          ${cek||bayar?`<button class="btn small" onclick="tmProses(${i},'${cek?'verifikasi':'lunas'}',this)">${cek?'Verifikasi & siapkan pembayaran':'Konfirmasi dana masuk & buat kode'}</button>`:''}
+          ${!used&&(bayar||r.status==='Lunas')?`<button class="btn secondary small" onclick="tmProses(${i},'draf',this)">Lihat draf WA</button>`:''}
+          <div id="tmHasil${i}" role="status"></div></details>`;
+        }).join('')||'Belum ada pengajuan.'}</div></section>`;
+    }
+    function tmCari(teks) {
+      document.querySelectorAll('#tmRows details').forEach((el,i)=>{
+        const r=ACADEMY_DATA.teman.rows[i];
+        el.hidden=![r.referensi,r.nama,r.whatsapp].join(' ').toLowerCase().includes(teks.trim().toLowerCase());
+      });
+    }
+    async function tmSimpan(btn) {
+      const s=$('#tmBayar').value.trim();
+      if(!confirm('Gunakan petunjuk berikut untuk verifikasi baru?\n'+s))return;
+      btn.disabled=true;
+      try { await apiCallAuth('simpanBayarTeman',s); ACADEMY_DATA.teman.bayar=s; showToast('Petunjuk disimpan.'); }
+      catch(err){showToast(err.message,true);} finally{btn.disabled=false;}
+    }
+    async function tmProses(i,aksi,btn) {
+      const t=ACADEMY_DATA.teman,r=t.rows[i],box=$('#tmHasil'+i);
+      if(aksi==='verifikasi' && $('#tmBayar').value.trim()!==t.bayar)return showToast('Simpan perubahan rekening dahulu.',true);
+      const cek=aksi==='verifikasi';
+      if(aksi!=='draf'&&!confirm(r.referensi+' · '+r.nama+' · '+r.whatsapp+'\n'+(cek?'Seluruh bukti sudah sesuai?\nRp75.000\n'+t.bayar:'Sudah cek mutasi rekening dan memastikan Rp75.000 masuk untuk peserta ini? Kode akses akan dibuat.')+'\n'+(t.otomatis?'Kirim WA sekarang melalui Fonnte?':'Siapkan draf WA?')))return;
+      btn.disabled=true;
+      try {
+        const res=await apiCallAuth('prosesTeman',r.referensi,aksi,r.whatsapp,r.email,t.bayar);
+        if(aksi!=='draf'){
+          r.status=res.status;r.waTM=res.info;r.kodeTM=res.kode;
+          const row=btn.closest('details');
+          row.querySelector('summary').textContent=r.referensi+' · '+r.nama+' — '+res.status;
+          row.querySelectorAll('button').forEach(b=>b.hidden=true);
+          row.querySelectorAll('p').forEach((p,n)=>{if(n>=2)p.hidden=true;});
+        }
+        box.innerHTML=`<p><b>${escapeHtml(res.info)}</b></p><div style="white-space:pre-wrap;margin:12px 0">${escapeHtml(res.pesan)}</div>
+        <a class="btn secondary small" href="${escapeHtml(waLink(res.wa,res.pesan))}" target="_blank" rel="noopener noreferrer">Buka draf di WhatsApp</a>
+        ${cek?`<button class="btn small" onclick="tmProses(${i},'lunas',this)">Konfirmasi dana masuk & buat kode</button>`:''}`;
+      } catch(err){showToast(err.message+' Segarkan daftar sebelum mencoba lagi.',true);}
+      finally{btn.disabled=false;}
+    }
+
     function viewAcademy() {
       if (!ACADEMY_DATA) return '<div class="card"><div class="empty-state">Memuat data peserta & angkatan...</div></div>';
       const { codes = [], students = [] } = ACADEMY_DATA;
@@ -4063,6 +4124,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
           <button class="btn secondary small" onclick="ACADEMY_DATA=null; renderCurrentPage();">↻ Segarkan</button>
         </div>
 
+        ${panelTeman()}
         <div class="stat-grid">
           <div class="card stat"><small>Angkatan</small><strong>${batches.length}</strong><div class="sub">${batches.filter(b => b.status === 'open').length} sedang dibuka</div></div>
           <div class="card stat"><small>Peserta Terdaftar</small><strong>${students.length}</strong><div class="sub">${students.filter(s => s.status === 'active').length} aktif</div></div>
