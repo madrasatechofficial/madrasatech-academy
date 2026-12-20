@@ -1678,7 +1678,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         oleh: 'Enep Syamsudin, S.Pd.',
         deskripsi: 'Baca 114 surat dengan terjemahan Indonesia, latih hafalan dengan membuka dan menutup ayat, lalu atur target khatam. Gratis dan bisa dibaca offline setelah data tersimpan.',
         demo: 'https://quran-harian-madrasatech.madrasatech-official.workers.dev/?r=ENEP5LH7V',
-        gambar: 'https://quran-harian-madrasatech.madrasatech-official.workers.dev/logo_icon_1024.png'
+        gambar: 'https://madrasatech-academy.madrasatech-official.workers.dev/thumbs/quran-harian.jpg'
       };
     }
     function sudahAdaQuran(url) {
@@ -1733,11 +1733,11 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
           </div>
           <div class="bp-hero-kartu">
             <div style="font-size:12px;letter-spacing:2px;color:#86efac;font-weight:700;">KOMUNITAS</div>
-            <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0 4px;"><span class="bp-angka">${B.totalMember != null ? B.totalMember : '…'}</span><b style="font-size:18px;">Member aktif</b></div>
+            ${B.tampilMember ? `<div style="display:flex;align-items:baseline;gap:8px;margin:6px 0 4px;"><span class="bp-angka">${B.totalMember != null ? B.totalMember : '…'}</span><b style="font-size:18px;">Member aktif</b></div>` : '<div style="font-family:Montserrat,Poppins,sans-serif;font-weight:900;font-size:26px;line-height:1.15;color:#fde047;margin:6px 0 4px;">Ide jadi aplikasi</div>'}
             <div style="color:#bbf7d0;font-size:13px;margin-bottom:14px;">Belajar &amp; berkarya bersama</div>
             ${batches.length ? batches.map(b => `
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);">
-                <div><b style="font-size:14px;">${escapeHtml(b.nama)}</b><div style="font-size:12px;color:#bbf7d0;">${b.peserta} peserta${b.kuota ? ' · kuota ' + b.kuota : ''}</div></div>${b===buka[0] ? '<span style="font-size:12px;color:#ffe59e;font-weight:700">Prioritas</span>' : statusBadge(b.status)}</div>`).join('') : '<div class="bp-skel" style="height:60px;opacity:.25"></div>'}
+                <div><b style="font-size:14px;">${escapeHtml(b.nama)}</b>${B.tampilMember ? `<div style="font-size:12px;color:#bbf7d0;">${b.peserta} peserta${b.kuota ? ' · kuota ' + b.kuota : ''}</div>` : ''}</div>${b===buka[0] ? '<span style="font-size:12px;color:#ffe59e;font-weight:700">Prioritas</span>' : statusBadge(b.status)}</div>`).join('') : '<div class="bp-skel" style="height:60px;opacity:.25"></div>'}
           </div>
         </div></section>
 
@@ -6342,6 +6342,175 @@ window.addEventListener('hashchange',bukaTautanBC);
 document.getElementById('mtaBC').addEventListener('close',()=>{if(location.hash==='#bagikan')history.replaceState(history.state,'',location.pathname+location.search)});
 bukaTautanBC();
 </script>
+
+<!-- CARA-DAFTAR-V1: panduan alur pendaftaran per jalur (20 Des 2026). Blok ini berdiri sendiri; hapus seluruh blok untuk mencabutnya. -->
+<style>
+#cdLayer{display:none;position:fixed;inset:0;z-index:10050;background:rgba(6,30,18,.72);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Poppins,Arial,sans-serif;color:#14261c}
+#cdLayer.on{display:block}
+#cdLayer .cd-kotak{max-width:640px;margin:0 auto;min-height:100%;background:#fff}
+#cdLayer .cd-hd{background:#0b6b3d;color:#fff;padding:18px 16px 16px;position:relative}
+#cdLayer .cd-hd small{display:block;font-size:12px;font-weight:700;color:#bff0d1}
+#cdLayer .cd-hd h2{margin:4px 44px 6px 0;font-size:24px;line-height:1.15;color:#fff}
+#cdLayer .cd-hd p{margin:0;font-size:14px;color:#e3f6ea}
+#cdLayer .cd-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:20px;cursor:pointer}
+#cdLayer .cd-zoom{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#cdLayer .cd-zoom span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:8px;padding:4px 8px;font-size:12.5px;font-weight:700}
+#cdLayer .cd-tabs{position:sticky;top:0;z-index:2;background:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 12px;border-bottom:1px solid #d7e6dc}
+#cdLayer .cd-tabs button{font:inherit;font-size:13px;font-weight:700;min-height:52px;border-radius:10px;border:2px solid #d7e6dc;background:#f6faf7;color:#14261c;cursor:pointer;line-height:1.2;padding:4px}
+#cdLayer .cd-tabs button b{display:block;font-size:11.5px;color:#4b5f55}
+#cdLayer .cd-tabs button.on{background:#0b6b3d;border-color:#0b6b3d;color:#fff}
+#cdLayer .cd-tabs button.on b{color:#d6f5e2}
+#cdLayer .cd-isi{padding:16px 16px 28px}
+#cdLayer .cd-ringkas{background:#e7f4ec;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+#cdLayer .cd-ringkas b{display:block;font-size:17px}
+#cdLayer ol{list-style:none;margin:0;padding:0;counter-reset:cd}
+#cdLayer ol>li{counter-increment:cd;position:relative;padding:0 0 18px 46px}
+#cdLayer ol>li::before{content:counter(cd);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#f5b700;color:#1d1600;font-weight:800;display:grid;place-items:center}
+#cdLayer ol>li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:#d7e6dc}
+#cdLayer ol>li:last-child::after{display:none}
+#cdLayer li h4{margin:4px 0 3px;font-size:16px;line-height:1.3;color:#14261c}
+#cdLayer li p{margin:0;font-size:14px;color:#3f5248;line-height:1.55}
+#cdLayer li ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:#3f5248}
+#cdLayer .cd-tip{border-left:4px solid #f5b700;background:#fffbea;padding:8px 10px;border-radius:0 8px 8px 0;font-size:13.5px;margin-top:6px}
+#cdLayer .cd-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:8px 0 0;padding:10px 14px;border-radius:12px;border:0;background:#0b6b3d;color:#fff;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+#cdLayer .cd-btn.wa{background:#1f9d55}
+#cdLayer .cd-btn.putih{background:#fff;color:#0b6b3d;border:2px solid #0b6b3d}
+#cdLayer .cd-bawah{border-top:1px solid #d7e6dc;margin-top:8px;padding-top:14px}
+#cdLayer .cd-bawah h3{margin:10px 0 2px;font-size:16px;color:#14261c}
+#cdLayer .cd-bawah p{margin:0;font-size:14px;color:#3f5248}
+#cdLayer button:focus-visible,#cdLayer a:focus-visible,.cd-pemicu:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
+.cd-pemicu{display:block;width:100%;margin:8px 0;padding:10px 12px;min-height:44px;border-radius:12px;border:2px dashed #0b6b3d;background:#f0faf4;color:#0b6b3d;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:center}
+</style>
+<div id="cdLayer" role="dialog" aria-modal="true" aria-labelledby="cdJudul">
+  <div class="cd-kotak">
+    <div class="cd-hd">
+      <small>BOOTCAMP AI BATCH 1 · MADRASATECH ACADEMY</small>
+      <h2 id="cdJudul">Cara daftar, langkah demi langkah</h2>
+      <p>Pilih jalur Anda. Ketiganya mengikuti kelas dan Zoom yang sama.</p>
+      <div class="cd-zoom"><span>Sab, 26 Des 2026</span><span>Sab, 2 Jan 2027</span><span>Sab, 9 Jan 2027</span><span>19.45–21.30 WIB</span></div>
+      <button type="button" class="cd-x" onclick="tutupCaraDaftar()" aria-label="Tutup panduan">✕</button>
+    </div>
+    <div class="cd-tabs" role="tablist">
+      <button type="button" data-cd="gratis" onclick="cdPilih('gratis')">Berbagi Kebaikan<b>Bebas biaya</b></button>
+      <button type="button" data-cd="sahabat" onclick="cdPilih('sahabat')">Sahabat Pendidik<b>Rp75.000</b></button>
+      <button type="button" data-cd="mandiri" onclick="cdPilih('mandiri')">Mandiri<b>Rp145.000</b></button>
+    </div>
+    <div class="cd-isi">
+      <div data-cdp="gratis">
+        <div class="cd-ringkas"><b>Jalur Berbagi Kebaikan</b>Bebas biaya untuk 10 peserta pertama yang bukti syaratnya disetujui admin.</div>
+        <ol>
+          <li><h4>Kerjakan 4 syarat, lalu screenshot</h4><ul><li>Bagikan flyer dan teks BC ke 3 grup WhatsApp (tombolnya ada di formulir)</li><li>Follow TikTok @madrasatech.official</li><li>Follow Instagram @madrasatech.official</li><li>Subscribe YouTube @madrasatech.official</li></ul><div class="cd-tip">Tutupi nomor telepon dan pesan pribadi orang lain. Screenshot boleh digabung jadi kolase.</div></li>
+          <li><h4>Isi formulir dan kirim</h4><p>Nama lengkap (untuk sertifikat), profesi, email (ini jadi akun login), nomor WhatsApp, username TikTok, Instagram dan YouTube. Unggah 1–6 screenshot, centang pernyataan, lalu tekan <b>Daftar tanpa biaya</b>.</p></li>
+          <li><h4>Simpan nomor referensi, lalu hubungi admin</h4><p>Muncul nomor referensi yang diawali <b>BK-</b>. Tekan <b>Lanjut ke WhatsApp admin</b> dan kirim pesannya.</p></li>
+          <li><h4>Tunggu kode akses dari admin</h4><p>Admin memeriksa bukti. Jika disetujui, kode akses <b>MT-XXXX-XXXX</b> dan link pendaftaran dikirim lewat WhatsApp. Tidak perlu transfer.</p></li>
+          <li><h4>Buat akun dengan kode</h4><p>Buka link di pesan WhatsApp. Isi data diri dengan <b>email yang sama</b> seperti di formulir, buat PIN minimal 6 karakter, lalu masukkan kode akses.</p></li>
+          <li><h4>Masuk dan ikut Zoom</h4><p>Setelah itu cukup tekan <b>Masuk</b> dengan email dan PIN. Link Zoom ada di menu <b>Bootcamp &amp; Jadwal</b>.</p></li>
+        </ol>
+        <button type="button" class="cd-btn" onclick="cdKeForm('gratis')">Isi formulir Berbagi Kebaikan</button>
+      </div>
+      <div data-cdp="sahabat" hidden>
+        <div class="cd-ringkas"><b>Jalur Sahabat Pendidik · Rp75.000</b>Syaratnya sama dengan Berbagi Kebaikan, ditambah satu pertanyaan dari admin dan investasi belajar Rp75.000.</div>
+        <ol>
+          <li><h4>Kerjakan 4 syarat, lalu screenshot</h4><ul><li>Bagikan flyer dan teks BC ke 3 grup WhatsApp</li><li>Follow TikTok @madrasatech.official</li><li>Follow Instagram @madrasatech.official</li><li>Subscribe YouTube @madrasatech.official</li></ul></li>
+          <li><h4>Isi formulir dan kirim</h4><p>Isi data diri dan username, unggah 1–6 screenshot, centang pernyataan, lalu tekan <b>Kirim pengajuan</b>.</p></li>
+          <li><h4>Simpan nomor referensi, lalu hubungi admin</h4><p>Muncul nomor referensi yang diawali <b>TM-</b>. Tekan <b>Lanjut ke WhatsApp admin</b> dan kirim pesannya.</p></li>
+          <li><h4>Jawab pertanyaan admin dan bayar Rp75.000</h4><p>Admin memeriksa bukti, mengajukan satu pertanyaan, lalu mengirim petunjuk pembayaran lewat WhatsApp. Setelah membayar, kirim bukti bayar beserta nomor referensi ke admin.</p></li>
+          <li><h4>Terima kode akses dan buat akun</h4><p>Setelah dana masuk, kode akses dan link pendaftaran dikirim lewat WhatsApp. Buka link, isi data dengan <b>email yang sama</b>, buat PIN, lalu masukkan kode.</p></li>
+          <li><h4>Masuk dan ikut Zoom</h4><p>Masuk dengan email dan PIN. Link Zoom ada di menu <b>Bootcamp &amp; Jadwal</b>.</p></li>
+        </ol>
+        <button type="button" class="cd-btn" onclick="cdKeForm('sahabat')">Isi formulir Sahabat Pendidik</button>
+      </div>
+      <div data-cdp="mandiri" hidden>
+        <div class="cd-ringkas"><b>Jalur Mandiri · Rp145.000</b>Tanpa syarat berbagi, follow atau subscribe.</div>
+        <ol>
+          <li><h4>Isi 4 data dan kirim</h4><p>Nama lengkap, profesi, email (jadi akun login) dan nomor WhatsApp. Tekan <b>Kirim pengajuan</b>.</p></li>
+          <li><h4>Simpan nomor referensi, lalu hubungi admin</h4><p>Muncul nomor referensi yang diawali <b>MD-</b>. Tekan <b>Lanjut ke WhatsApp admin</b> dan kirim pesannya.</p></li>
+          <li><h4>Bayar Rp145.000</h4><p>Admin mengirim petunjuk pembayaran lewat WhatsApp. Setelah membayar, kirim bukti bayar beserta nomor referensi ke admin.</p><div class="cd-tip">Sudah membayar lewat Lynk.id? Jangan transfer lagi. Cukup kirim bukti pembelian Lynk ke WhatsApp admin.</div></li>
+          <li><h4>Terima kode akses dan buat akun</h4><p>Setelah dana masuk, kode akses dan link pendaftaran dikirim lewat WhatsApp. Buka link, isi data dengan <b>email yang sama</b>, buat PIN, lalu masukkan kode.</p></li>
+          <li><h4>Masuk dan ikut Zoom</h4><p>Masuk dengan email dan PIN. Link Zoom ada di menu <b>Bootcamp &amp; Jadwal</b>.</p></li>
+        </ol>
+        <button type="button" class="cd-btn" onclick="cdKeForm('mandiri')">Isi formulir Mandiri</button>
+      </div>
+      <div class="cd-bawah">
+        <h3>Sudah dapat kode akses?</h3>
+        <p>Buka link dari admin, atau tekan tombol ini.</p>
+        <button type="button" class="cd-btn putih" onclick="tutupCaraDaftar();try{bpLaci(false)}catch(e){};berandaDaftar()">🔑 Daftar pakai kode</button>
+        <h3>Masih bingung?</h3>
+        <p>Tanyakan ke admin di WhatsApp 0857-1935-7948.</p>
+        <a class="cd-btn wa" href="https://wa.me/6285719357948?text=Assalamu%27alaikum%20Admin%20MadrasaTech%2C%20saya%20mau%20tanya%20cara%20daftar%20Bootcamp%20AI%20Batch%201." target="_blank" rel="noopener">💬 Chat admin di WhatsApp</a>
+        <a class="cd-btn putih" id="cdBagikan" href="#" target="_blank" rel="noopener">📤 Bagikan panduan ini ke WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var URL_PANDUAN = 'https://madrasatech-academy.madrasatech-official.workers.dev/#cara-daftar';
+  var ID = ['gratis','sahabat','mandiri'];
+  function el(s){ return document.querySelector(s); }
+  window.cdPilih = function(j){
+    if (ID.indexOf(j) < 0) j = 'gratis';
+    document.querySelectorAll('#cdLayer [data-cd]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-cd') === j); b.setAttribute('aria-selected', b.getAttribute('data-cd') === j); });
+    document.querySelectorAll('#cdLayer [data-cdp]').forEach(function(p){ p.hidden = p.getAttribute('data-cdp') !== j; });
+    var t = el('#cdLayer .cd-tabs'); if (t && el('#cdLayer').scrollTop > t.offsetTop) el('#cdLayer').scrollTop = t.offsetTop;
+  };
+  window.bukaCaraDaftar = function(j){
+    var L = el('#cdLayer'); if (!L) return;
+    cdPilih(j || 'gratis');
+    L.classList.add('on'); L.scrollTop = 0;
+    var x = el('#cdLayer .cd-x'); if (x) x.focus();
+  };
+  window.tutupCaraDaftar = function(){ var L = el('#cdLayer'); if (L) L.classList.remove('on'); };
+  window.cdKeForm = function(j){
+    tutupCaraDaftar();
+    try { bpLaci(false); } catch(e) {}
+    try { if (j === 'mandiri') bukaMandiri(); else if (j === 'sahabat') bukaTeman(); else bukaGratis(); } catch(e) {}
+  };
+  function jalurAktif(){
+    try { return mandiri ? 'mandiri' : (jalurTeman ? 'sahabat' : 'gratis'); } catch(e) { return 'gratis'; }
+  }
+  function pemicu(id, teks, onclick){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.className = 'cd-pemicu'; b.textContent = teks; b.onclick = onclick;
+    return b;
+  }
+  var antre = false;
+  function pasangTombol(){
+    antre = false;
+    var aksi = el('#bpBootcamp .bp-aksi');
+    if (aksi && !el('#cdBtnBootcamp')) aksi.parentNode.insertBefore(pemicu('cdBtnBootcamp', '📖 Bingung cara daftarnya? Lihat langkah demi langkah', function(){ bukaCaraDaftar('gratis'); }), aksi);
+    var laci = el('.bp-laci .bw');
+    if (laci && !el('#cdBtnLaci')) laci.insertBefore(pemicu('cdBtnLaci', '📖 Cara daftar', function(){ try{bpLaci(false)}catch(e){}; bukaCaraDaftar('gratis'); }), laci.firstChild);
+    var judul = el('#kgJudul');
+    if (judul && !el('#cdBtnForm')) judul.parentNode.insertBefore(pemicu('cdBtnForm', '📖 Bingung? Lihat cara daftar lengkap', function(){ bukaCaraDaftar(jalurAktif()); }), judul.nextSibling);
+    var wa = el('#temanWa');
+    if (wa && !el('#cdBtnHasil')) wa.parentNode.insertBefore(pemicu('cdBtnHasil', '📖 Apa langkah selanjutnya?', function(){ bukaCaraDaftar(jalurAktif()); }), wa.nextSibling);
+  }
+  function init(){
+    var bg = el('#cdBagikan');
+    if (bg) bg.href = 'https://wa.me/?text=' + encodeURIComponent('*Cara daftar Bootcamp AI Batch 1 • MadrasaTech Academy*\nPanduan langkah demi langkah untuk jalur Berbagi Kebaikan (gratis), Sahabat Pendidik (Rp75.000) dan Mandiri (Rp145.000):\n' + URL_PANDUAN);
+    var L = el('#cdLayer');
+    if (L) L.addEventListener('click', function(e){ if (e.target === L) tutupCaraDaftar(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') tutupCaraDaftar(); });
+    pasangTombol();
+    new MutationObserver(function(){ if (!antre) { antre = true; requestAnimationFrame(pasangTombol); } }).observe(document.body, { childList: true, subtree: true });
+    var h = '';
+    try { h = (location.hash || '').toLowerCase(); } catch(e) {}
+    var m = h.match(/^#cara(?:-(daftar|gratis|sahabat|mandiri))?$/);
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('cara'); } catch(e) {}
+    if (m || q !== null) bukaCaraDaftar(m && m[1] && m[1] !== 'daftar' ? m[1] : q);
+    if (window.google && google.script && google.script.url) {
+      google.script.url.getLocation(function(loc){
+        var p = (loc && loc.parameter) || {};
+        if (p.cara !== undefined) bukaCaraDaftar(p.cara);
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<!-- /CARA-DAFTAR-V1 -->
 
 </body>
 </html>
