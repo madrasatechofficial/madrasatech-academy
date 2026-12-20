@@ -1464,8 +1464,18 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     // ============================================================
     // V3.17: BERANDA PUBLIK — tampil untuk tamu sebelum login (promosi + pintu masuk member)
     // ============================================================
-    const BERANDA_CACHE = 'mt_beranda_v317';
+    const BERANDA_CACHE = 'mt_beranda_v327';
     let BERANDA = null;
+function nomorBatch_(b){
+  const m=String(b.name || b.nama || '').match(/\bbatch\s*(?:ke\s*)?[-#:]?\s*(\d+)/i);
+  return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
+}
+function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
+    function judulBootcamp(batches) {
+      const b = (batches || []).slice().sort(urutBatch_).find(b=>/^(open|aktif|buka)$/i.test(b.status) && (!(Number(b.kuota)>0) || Number(b.peserta)<Number(b.kuota)));
+      const angka=b && nomorBatch_(b);
+      return angka && angka!==Number.MAX_SAFE_INTEGER ? 'Bootcamp AI Batch '+angka : 'Bootcamp AI';
+    }
     function tampilkanBeranda() {
       const el = $('#berandaPublik');
       if (!el) return;
@@ -1518,7 +1528,11 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     function tampilSisaGratis() {
       document.querySelectorAll('.kg-sisa-teks').forEach(el => { el.textContent = teksSisaGratis(); });
       const box = $('#kgSisa');
-      if (jalurTeman || !box || !KG_INFO) return;
+      if (!box || !KG_INFO) return;
+      if (jalurTeman) {
+        $('#batchTeman').textContent = KG_INFO.batchName ? 'Angkatan: ' + KG_INFO.batchName : 'Belum ada angkatan yang tersedia.';
+        return;
+      }
       const pct = Math.min(100, Math.round((KG_INFO.terisi || 0) / (KG_INFO.kuota || 10) * 100));
       box.innerHTML = KG_INFO.buka
         ? `<div style="display:flex;justify-content:space-between;gap:8px;"><span>Sisa <b>${KG_INFO.sisa}</b> dari ${KG_INFO.kuota} tempat bebas biaya</span><span>${KG_INFO.terisi} terisi</span></div><div class="kg-bar"><i style="width:${pct}%"></i></div>${KG_INFO.batchName ? '<div style="margin-top:6px;">Untuk ' + escapeHtml(KG_INFO.batchName) + '</div>' : ''}`
@@ -1530,7 +1544,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     }
     function teksBagikanKelas() {
       return "Assalamu’alaikum. Mari belajar membuat aplikasi untuk kebutuhan sekolah bersama MadrasaTech Academy.\n\n" +
-        "Bootcamp AI Batch 2 • Zoom pada 26 Desember 2026, 2 dan 9 Januari 2027, pukul 19.45–21.30 WIB. Rekaman tersedia.\n\n" +
+        judulBootcamp((BERANDA || {}).batches) + " • Zoom pada 26 Desember 2026, 2 dan 9 Januari 2027, pukul 19.45–21.30 WIB. Rekaman tersedia.\n\n" +
         "*Berbagi Kebaikan* • Bebas biaya bagi 10 pendaftar pertama yang memenuhi syarat\n" + LINK_APP_PUBLIK + "/#gratis\n\n*Sahabat Pendidik* • Investasi belajar Rp75.000\n" + LINK_APP_PUBLIK + "/#teman\n\nUntuk kedua jalur, bagikan pesan ini ke 3 grup WhatsApp, ikuti Instagram dan TikTok @madrasatech.official, subscribe https://www.youtube.com/@madrasatech.official lalu unggah bukti. Sahabat Pendidik juga menjawab satu pertanyaan admin dan mengonfirmasi pembayaran.\n\n*Mandiri* • Investasi belajar Rp145.000 tanpa syarat berbagi atau mengikuti akun\nhttps://lynk.id/madrasatech/7nok3zorn08x\n\n📖 Qur’an Harian bebas biaya untuk semua\nhttps://quran-harian-madrasatech.madrasatech-official.workers.dev/?r=ENEP5LH7V";
     }
     let jalurTeman = false;
@@ -1563,6 +1577,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       $('#gratisView').style.display = 'block';
       $('#kgKicker').textContent=jalurTeman?'INVESTASI BELAJAR · Rp75.000':'BEBAS BIAYA · 10 PESERTA PERTAMA';
       $('#kgJudul').textContent=jalurTeman?'Jalur Sahabat Pendidik':'Jalur Berbagi Kebaikan';
+      $('#batchTeman').style.display='none';
       $('#kgForm').style.display='block';
       $('#kgPin').style.display=jalurTeman?'none':'';
       $('#kgHabis').style.display='none';
@@ -1570,8 +1585,10 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       $('#btnKlaim').style.display='';
       $('#btnKlaim').textContent=jalurTeman?'Kirim pengajuan':'Daftar tanpa biaya';
       kgErr('');
-      const share = $('#kgShare'); if (share) share.href = waLink('', teksBagikanKelas());
+      const share = $('#kgShare'); if(share) share.onclick=()=>{share.href=waLink('',teksBagikanKelas());}; if (share) share.href = waLink('', teksBagikanKelas());
       if (jalurTeman) {
+        $('#batchTeman').style.display='block';
+        if (KG_INFO) tampilSisaGratis(); else muatKursiGratis();
         $('#kgSisa').textContent='Unggah bukti, lalu lanjutkan ke WhatsApp admin untuk menjawab satu pertanyaan dan mengonfirmasi pembayaran. Kode akses dikirim setelah verifikasi.';
         $('#loginModal').scrollTop=0;
         return;
@@ -1692,8 +1709,8 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
         if (t === 'full' || t === 'penuh') return '<span class="bp-status" style="background:#fee2e2;color:#991b1b;">PENUH</span>';
         return '<span class="bp-status" style="background:#e5e7eb;color:#374151;">' + escapeHtml(s || 'Selesai') + '</span>';
       };
-      const batches = B.batches || [];
-      const buka = batches.filter(b => /^(open|aktif|buka)$/i.test(b.status));
+      const batches = (B.batches || []).slice().sort(urutBatch_);
+      const buka = batches.filter(b => /^(open|aktif|buka)$/i.test(b.status) && (!(Number(b.kuota)>0) || Number(b.peserta)<Number(b.kuota)));
       return `
         <div class="bp-top"><div class="bp-wrap">
           <div class="bp-logo">${logo ? `<img src="${escapeHtml(logo)}" alt="Logo MadrasaTech">` : ''}<div>Madrasa<span style="color:#86efac">Tech</span> Academy<small>IDE JADI APLIKASI</small></div></div>
@@ -1726,20 +1743,20 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
             <div style="font-size:12px;letter-spacing:2px;color:#86efac;font-weight:700;">KOMUNITAS</div>
             <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0 4px;"><span class="bp-angka">${B.totalMember != null ? B.totalMember : '…'}</span><b style="font-size:18px;">Member aktif</b></div>
             <div style="color:#bbf7d0;font-size:13px;margin-bottom:14px;">Belajar &amp; berkarya bersama</div>
-            ${batches.length ? batches.slice(-4).reverse().map(b => `
+            ${batches.length ? batches.map(b => `
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);">
-                <div><b style="font-size:14px;">${escapeHtml(b.nama)}</b><div style="font-size:12px;color:#bbf7d0;">${b.peserta} peserta${b.kuota ? ' · kuota ' + b.kuota : ''}</div></div>${statusBadge(b.status)}</div>`).join('') : '<div class="bp-skel" style="height:60px;opacity:.25"></div>'}
+                <div><b style="font-size:14px;">${escapeHtml(b.nama)}</b><div style="font-size:12px;color:#bbf7d0;">${b.peserta} peserta${b.kuota ? ' · kuota ' + b.kuota : ''}</div></div>${b===buka[0] ? '<span style="font-size:12px;color:#ffe59e;font-weight:700">Prioritas</span>' : statusBadge(b.status)}</div>`).join('') : '<div class="bp-skel" style="height:60px;opacity:.25"></div>'}
           </div>
         </div></section>
 
         <section class="bp-sec bp-rv" id="bpBootcamp"><div class="bp-wrap">
           <div class="bp-kicker">PROGRAM INTENSIF</div>
-          <h2>Bootcamp AI Batch 2</h2>
+          <h2>${judulBootcamp(batches)}</h2>
           <p class="bp-sub">Bawa satu kebutuhan dari sekolah Anda. Kita akan belajar mengubahnya menjadi aplikasi dalam tiga pertemuan. Pilih jalur partisipasi yang sesuai.</p>
           <div class="bp-grid">
             <div class="bp-zoom">
               <div style="font-family:Montserrat,Poppins,sans-serif;font-weight:900;font-size:22px;">🎥 BOOTCAMP LIVE ZOOM</div>
-              <div style="font-size:13px;margin-top:2px;">${buka.length ? 'Pendaftaran dibuka: ' + buka.map(b => escapeHtml(b.nama)).join(', ') : 'Malam Minggu · 19.45–21.30 WIB'}</div>
+              <div style="font-size:13px;margin-top:2px;">${buka.length ? 'Prioritas pendaftaran: ' + escapeHtml(buka[0].nama) : 'Malam Minggu · 19.45–21.30 WIB'}</div>
               ${(B.jadwal || []).length ? B.jadwal.map(j => `<div class="bp-tgl"><span>${fmtTgl(j.mulai)}</span><span style="font-weight:600;">${jam(j.mulai)}</span></div>`).join('') : (BERANDA ? '<div class="bp-tgl"><span>Jadwal berikutnya segera diumumkan</span></div>' : '<div class="bp-skel" style="height:44px;opacity:.4;margin-top:8px"></div>')}
               <div style="font-size:12.5px;margin-top:10px;">Ada rekaman, bisa diputar ulang.</div>
             </div>
@@ -4022,7 +4039,9 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
 
     function viewAcademy() {
       if (!ACADEMY_DATA) return '<div class="card"><div class="empty-state">Memuat data peserta & angkatan...</div></div>';
-      const { batches = [], codes = [], students = [] } = ACADEMY_DATA;
+      const { codes = [], students = [] } = ACADEMY_DATA;
+      const batches=(ACADEMY_DATA.batches || []).slice().sort(urutBatch_);
+      const prioritas = batches.find(b => b.status === "open" && (!(Number(b.quota)>0) || Number(b.filled)<Number(b.quota)));
       const batchName = id => { const b = batches.find(x => String(x.id) === String(id)); return b ? b.name : '-'; };
       const shownCodes = codes.filter(c => !ACADEMY_CODE_FILTER || String(c.batchId) === ACADEMY_CODE_FILTER).slice().reverse();
       const unusedShown = shownCodes.filter(c => c.status === 'unused');
@@ -4059,7 +4078,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
             <h3>Buat Kode Akses</h3>
             <label style="font-size:12px; color:var(--muted);">Untuk angkatan</label>
             <select id="codeBatch">
-              ${batches.length ? batches.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)} (${b.filled}/${Number(b.quota) || '∞'})</option>`).join('') : '<option value="">Buat angkatan dulu</option>'}
+              ${batches.length ? batches.map(b => `<option value="${escapeHtml(b.id)}" ${b === prioritas ? "selected" : ""}>${escapeHtml(b.name)} (${b.filled}/${Number(b.quota) || '∞'})</option>`).join('') : '<option value="">Buat angkatan dulu</option>'}
             </select>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <div><label style="font-size:12px; color:var(--muted);">Jalur partisipasi</label>
@@ -6108,6 +6127,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       <div id="gratisView" style="display:none;">
         <div class="rg-kicker" id="kgKicker">BEBAS BIAYA · 10 PESERTA PERTAMA</div>
         <h3 id="kgJudul" style="margin-top:2px;">Daftar tanpa biaya</h3>
+        <div id="batchTeman" style="display:none;font-weight:600;margin-bottom:8px"></div>
         <div id="kgSisa" class="kg-sisa">⏳ Mengecek sisa kursi...</div>
         <div id="kgForm">
           <div class="rg-cap" style="margin-top:14px;">LANGKAH 1 · KERJAKAN SYARATNYA</div>
