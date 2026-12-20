@@ -1527,7 +1527,6 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
     // ============================================================
     // V3.26: CHECKOUT KURSI GRATIS — 10 pendaftar pertama klaim sendiri
     // ============================================================
-    const LINK_APP_PUBLIK = 'https:\/\/madrasatech-academy.madrasatech-official.workers.dev';
     let KG_INFO = null, KG_FILES = [], kgPending = null;
     function muatKursiGratis() {
       if (kgPending) return kgPending;
@@ -1558,11 +1557,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       $('#btnKlaim').style.display = KG_INFO.buka ? '' : 'none';
       
     }
-    function teksBagikanKelas() {
-      return "Assalamu’alaikum. Mari belajar membuat aplikasi untuk kebutuhan sekolah bersama MadrasaTech Academy.\n\n" +
-        judulBootcamp((BERANDA || {}).batches) + " • Zoom pada 26 Desember 2026, 2 dan 9 Januari 2027, pukul 19.45–21.30 WIB. Rekaman tersedia.\n\n" +
-        "*Berbagi Kebaikan* • Bebas biaya bagi 10 pendaftar pertama yang memenuhi syarat\n" + LINK_APP_PUBLIK + "/#gratis\n\n*Sahabat Pendidik* • Investasi belajar Rp75.000\n" + LINK_APP_PUBLIK + "/#teman\n\nUntuk kedua jalur, bagikan pesan ini ke 3 grup WhatsApp, ikuti Instagram dan TikTok @madrasatech.official, subscribe https://www.youtube.com/@madrasatech.official lalu unggah bukti. Sahabat Pendidik juga menjawab satu pertanyaan admin dan mengonfirmasi pembayaran.\n\n*Mandiri* • Investasi belajar Rp145.000 tanpa syarat berbagi atau mengikuti akun\nhttps://madrasatech-academy.madrasatech-official.workers.dev/#mandiri\n\n📖 Qur’an Harian bebas biaya untuk semua\nhttps://quran-harian-madrasatech.madrasatech-official.workers.dev/?r=ENEP5LH7V";
-    }
+    function teksBagikanKelas() { return bcPesan; }
     let jalurTeman=false,mandiri=false;
     function bukaMandiri(){bukaGratis('MD');}
     function bukaTeman() { bukaGratis(true); }
@@ -6305,7 +6300,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
 <a id="bcWA" target="_blank" rel="noopener" style="display:block;background:transparent;padding:5px">WhatsApp • kirim teks saja</a>
 </dialog>
 <script>
-const bcPesan="*MADRASATECH ACADEMY • IDE JADI APLIKASI*\nBootcamp AI Batch 1 untuk pendidik\n\nAssalamu’alaikum, Bapak/Ibu. Yuk, belajar membuat aplikasi sekolah dari nol bersama mentor.\n\n🗓 Zoom • 26 Des 2026, 2 & 9 Jan 2027\n19.45–21.30 WIB • Rekaman tersedia\n\n🌱 *Berbagi Kebaikan* • Bebas biaya untuk 10 peserta pertama yang memenuhi syarat\nhttps://madrasatech-academy.madrasatech-official.workers.dev/#gratis\n\n🤝 *Sahabat Pendidik* • Investasi belajar Rp75.000\nhttps://madrasatech-academy.madrasatech-official.workers.dev/#teman\n\nUntuk keduanya, bagikan ke 3 grup WA, ikuti Instagram dan TikTok @madrasatech.official, subscribe YouTube @madrasatech.official, lalu unggah bukti. Jalur Sahabat juga menjawab satu pertanyaan admin dan konfirmasi pembayaran.\n\n📚 *Mandiri* • Investasi belajar Rp145.000 tanpa syarat berbagi atau mengikuti akun\nhttps://madrasatech-academy.madrasatech-official.workers.dev/#mandiri\n\n📖 *Qur’an Harian* • Gratis untuk semua\nhttps://quran-harian-madrasatech.madrasatech-official.workers.dev/?r=ENEP5LH7V";
+const bcPesan="*MADRASATECH ACADEMY • IDE JADI APLIKASI*\nBootcamp AI Batch 1 untuk pendidik\n\nAssalamu’alaikum, Bapak/Ibu. Yuk, belajar membuat aplikasi sekolah dari nol bersama mentor.\n\n🗓 Zoom • 26 Des 2026, 2 & 9 Jan 2027\n19.45–21.30 WIB • Rekaman tersedia\n\n🌱 *Berbagi Kebaikan* • Bebas biaya untuk 10 peserta pertama yang memenuhi syarat\nhttps://script.google.com/macros/s/AKfycbyeMYh_m09_feLM1pNB2TbfqmFhQSTK7XbfZt4ygtg57VApgY7ovXtV6UYWgitxVz5R/exec?gratis=1\n\n🤝 *Sahabat Pendidik* • Investasi belajar Rp75.000\nhttps://script.google.com/macros/s/AKfycbyeMYh_m09_feLM1pNB2TbfqmFhQSTK7XbfZt4ygtg57VApgY7ovXtV6UYWgitxVz5R/exec?teman=1\n\nUntuk keduanya, bagikan ke 3 grup WA, ikuti Instagram dan TikTok @madrasatech.official, subscribe YouTube @madrasatech.official, lalu unggah bukti. Jalur Sahabat juga menjawab satu pertanyaan admin dan konfirmasi pembayaran.\n\n📚 *Mandiri* • Investasi belajar Rp145.000 tanpa syarat berbagi atau mengikuti akun\nhttps://script.google.com/macros/s/AKfycbyeMYh_m09_feLM1pNB2TbfqmFhQSTK7XbfZt4ygtg57VApgY7ovXtV6UYWgitxVz5R/exec?mandiri=1\n\n📖 *Qur’an Harian* • Gratis untuk semua\nhttps://quran-harian-madrasatech.madrasatech-official.workers.dev/?r=ENEP5LH7V";
 let bcFile;
 function tutupBC(){document.getElementById('mtaBC').close()}
 function bukaBC(){
