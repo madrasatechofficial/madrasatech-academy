@@ -2320,6 +2320,26 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
     }
 
     // Router Render Halaman
+    async function showMtaStudio(container) {
+      if(location.origin!=='https://madrasatech-academy.madrasatech-official.workers.dev'||!SESSION_TOKEN||CURRENT_USER.role!=='admin'||!window.crypto?.subtle)return;
+      const account=CURRENT_USER;
+      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(account.email||'').trim().toLowerCase()));
+      if(Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')!=='e0ade86a116054213dc0d415936f3164b37cd2afe6fc2b6a4e7c933ba116353e'||CURRENT_USER!==account||currentPage!=='home'||container.querySelector('#mtaStudio'))return;
+      const panel=document.createElement('div');
+      panel.id='mtaStudio';panel.className='card';
+      panel.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;padding:16px;background:#093d30;color:white;border-radius:16px';
+      panel.innerHTML='<div style="flex:1;min-width:145px"><b>Studio MTA</b><div style="font-size:13px;color:#ceebdd">Teleprompter · Rekaman · Video TTS</div></div><button type="button" style="background:#ffe48d;color:#302505;border:0;padding:12px 18px;border-radius:12px;cursor:pointer;font-weight:bold">Buka Studio ↗</button>';
+      panel.querySelector('button').onclick=()=>{
+        if(!SESSION_TOKEN||CURRENT_USER!==account||account.role!=='admin')return;
+        const form=document.createElement('form'),field=document.createElement('input');
+        form.action='https://mta-studio-enep.vercel.app/api/studio';form.method='post';form.target='_blank';form.rel='noopener';
+        field.type='hidden';field.name='token';field.value=SESSION_TOKEN;
+        form.append(field);document.body.append(form);form.submit();form.remove();
+      };
+      container.prepend(panel);
+    }
+
+
     function renderCurrentPage() {
       const container = $('#pageContainer');
       if (['projects', 'notes', 'business', 'academy'].includes(currentPage) && CURRENT_USER.role !== 'admin') {
@@ -2328,6 +2348,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       switch (currentPage) {
         case 'home':
           container.innerHTML = viewHome();
+          showMtaStudio(container);
           break;
         case 'modules':
           container.innerHTML = viewModules();
