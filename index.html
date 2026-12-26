@@ -1288,6 +1288,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
     <main class="main-content">
       <!-- V2.8: Header versi HP -->
       <div class="m-header" id="mHeader">
+        <button hidden type="button" id="mBack" aria-label="Kembali" onclick="mtaBack()" style="flex:0 0 42px;height:42px;border:0;border-radius:50%;background:#e1f5ec;color:#09543c;font:bold 24px sans-serif;cursor:pointer">←</button>
         <div class="m-avatar" id="mAvatar">MT</div>
         <div style="min-width:0;">
           <div class="m-hname" id="mName">Assalamu'alaikum!</div>
@@ -2176,6 +2177,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
 
     // V2.4: Logout / ganti akun
     function handleLogout() {
+      mtaNavKey = ''; closeMenuSheet(true); $('#mBack').hidden=true; $('#pageContainer').replaceChildren();
       const oldToken = SESSION_TOKEN;
       SESSION_TOKEN = null;
       try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(DATA_CACHE_KEY); } catch (e) {}
@@ -2235,7 +2237,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
           if (c && c.token === SESSION_TOKEN && c.data && c.data.success && c.data.currentUser && c.data.currentUser.isLoggedIn) {
             APP_DATA = siapkanKelas26(c.data); CURRENT_USER = c.data.currentUser; dariCache = true;
             $('#loadingOverlay').style.display = 'none';
-            applyRoleUI(); renderCurrentPage();
+            applyRoleUI(); startMtaNavigation(); renderCurrentPage();
           }
         } catch (e) {}
       }
@@ -2251,9 +2253,11 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         $('#loadingText').innerHTML = 'Server belum merespons. Periksa koneksi internet, lalu <button class="btn small" onclick="location.reload()">Muat Ulang</button>';
       }, 40000);
 
-      apiCall('getInitialData', SESSION_TOKEN)
+      const requestedSession = SESSION_TOKEN;
+      apiCall('getInitialData', requestedSession)
         .then(res => {
           answered = true;
+          if (requestedSession !== SESSION_TOKEN) return;
           if (!res) {
             $('#loadingText').textContent = '⚠ Server mengirim data kosong. Pastikan Code.gs terbaru sudah dipasang & di-deploy versi baru.';
             return;
@@ -2281,7 +2285,8 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
               }
             }
             applyRoleUI();
-            renderCurrentPage();
+            startMtaNavigation();
+            if (!mtaRoute() || mtaRoute().kind==='page') renderCurrentPage();
             setTimeout(maybeStartTour, 900);
           } else {
             showToast(res.error || 'Gagal memuat data database.', true);
@@ -2289,6 +2294,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         })
         .catch(err => {
           answered = true;
+          if (requestedSession !== SESSION_TOKEN) return;
           $('#loadingOverlay').style.display = 'none';
           if (dariCache) return; // tetap pakai data terakhir saat internet putus
           if(!SESSION_TOKEN){tampilkanBeranda();showToast('Koneksi tidak stabil. Silakan coba lagi.',true);return;}
@@ -2308,14 +2314,104 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
     function totalLessons() { return APP_DATA.lessons.length || 1; }
     function completedLessonsCount() { return APP_DATA.lessons.filter(l => isLessonDone(l.id)).length; }
 
+    // Riwayat hanya berisi lokasi tampilan. Sesi dan data akun tetap di luar history.
+    let mtaNavKey = '', mtaRestoring = false;
+    function mtaRoute() {
+      const r = history.state?.mta;
+      return mtaNavKey && r?.key === mtaNavKey ? r : null;
+    }
+    function mtaSave(r, push=false) {
+      history[push ? 'pushState' : 'replaceState']({...history.state, mta:r}, '');
+      $('#mBack').hidden = !r.depth;
+    }
+    function startMtaNavigation() {
+      if (!SESSION_TOKEN || !CURRENT_USER.isLoggedIn) {
+        mtaNavKey = '';
+        $('#mBack').hidden = true;
+        currentPage = 'home';
+        return;
+      }
+      if (mtaNavKey) return;
+      mtaNavKey = Math.random().toString(36).slice(2);
+      currentPage = 'home';
+      history.scrollRestoration = 'manual';
+      const root = {key:mtaNavKey, page:'home', kind:'page', depth:0, y:0};
+      // Satu langkah pengaman di Beranda. Back berikutnya tetap boleh meninggalkan aplikasi.
+      if (history.state?.mta && !history.state.mta.first) {
+        // Muat ulang tidak perlu menambah entri Beranda lagi.
+        mtaSave(root);
+      } else {
+        mtaSave({...root, first:true});
+        mtaSave(root, true);
+      }
+    }
+    function mtaVisit(kind, id) {
+      const old = mtaRoute();
+      if (!old || mtaRestoring) return;
+      const page = currentPage;
+      const tab = kind === 'lesson' ? LS_TAB : undefined;
+      const same = old.kind === kind && old.id === id && old.page === page && old.tab === tab;
+      if (same) {
+        if (old.menu) history.back();
+        return;
+      }
+      if (!old.menu) mtaSave({...old, y:scrollY});
+      mtaSave({key:mtaNavKey, kind, id, page, tab,
+        moduleDepth:kind==='lesson' ? (old.kind==='module' ? old.depth : old.moduleDepth) : undefined,
+        moduleId:kind==='lesson' ? (old.kind==='module' ? old.id : old.moduleId) : undefined,
+        depth:old.depth+(old.menu?0:1), y:0}, !old.menu);
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    function mtaRestore(r) {
+      mtaRestoring = true;
+      try {
+        navigateTo(r.page);
+        if (currentPage === r.page) {
+          if (r.kind === 'module') openModuleDetail(r.id);
+          if (r.kind === 'lesson') { LS_TAB = r.tab; openLessonPlayer(r.id); }
+        }
+        $('#mBack').hidden = !r.depth;
+        window.scrollTo({top:r.y || 0,behavior:'instant'});
+      } finally { mtaRestoring = false; }
+    }
+    window.addEventListener('popstate', () => {
+      if (!SESSION_TOKEN || !CURRENT_USER.isLoggedIn || !mtaNavKey) return;
+      const r = mtaRoute();
+      if (!r) {
+        if (history.state?.mta) {
+          mtaSave({key:mtaNavKey,page:'home',kind:'page',depth:0,y:0,first:true});
+          mtaRestore(mtaRoute());
+        }
+        return;
+      }
+      if ($('#mSheet').classList.contains('show') && !r.menu) {
+        closeMenuSheet(true);
+        $('#mBack').hidden = !r.depth;
+        return;
+      }
+      mtaRestore(r);
+      if (r.menu) openMenuSheet(true);
+      if (r.first) showToast('Sudah di Beranda. Tekan kembali sekali lagi untuk meninggalkan aplikasi.');
+    });
+    function mtaBack() {
+      if (mtaRoute()?.depth) history.back();
+      else navigateTo('home');
+    }
+    function mtaReturnModule(id) {
+      const r = mtaRoute();
+      if (r?.moduleDepth != null && r.moduleId === id) history.go(r.moduleDepth-r.depth);
+      else openModuleDetail(id);
+    }
+
     // Navigasi Antar Halaman
     function navigateTo(pageId) {
       currentPage = pageId;
       $$('.nav-list button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.page === pageId);
       });
-      closeMenuSheet();
+      closeMenuSheet(true);
       renderCurrentPage();
+      mtaVisit("page");
       try { window.scrollTo(0, 0); } catch (e) {}
     }
 
@@ -2644,11 +2740,13 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
     // Rincian Materi dalam Satu Modul
     function openModuleDetail(moduleId) {
       const mod = APP_DATA.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      mtaVisit('module', moduleId);
       const modLessons = APP_DATA.lessons.filter(l => l.moduleId === moduleId).sort((a,b) => a.order - b.order);
 
       $('#pageContainer').innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px;">
-          <button class="btn secondary small" onclick="renderCurrentPage()">← Kembali ke Daftar Modul</button>
+          <button class="btn secondary small" onclick="mtaBack()">← Kembali</button>
           <button class="btn small" onclick="loadLessonToEdit('', '${mod.id}'); navigateTo('admin');">+ Tambah Materi (Admin)</button>
         </div>
 
@@ -2891,10 +2989,11 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         `;
       }
 
+      mtaVisit('lesson', lessonId);
       $('#pageContainer').innerHTML = `
         <!-- Top Action Bar -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-          <button class="btn secondary small" onclick="openModuleDetail('${mod.id}')">← Kembali ke Modul</button>
+          <button class="btn secondary small" onclick="mtaReturnModule('${mod.id}')">← Kembali ke Modul</button>
           <div style="display:flex; align-items:center; gap:8px;">
             <button class="btn ${isDone ? 'secondary' : ''} small" id="btnToggleDoneClassroom" onclick="handleToggleLessonFromClassroom('${lesson.id}')">
               ${isDone ? '✓ Sudah Diselesaikan' : 'Tandai Selesai (Mark as Done)'}
@@ -3009,7 +3108,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
                     ${escapeHtml(nextLesson.title)} →
                   </button>
                 ` : `
-                  <button class="btn small" onclick="openModuleDetail('${mod.id}')">
+                  <button class="btn small" onclick="mtaReturnModule('${mod.id}')">
                     Selesai & Kembali ke Modul ✓
                   </button>
                 `}
@@ -4915,16 +5014,22 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
           <span>${it.label}</span>
         </button>`).join('') + '</div>';
     }
-    function openMenuSheet() {
+    function openMenuSheet(restoring=false) {
+      const r=mtaRoute();
+      if(r && !restoring && !r.menu) {
+        mtaSave({...r,y:scrollY});
+        mtaSave({...r,y:scrollY,depth:r.depth+1,menu:true},true);
+      }
       const g = $('#mSheetGrid'); if (!g) return;
       g.innerHTML = renderMenuGrid(0);
       $('#mSheet').classList.add('show');
     }
-    function closeMenuSheet() {
+    function closeMenuSheet(silent=false) {
+      if(!silent && mtaRoute()?.menu) { history.back(); return; }
       const sh = $('#mSheet'); if (sh) sh.classList.remove('show');
     }
     function mContinue() {
-      closeMenuSheet();
+      closeMenuSheet(true);
       const next = sortedLessons().find(l => !isLessonDone(l.id));
       if (next) openLessonPlayer(next.id);
       else { showToast('Alhamdulillah, semua materi sudah selesai!'); navigateTo('cert'); }
