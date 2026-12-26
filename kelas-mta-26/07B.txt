@@ -1,0 +1,60 @@
+MadrasaTech Academy     /     Modul 07B
+Jadwal dan dokumen
+
+00:00   Pasang satu pemicu
+Setelah uji manual berhasil, buka menu pemicu di sisi kiri editor. Tambahkan satu pemicu dan pilih fungsi kirim rekap yang sudah diuji.
+
+Ikon jam → Pemicu
+Tambahkan pemicu
+Fungsi → kirimRekap
+
+————————————————————————
+
+00:08   Atur jendela waktu
+Pilih sumber berbasis waktu dan pengatur waktu harian. Gunakan rentang jam enam sampai tujuh pagi. Periksa zona waktu proyek. Email dapat terkirim kapan saja dalam rentang itu.
+
+Sumber → Berbasis waktu
+Timer harian
+06.00 – 07.00
+Simpan
+
+————————————————————————
+
+00:21   Cegah pengiriman ganda
+Cek daftar pemicu sebelum menambah yang baru. Dua pemicu dengan tugas yang sama dapat mengirim laporan dua kali. Periksa juga status pada halaman eksekusi.
+
+Fungsi   |   Jadwal   |   Jumlah
+kirimRekap   |   Harian   |   1
+
+————————————————————————
+
+00:31   Buat templat bukti
+Sebagai latihan tambahan, buat dokumen berisi dua penanda teks seperti di layar. Kerjakan di salinan templat supaya dokumen induk tetap bisa dipakai.
+
+Google Docs → Dokumen baru
+Nama → NAMA_PESERTA
+Nominal → NILAI_BAYAR
+
+————————————————————————
+
+00:40   Ekspor salinan PDF
+Ganti identitas salinan dengan identitas dokumen latihan. Jalankan fungsi bukti untuk mengganti kedua penanda dan menyimpan hasil sebagai berkas baru di Drive.
+
+function bukti() {
+  const d = DocumentApp
+    .openById('ID_SALINAN');
+  const b = d.getBody();
+  b.replaceText('NAMA_PESERTA','Alya');
+  b.replaceText('NILAI_BAYAR','5000');
+  d.saveAndClose();
+  DriveApp.createFile(d.getAs('application/pdf'));
+}
+
+————————————————————————
+
+00:50   Kumpulkan bukti otomatis
+Untuk tugas utama, tunggu jadwal harian berjalan. Ambil tangkapan layar laporan yang masuk dengan waktu penerimaan terlihat. Tutupi alamat pribadi sebelum dikumpulkan.
+
+Tunggu jadwal
+Periksa waktu email
+Unggah tangkapan layar

@@ -1,0 +1,63 @@
+MadrasaTech Academy     /     Modul 04B
+Tampilan dan interaksi
+
+00:00   Apa yang terjadi saat diklik?
+Saat pengguna menekan kirim, halaman bisa memuat ulang dan isi formulir menghilang. Kita atur supaya hasilnya terlihat langsung.
+
+Nama → Raka
+Kategori → Izin
+Keterangan → Acara
+Kirim
+
+————————————————————————
+
+00:08   Atur jarak antarbidang
+Tambahkan blok gaya ini di bagian kepala halaman. Aturan grid menyusun label dan isian secara vertikal. Jarak antarbidang memudahkan pengguna mengetuk layar.
+
+<style>
+form, label {
+  display: grid;
+  gap: 12px;
+}
+button { padding: 12px; }
+</style>
+
+————————————————————————
+
+00:19   Temukan dua elemen
+Buat blok skrip sesudah formulir. Ambil formulir dan tempat hasil lewat identitasnya. Urutan ini penting agar kedua elemen sudah tersedia.
+
+const f = document
+  .getElementById('formData');
+const hasil = document
+  .getElementById('hasil');
+
+————————————————————————
+
+00:28   Tangani pengiriman
+Lanjutkan di blok yang sama. Cegah muat ulang, ambil data formulir, lalu masukkan sapaan ke tempat hasil sebagai teks. Simpan perubahan.
+
+f.onsubmit = e => {
+  e.preventDefault();
+  const data = new FormData(f);
+  hasil.textContent =
+    'Halo ' + data.get('nama');
+};
+
+————————————————————————
+
+00:38   Uji di peramban
+Coba kirim dengan nama kosong. Setelah diminta melengkapi, ketik Raka dan kirim lagi. Sapaan ini hanya pratinjau di layar. Belum ada baris baru di spreadsheet.
+
+Nama → Raka
+Tekan Kirim
+Halo Raka
+
+————————————————————————
+
+00:50   Bukti untuk tugas
+Sesuaikan label untuk proyek Anda. Ambil tangkapan layar yang memperlihatkan tiga kolom dan tombolnya, lalu kumpulkan ke kelas.
+
+Tiga kolom berlabel
+Satu tombol aktif
+Tangkapan layar

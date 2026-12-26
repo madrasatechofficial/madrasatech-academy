@@ -1,0 +1,60 @@
+MadrasaTech Academy     /     Modul 11A
+Demo dan portofolio
+
+00:00   Rancang demo satu menit
+Bagaimana menjelaskan manfaat aplikasi dalam satu menit? Bagi waktu menjadi empat bagian. Mulai dengan pekerjaan yang paling menyita waktu calon pengguna.
+
+Detik   |   Isi
+00–08   |   Masalah
+08–40   |   Peragaan
+40–52   |   Hasil
+52–60   |   Ajakan
+
+————————————————————————
+
+00:10   Rekam satu tindakan
+Rekam layar menggunakan data rekaan. Peragakan satu tindakan dari awal hingga akhir. Contohnya, masukkan kehadiran Dina lalu tekan simpan.
+
+Nama → Dina
+Kategori → Hadir
+Keterangan → Pagi
+Simpan
+
+————————————————————————
+
+00:20   Perlihatkan perubahan
+Tunjukkan angka hadir berubah dari tiga menjadi empat. Beri waktu penonton membaca hasilnya. Tutup dengan satu ajakan untuk mencoba demo.
+
+Total=6
+Hadir=4
+Dina     •     Hadir
+Catatan baru tersimpan
+
+————————————————————————
+
+00:30   Portofolio satu halaman
+Susun halaman singkat berisi masalah, solusi, gambar hasil, dan tautan demo. Periksa tautannya dari akun lain. Cantumkan kontak atau tautan pembelian yang aktif.
+
+Masalah dan solusi
+Gambar hasil
+Tautan demo dan kontak
+
+————————————————————————
+
+00:41   Contoh pesan penawaran
+Tulis penawaran yang menyebut masalah dan manfaat. Tawarkan uji coba kepada tiga rekan yang berminat. Mintalah izin sebelum memasang testimoni mereka.
+
+Masih merekap absen manual?
+Coba Absen Ringkas.
+Catat kehadiran dan lihat rekap
+dalam satu layar.
+Boleh saya kirim demonya?
+
+————————————————————————
+
+00:51   Kirim hasil karya
+Putar ulang rekaman dan periksa durasinya. Unggah tautan demo beserta satu pesan penawaran ke kolom tugas kelas.
+
+Demo maksimal satu menit
+Pesan penawaran
+Tautan yang bisa dibuka

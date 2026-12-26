@@ -1,0 +1,68 @@
+MadrasaTech Academy     /     Modul 12A
+Mentoring dan rencana usaha
+
+00:00   Setelah produk dipakai
+Setelah tiga orang mulai memakai aplikasi, pertanyaan yang sama bisa datang berulang kali. Bagaimana menghemat waktu sambil tetap membantu pengguna?
+
+Pengguna   |   Kebutuhan
+Guru A   |   Akses
+Guru B   |   Rekap
+Guru C   |   Pembaruan
+
+————————————————————————
+
+00:09   Siapkan pusat bantuan
+Buat daftar pengguna yang bersedia dihubungi dan siapkan tiga jawaban singkat. Misalnya, saat tabel kosong, minta pengguna memeriksa filter sebelum memasukkan data ulang.
+
+Akses → cek akun
+Data hilang → cek filter
+Versi lama → muat ulang
+
+————————————————————————
+
+00:19   Catat perubahan versi
+Simpan catatan versi dan tanggal rilis. Saat mendampingi pengguna, minta mereka memperagakan langkah yang bermasalah dengan data rekaan. Ajak mereka mencoba solusinya sendiri.
+
+Versi   |   Perubahan
+1.0   |   Formulir
+1.1   |   Filter
+1.2   |   Panduan
+
+————————————————————————
+
+00:30   Pilih perbaikan bulanan
+Setiap bulan, tanyakan kendala yang paling sering muncul. Kelompokkan jawaban dan pilih satu perbaikan yang bisa diuji bersama pengguna.
+
+Kumpulkan masukan
+Hitung permintaan
+Uji satu perbaikan
+
+————————————————————————
+
+00:39   Rencana tiga bulan
+Contoh untuk Absen Ringkas, tawarkan demo kepada wali kelas di bulan pertama. Bulan kedua gunakan komunitas, lalu adakan lokakarya pada bulan ketiga. Tetapkan target pembeli untuk setiap tahap.
+
+Bulan   |   Promosi   |   Target
+1   |   Demo   |   2 pembeli
+2   |   Komunitas   |   4 pembeli
+3   |   Lokakarya   |   6 pembeli
+
+————————————————————————
+
+00:52   Simulasi target bulan tiga
+Jika enam pembeli masing masing membayar lima puluh ribu rupiah, target omzetnya tiga ratus ribu sebelum biaya. Angka ini sekadar contoh. Sesuaikan dengan rencana Anda.
+
+Pembeli=6
+Harga ribu=50
+6 × Rp50.000
+Target omzet Rp300.000
+
+————————————————————————
+
+01:03   Tugas akhir kelas
+Tuliskan produk, sasaran, cara promosi, serta target tiga bulan. Tentukan kapan Anda akan mengevaluasi hasilnya. Unggah rencana itu sebagai tugas akhir kelas MadrasaTech.
+
+Produk dan pengguna
+Promosi tiap bulan
+Target dan evaluasi
+Unggah rencana usaha

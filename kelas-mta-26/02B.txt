@@ -1,0 +1,57 @@
+MadrasaTech Academy     /     Modul 02B
+Identitas dan tipe data
+
+00:00   Angka nol yang hilang
+Anda mengetik tiga angka, tetapi dua nol di depan langsung hilang. Mengapa? Spreadsheet membaca kode sebagai bilangan. Mari kita perbaiki sebelum menambah data.
+
+Diketik   |   Tampil
+001   |   1
+002   |   2
+
+————————————————————————
+
+00:12   Format sebelum mengetik
+Pilih kolom identitas. Ubah formatnya menjadi teks biasa, lalu ketik ulang kode asli dari sumbernya. Mengganti format saja tidak mengembalikan digit yang sudah hilang.
+
+Pilih kolom identitas
+Format → Angka
+Teks biasa
+
+————————————————————————
+
+00:23   Bedakan kode dan nilai
+Jadikan kode sebagai teks. Tanggal harus bisa diurutkan menurut waktu. Jumlah harus berupa angka agar bisa dijumlahkan. Pilih format sesuai fungsi masing masing kolom.
+
+Kolom   |   Contoh   |   Tipe
+id   |   001   |   Teks
+tanggal   |   12 Jan   |   Tanggal
+jumlah   |   12   |   Angka
+
+————————————————————————
+
+00:34   Urutkan seluruh tabel
+Pilih semua kolom yang saling terkait ketika mengurutkan nama. Pastikan judul dikecualikan. Ali bisa berpindah ke atas, tetapi identitasnya harus tetap sama.
+
+id   |   nama
+003   |   Ali
+002   |   Dina
+001   |   Rani
+
+————————————————————————
+
+00:45   Tandai identitas ganda
+Tempel rumus ini di kolom pemeriksaan yang kosong pada baris kedua, lalu salin ke bawah untuk baris terisi. Hasil benar menandakan kode muncul lebih dari satu kali.
+
+=COUNTIF($A$2:$A,A2)>1
+
+TRUE → periksa kembali
+FALSE → tidak ganda
+
+————————————————————————
+
+00:54   Sebelum membagikan
+Periksa kembali lima catatan rekaan untuk tugas Anda. Pastikan setiap kode unik, tanggal terurut dengan benar, dan penerima tautan latihan hanya bisa membaca.
+
+Periksa lima ID
+Uji urutan tanggal
+Cek hak akses baca

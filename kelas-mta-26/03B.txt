@@ -1,0 +1,60 @@
+MadrasaTech Academy     /     Modul 03B
+Tulis dan baca baris
+
+00:00   Kenali urutan kolom
+Kita akan menambahkan satu catatan dari editor. Sebelum mengetik kode, cocokkan urutan lima kolom dengan tab Data pada spreadsheet latihan.
+
+id   |   tanggal   |   nama   |   kategori   |   keterangan
+A01   |   12 Jan   |   Rani   |   Hadir   |   Pagi
+
+————————————————————————
+
+00:09   Temukan tab Data
+Tambahkan fungsi tabel di proyek yang terikat ke spreadsheet. Ambil berkas aktif lalu pilih tab Data. Nama tab harus sama persis, termasuk huruf besarnya.
+
+function tabel() {
+  const ss = SpreadsheetApp
+    .getActiveSpreadsheet();
+  return ss.getSheetByName('Data');
+}
+
+————————————————————————
+
+00:19   Siapkan baris baru
+Buat fungsi tambah data. Gunakan identitas unik dan tanggal saat ini. Masukkan nama Nisa, kategori Hadir, dan keterangan Pagi. Perintah ini menulis satu baris di bagian bawah.
+
+function tambahData() {
+  const id = Utilities.getUuid();
+  tabel().appendRow([
+    id, new Date(), 'Nisa',
+    'Hadir', 'Pagi'
+  ]);
+}
+
+————————————————————————
+
+00:32   Periksa sebelum mengulang
+Simpan lalu jalankan fungsi sekali. Kembali ke spreadsheet dan periksa baris terakhir. Setiap kali fungsi dijalankan, akan ada catatan baru.
+
+Nama   |   Kategori   |   Catatan
+Budi   |   Hadir   |   Pagi
+Nisa   |   Hadir   |   Pagi
+
+————————————————————————
+
+00:42   Hitung tanpa judul
+Untuk tabel rapat tanpa baris kosong, kurangi nomor baris terakhir dengan satu karena ada judul. Jalankan fungsi baca data dan periksa hasil di log.
+
+function bacaData() {
+  const n = tabel().getLastRow();
+  console.log(Math.max(0, n - 1));
+}
+
+————————————————————————
+
+00:51   Uji hasil penambahan
+Jika awalnya ada lima catatan, sekarang harus ada enam. Sesuaikan isi fungsi dengan proyek Anda, lalu kirim tangkapan layar baris yang ditambahkan.
+
+Tahap   |   Data   |   Baris akhir
+Sebelum   |   5   |   6
+Sesudah   |   6   |   7

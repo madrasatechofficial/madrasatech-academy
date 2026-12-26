@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.315
+Nama yang hanya berisi
+
+00:00:01.315 --> 00:00:02.636
+spasi bisa terlihat seperti
+
+00:00:02.636 --> 00:00:04.325
+masukan yang sah.
+
+00:00:04.325 --> 00:00:05.325
+Kita akan memeriksa data
+
+00:00:05.325 --> 00:00:06.408
+di server sebelum menulis
+
+00:00:06.408 --> 00:00:08.347
+satu baris pun.
+
+00:00:08.347 --> 00:00:10.298
+Buat fungsi periksa.
+
+00:00:10.298 --> 00:00:11.453
+Ambil nama dan bersihkan
+
+00:00:11.453 --> 00:00:13.441
+spasi di kedua ujung.
+
+00:00:13.441 --> 00:00:14.869
+Jika hasilnya kosong,
+
+00:00:14.869 --> 00:00:15.750
+hentikan proses dengan
+
+00:00:15.750 --> 00:00:16.786
+pesan yang bisa dimengerti
+
+00:00:16.786 --> 00:00:18.402
+pengguna.
+
+00:00:18.402 --> 00:00:19.890
+Sebelum penutup fungsi,
+
+00:00:19.890 --> 00:00:21.961
+masukkan aturan kedua.
+
+00:00:21.961 --> 00:00:22.830
+Terima hanya kategori
+
+00:00:22.830 --> 00:00:24.735
+Hadir atau Izin.
+
+00:00:24.735 --> 00:00:25.830
+Setelah lolos,
+
+00:00:25.830 --> 00:00:26.652
+kembalikan nama yang
+
+00:00:26.652 --> 00:00:28.719
+sudah dibersihkan.
+
+00:00:28.719 --> 00:00:29.612
+Di awal fungsi simpan
+
+00:00:29.612 --> 00:00:30.433
+data,
+
+00:00:30.433 --> 00:00:31.469
+panggil pemeriksaan tadi
+
+00:00:31.469 --> 00:00:32.672
+untuk menggantikan pemeriksaan
+
+00:00:32.672 --> 00:00:34.090
+nama lama.
+
+00:00:34.090 --> 00:00:35.280
+Gunakan nama bersih saat
+
+00:00:35.280 --> 00:00:37.324
+menyimpan hasilnya.
+
+00:00:37.324 --> 00:00:38.289
+Lakukan dua pengujian
+
+00:00:38.289 --> 00:00:39.348
+terpisah di dalam fungsi
+
+00:00:39.348 --> 00:00:40.611
+uji.
+
+00:00:40.611 --> 00:00:41.623
+Jalankan nama kosong
+
+00:00:41.623 --> 00:00:43.289
+terlebih dahulu.
+
+00:00:43.289 --> 00:00:44.455
+Kemudian ganti isi fungsi
+
+00:00:44.455 --> 00:00:45.324
+dengan kasus kategori
+
+00:00:45.324 --> 00:00:47.941
+salah dan jalankan kembali.
+
+00:00:47.941 --> 00:00:49.262
+Periksa bahwa kedua masukan
+
+00:00:49.262 --> 00:00:50.488
+salah ditolak dan masukan
+
+00:00:50.488 --> 00:00:52.214
+ketiga diterima.
+
+00:00:52.214 --> 00:00:53.238
+Simpan tangkapan layar
+
+00:00:53.238 --> 00:00:54.226
+pesan kesalahan untuk
+
+00:00:54.226 --> 00:00:56.802
+tugas modul ini.

@@ -1,0 +1,72 @@
+MadrasaTech Academy     /     Modul 06B
+Pencarian di dashboard
+
+00:00   Cari satu nama
+Ketik dua huruf pertama nama Rani. Kita ingin baris Rani dan Raka terlihat tanpa mengubah jumlah pada kartu statistik.
+
+Total=5
+Hadir=3
+Rani     •     Hadir
+Dina     •     Izin
+Raka     •     Hadir
+
+————————————————————————
+
+00:07   Tambah kotak pencarian
+Tambahkan isian pencarian dan badan tabel di bawah kartu. Kita memakai fungsi singkat untuk mengambil elemen dari video sebelumnya.
+
+<label>Cari nama
+  <input id="cari">
+</label>
+<table>
+<tbody id="daftar"></tbody>
+</table>
+
+————————————————————————
+
+00:15   Siapkan penyaring
+Saat teks berubah, buang spasi di tepi lalu ubah huruf menjadi kecil. Bandingkan dengan kolom nama pada indeks dua. Kirim hasil penyaringan ke fungsi isi.
+
+function pasang(a) {
+  const cari = el('cari');
+  cari.oninput = () => {
+    const q = cari.value
+      .trim().toLowerCase();
+    isi(a.filter(r => r[2]
+      .toLowerCase().includes(q)));
+  };
+  cari.oninput();
+}
+
+————————————————————————
+
+00:26   Gambar ulang tabel
+Kosongkan baris tampilan sebelumnya. Untuk setiap hasil, buat baris baru dan masukkan nama serta kategori sebagai teks. Data asli tetap di spreadsheet.
+
+function isi(data) {
+  const t = el('daftar');
+  t.replaceChildren();
+  for (const r of data) {
+    const tr = t.insertRow();
+    tr.insertCell().textContent = r[2];
+    tr.insertCell().textContent = r[3];
+  }
+}
+
+————————————————————————
+
+00:36   Hubungkan kedua bagian
+Tambahkan pemanggilan ini di akhir fungsi tampil dari video tadi. Simpan dan uji halaman versi terbaru dengan pencarian huruf besar maupun kecil.
+
+// Di akhir fungsi tampil(a)
+pasang(a);
+
+————————————————————————
+
+00:45   Uji dengan kata RA
+Hapus kata pencarian dan pastikan seluruh baris kembali. Kirim tangkapan layar dua kartu statistik serta satu tabel saat pencarian aktif.
+
+Total=5
+Hadir=3
+Rani     •     Hadir
+Raka     •     Hadir

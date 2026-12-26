@@ -1,0 +1,72 @@
+MadrasaTech Academy     /     Modul 05A
+Formulir ke spreadsheet
+
+00:00   Ke mana data dikirim?
+Kali ini tombol harus benar benar menyimpan isian. Pakai proyek latihan dengan fungsi tabel dari modul tiga dan formulir dari modul empat.
+
+Formulir index
+Fungsi simpanData
+Tab Data
+
+————————————————————————
+
+00:08   Sajikan halaman index
+Pada berkas kode server, buat fungsi seperti di layar. Saat alamat aplikasi dibuka, fungsi ini menyajikan halaman index kepada pengguna.
+
+function doGet() {
+  return HtmlService
+    .createHtmlOutputFromFile(
+      'index'
+    );
+}
+
+————————————————————————
+
+00:17   Tulis fungsi server
+Tambahkan fungsi simpan data. Tolak nama kosong, lalu tulis lima nilai sesuai urutan kolom. Untuk latihan ini gunakan data rekaan dan batasi akses ke akun sendiri.
+
+function simpanData(x) {
+  if (!x.nama.trim())
+    throw Error('Isi nama');
+  tabel().appendRow([
+    Utilities.getUuid(), new Date(),
+    x.nama, x.kategori, x.keterangan
+  ]);
+  return 'Tersimpan';
+}
+
+————————————————————————
+
+00:28   Ganti sapaan lokal
+Di dalam pengiriman formulir, pertahankan bagian yang mengambil data. Ganti sapaan dengan panggilan server ini. Tampilkan pesan berhasil hanya setelah server menjawab.
+
+const x = Object.fromEntries(data);
+google.script.run
+  .withSuccessHandler(p => {
+    hasil.textContent = p;
+  })
+  .withFailureHandler(() => {
+    hasil.textContent = 'Gagal';
+  })
+  .simpanData(x);
+
+————————————————————————
+
+00:39   Uji sebagai aplikasi web
+Simpan kedua berkas. Buat deployment aplikasi web untuk akun sendiri dan buka alamat hasilnya. Panggilan ini membutuhkan halaman dari server, jadi gunakan alamat aplikasi.
+
+Deploy → Deployment baru
+Aplikasi web → Saya
+Akses → Hanya saya
+Buka alamat /exec
+
+————————————————————————
+
+00:51   Buktikan data masuk
+Masukkan Raka, pilih izin, dan tulis acara. Kirim sekali lalu cek baris terakhir. Serahkan alamat aplikasi dan tangkapan layar tabel latihan sesuai akses yang disepakati dengan mentor.
+
+Nama   |   Kategori   |   Keterangan
+Nisa   |   Hadir   |   Pagi
+Raka   |   Izin   |   Acara
+
+Gunakan proyek privat untuk latihan ini. Ikuti Modul 08 sebelum membuka akses bagi pengguna lain.

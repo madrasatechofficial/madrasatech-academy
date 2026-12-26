@@ -1,0 +1,64 @@
+MadrasaTech Academy     /     Modul 04A
+Kerangka HTML
+
+00:00   Dari kertas ke layar
+Sebelum menulis kode, gambar formulir sederhana. Kita butuh nama, kategori, keterangan, satu tombol kirim, dan tempat untuk menampilkan hasil.
+
+Tiga isian
+Satu tombol
+Tempat hasil
+
+————————————————————————
+
+00:11   Buat halaman baru
+Kembali ke proyek latihan. Di samping daftar berkas pilih tanda tambah, pilih jenis halaman seperti di layar, lalu beri nama index.
+
+Apps Script → File
+Tambah → HTML
+Nama file → index
+
+————————————————————————
+
+00:19   Beri identitas pada form
+Masukkan kerangka ini ke dalam bagian badan halaman. Label memberi tahu pengguna apa yang perlu diisi. Atribut terakhir membuat nama wajib diisi.
+
+<form id="formData">
+  <label>Nama
+    <input name="nama" required>
+  </label>
+</form>
+
+————————————————————————
+
+00:29   Sisipkan sebelum penutup
+Sebelum penutup formulir, tambahkan pilihan kategori. Kita gunakan dua pilihan yang sudah ada di spreadsheet agar penulisannya konsisten.
+
+<label>Kategori
+  <select name="kategori">
+    <option>Hadir</option>
+    <option>Izin</option>
+  </select>
+</label>
+
+————————————————————————
+
+00:38   Tambah tombol dan hasil
+Masih di dalam formulir, tambahkan keterangan, tombol kirim, serta tempat hasil. Periksa bahwa setiap label mengapit isian yang benar.
+
+<label>Keterangan
+  <input name="keterangan">
+</label>
+<button type="submit">
+  Kirim
+</button>
+<output id="hasil"></output>
+
+————————————————————————
+
+00:47   Periksa kerangka
+Simpan salinan halaman sebagai berkas lokal dan buka di peramban. Pastikan ketiga kolom dapat diisi. Berikutnya kita akan mengatur tampilan dan respons tombol.
+
+Nama → Nisa
+Kategori → Hadir
+Keterangan → Pagi
+Kirim

@@ -1,0 +1,65 @@
+MadrasaTech Academy     /     Modul 05B
+Baca dan ubah dengan ID
+
+00:00   Setelah tabel diurutkan
+Kemarin Rani berada di baris kedua. Setelah diurutkan, posisinya berpindah. Bagaimana cara memperbarui data Rani tanpa mengubah catatan Dina?
+
+ID   |   Nama   |   Kategori
+B02   |   Dina   |   Izin
+A01   |   Rani   |   Hadir
+
+————————————————————————
+
+00:10   Empat operasi data
+Kita sudah mencoba operasi tambah. Sekarang gunakan identitas tetap untuk membaca, mengubah, lalu menghapus satu catatan di salinan latihan.
+
+Create → tambah
+Read → baca
+Update → ubah
+Delete → hapus
+
+————————————————————————
+
+00:19   Temukan nomor baris
+Di editor, cari identitas pada kolom pertama. Lewati judul dan hentikan proses jika tidak ditemukan. Tambahkan satu karena indeks larik dimulai dari nol.
+
+function baris(id) {
+  const a = tabel()
+    .getDataRange().getValues();
+  const i = a.findIndex((r,k) =>
+    k > 0 && r[0] === id);
+  if (i < 1) throw Error('Cek ID');
+  return i + 1;
+}
+
+————————————————————————
+
+00:30   Ubah satu sel
+Gunakan contoh dengan identitas seperti di layar. Angka empat menunjuk kolom kategori pada tabel lima kolom. Jalankan fungsi lalu pastikan hanya kategori Rani yang berubah.
+
+function ujiUbah() {
+  const n = baris('A01');
+  tabel().getRange(n, 4)
+    .setValue('Izin');
+}
+
+————————————————————————
+
+00:41   Hapus hanya di salinan
+Di salinan uji yang hanya berisi data rekaan, periksa kembali identitas sebelum menjalankan fungsi hapus. Di aplikasi bersama, batasi tindakan ini untuk pengguna yang berwenang dan minta konfirmasi.
+
+function ujiHapus() {
+  const n = baris('A01');
+  tabel().deleteRow(n);
+}
+
+————————————————————————
+
+00:52   Uji ID yang hilang
+Cari kembali identitas Rani setelah dihapus. Hasil yang benar adalah pesan bahwa identitas tidak ditemukan, sementara data Dina masih utuh.
+
+ID   |   Hasil
+B02   |   Tetap ada
+A01   |   Tidak ditemukan
+
+Latihan terpisah. Buat salinan khusus data uji. Untuk aplikasi bersama, periksa hak pengguna di server sebelum menjalankan setiap operasi.

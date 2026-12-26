@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.517
+Setiap pagi,
+
+00:00:01.517 --> 00:00:02.529
+apakah Anda masih membuka
+
+00:00:02.529 --> 00:00:03.636
+tabel hanya untuk menghitung
+
+00:00:03.636 --> 00:00:05.241
+jumlah catatan?
+
+00:00:05.241 --> 00:00:06.110
+Kita akan menyiapkan
+
+00:00:06.110 --> 00:00:07.015
+satu laporan singkat
+
+00:00:07.015 --> 00:00:07.884
+yang dikirim ke alamat
+
+00:00:07.884 --> 00:00:09.501
+sendiri.
+
+00:00:09.501 --> 00:00:10.489
+Gunakan fungsi ambil
+
+00:00:10.489 --> 00:00:12.511
+data dari modul enam.
+
+00:00:12.511 --> 00:00:14.023
+Hitung seluruh catatan,
+
+00:00:14.023 --> 00:00:15.106
+lalu gabungkan hasilnya
+
+00:00:15.106 --> 00:00:16.929
+dengan teks laporan.
+
+00:00:16.929 --> 00:00:17.810
+Contoh ini menghitung
+
+00:00:17.810 --> 00:00:18.881
+isi tabel hingga saat
+
+00:00:18.881 --> 00:00:20.569
+pengiriman.
+
+00:00:20.569 --> 00:00:21.676
+Sisipkan bagian ini di
+
+00:00:21.676 --> 00:00:22.604
+dalam fungsi sebelum
+
+00:00:22.604 --> 00:00:24.164
+kurung penutup.
+
+00:00:24.164 --> 00:00:25.390
+Ganti alamat contoh dengan
+
+00:00:25.390 --> 00:00:27.271
+alamat Anda sendiri.
+
+00:00:27.271 --> 00:00:28.378
+Untuk latihan,
+
+00:00:28.378 --> 00:00:29.390
+cukup kirim angka total
+
+00:00:29.390 --> 00:00:31.708
+tanpa identitas siswa.
+
+00:00:31.708 --> 00:00:32.792
+Simpan proyek,
+
+00:00:32.792 --> 00:00:34.077
+pilih fungsi kirim rekap,
+
+00:00:34.077 --> 00:00:36.042
+lalu jalankan sekali.
+
+00:00:36.042 --> 00:00:37.042
+Tinjau izin pengiriman
+
+00:00:37.042 --> 00:00:38.197
+email dan pastikan akun
+
+00:00:38.197 --> 00:00:39.649
+sudah benar.
+
+00:00:39.649 --> 00:00:42.122
+Periksa kotak masuk Anda.
+
+00:00:42.122 --> 00:00:43.265
+Cocokkan angka pada pesan
+
+00:00:43.265 --> 00:00:44.170
+dengan jumlah baris yang
+
+00:00:44.170 --> 00:00:46.121
+mempunyai identitas.
+
+00:00:46.121 --> 00:00:47.728
+Jika email belum ditemukan,
+
+00:00:47.728 --> 00:00:48.776
+periksa folder spam dan
+
+00:00:48.776 --> 00:00:49.919
+riwayat eksekusi sebelum
+
+00:00:49.919 --> 00:00:52.427
+menjalankan ulang.

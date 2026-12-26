@@ -1,0 +1,55 @@
+MadrasaTech Academy     /     Modul 00A
+Ruang kerja pertama
+
+00:00   Berkas terakhir yang mana?
+Pernah menghabiskan waktu mencari file yang baru saja Anda simpan? Hari ini kita rapikan ruang kerja sebelum membuat aplikasi.
+
+final.xlsx
+final-baru.xlsx
+final-revisi.xlsx
+
+————————————————————————
+
+00:07   Buat rumah untuk proyek
+Buka Google Drive. Periksa foto profil di kanan atas untuk memastikan akun kerja yang aktif. Pilih Baru, lalu Folder baru. Beri nama Kelas Webapps.
+
+Drive Saya
++ Baru → Folder baru
+KELAS WEBAPPS
+
+————————————————————————
+
+00:19   Pisahkan tiga kebutuhan
+Masuk ke folder tadi. Buat tiga folder di dalamnya. Simpan percobaan di Latihan, aplikasi yang sedang dibuat di Proyek, dan panduan di Dokumentasi.
+
+01 Latihan
+02 Proyek
+03 Dokumentasi
+
+————————————————————————
+
+00:29   Simpan pintasan
+Buka layanan yang sering dipakai di Chrome. Tekan ikon bintang untuk menyimpan setiap halaman ke dalam satu kelompok penanda kelas.
+
+Google Drive + Sheets
+Apps Script
+Asisten AI pilihan Anda
+
+————————————————————————
+
+00:37   Jurnal belajar
+Di Dokumentasi, buat jurnal belajar dengan tiga kolom. Saat berkas tidak terlihat, misalnya, catat bahwa Anda menyelesaikannya dengan mengganti profil.
+
+Tanggal   |   Masalah   |   Solusi
+Senin   |   Salah akun   |   Ganti profil
+Selasa   |   File hilang   |   Cek folder
+
+————————————————————————
+
+00:47   Kirim bukti praktik
+Sekarang buka folder utama. Pastikan ketiga folder terlihat bersamaan. Ambil tangkapan layar tanpa informasi pribadi, lalu unggah ke tugas modul nol.
+
+KELAS WEBAPPS
+01 Latihan
+02 Proyek
+03 Dokumentasi

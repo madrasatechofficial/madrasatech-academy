@@ -1,0 +1,54 @@
+MadrasaTech Academy     /     Modul 01A
+Peta tiga pilar aplikasi
+
+00:00   Setoran sering tercecer?
+Seorang guru menerima setoran hafalan dari banyak siswa. Bagaimana supaya beliau tidak perlu menghitung ulang catatan satu per satu?
+
+Nama → Alya
+Surah → An-Nas
+Catat setoran
+
+————————————————————————
+
+00:08   Gambar tiga kotak
+Ambil kertas dan gambar tiga kotak. Kita akan menelusuri satu setoran dari layar guru sampai menjadi satu baris di tabel.
+
+Tampilan
+Pemrosesan
+Penyimpanan
+
+————————————————————————
+
+00:16   Apa yang diisi?
+Kotak pertama adalah tampilan. Guru memilih nama Alya, memasukkan surah yang dibaca, lalu menekan tombol simpan. Ini bagian yang dilihat pengguna.
+
+Nama → Alya
+Surah → An-Nas
+Simpan
+
+————————————————————————
+
+00:26   Apa yang diproses?
+Di kotak kedua, server memeriksa nama dan membuat identitas unik. Kalau nama kosong, hentikan proses dan minta guru melengkapinya.
+
+Periksa nama
+Buat ID unik
+Hitung jumlah setoran
+
+————————————————————————
+
+00:35   Apa yang disimpan?
+Kotak ketiga berisi data. Dua baris dengan nama Alya menunjukkan dua setoran. Identitas yang berbeda menjaga kedua catatan tetap terpisah.
+
+ID   |   Nama   |   Surah
+S01   |   Alya   |   An-Nas
+S02   |   Alya   |   Al-Falaq
+
+————————————————————————
+
+00:45   Coba untuk perpustakaan
+Ganti contoh tadi dengan peminjaman buku atau masalah Anda sendiri. Isi tiap kotak dengan tindakan yang jelas, hubungkan dengan panah, lalu unggah foto alurnya.
+
+Masukkan kode buku
+Periksa ketersediaan
+Simpan peminjaman

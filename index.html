@@ -2233,7 +2233,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         try {
           const c = JSON.parse(localStorage.getItem(DATA_CACHE_KEY) || 'null');
           if (c && c.token === SESSION_TOKEN && c.data && c.data.success && c.data.currentUser && c.data.currentUser.isLoggedIn) {
-            APP_DATA = c.data; CURRENT_USER = c.data.currentUser; dariCache = true;
+            APP_DATA = siapkanKelas26(c.data); CURRENT_USER = c.data.currentUser; dariCache = true;
             $('#loadingOverlay').style.display = 'none';
             applyRoleUI(); renderCurrentPage();
           }
@@ -2260,7 +2260,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
           }
           $('#loadingOverlay').style.display = 'none';
           if (res && res.success) {
-            APP_DATA = res;
+            APP_DATA = siapkanKelas26(res);
             CURRENT_USER = res.currentUser || CURRENT_USER;
             try {
               if (CURRENT_USER.isLoggedIn && (window.MT_CONFIG || {}).API_URL) localStorage.setItem(DATA_CACHE_KEY, JSON.stringify({ token: SESSION_TOKEN, data: res }));
@@ -2779,6 +2779,56 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
     // ========================================================
     // V2.2: RUANG BELAJAR MULTIMEDIA (CLASSROOM MODE)
     // ========================================================
+    // Video kelas MadrasaTech, sesi tambahan tetap memakai ID progres lama.
+    const katalogMta26 = {"m0-video":[{"id":"00A","title":"Ruang kerja pertama"}],"l1a":[{"id":"01A","title":"Peta tiga pilar aplikasi"}],"m2-video":[{"id":"02A","title":"Tabel yang siap dipakai"},{"id":"02B","title":"Identitas dan tipe data"}],"l3a":[{"id":"03A","title":"Fungsi pertama dan log"}],"m3-video":[{"id":"03B","title":"Tulis dan baca baris"}],"l4a":[{"id":"04A","title":"Kerangka HTML"}],"m4-video":[{"id":"04B","title":"Tampilan dan interaksi"}],"m5-video":[{"id":"05A","title":"Formulir ke spreadsheet"},{"id":"05B","title":"Baca dan ubah dengan ID"}],"m6-video":[{"id":"06A","title":"Dua kartu statistik"},{"id":"06B","title":"Pencarian di dashboard"}],"m7-video":[{"id":"07A","title":"Rekap lewat email"},{"id":"07B","title":"Jadwal dan dokumen"}],"m8-video":[{"id":"08A","title":"Validasi di server"},{"id":"08B","title":"Terbitkan versi baru"}],"m9-video":[{"id":"09A","title":"Meminta bantuan AI"}],"m10-video":[{"id":"10A","title":"Dari aplikasi ke produk"}],"m11-video":[{"id":"11A","title":"Demo dan portofolio"}],"m12-video":[{"id":"12A","title":"Mentoring dan rencana usaha"}]};
+    function siapkanKelas26(data) {
+      for (const l of data.lessons || []) {
+        if (l.type !== 'video') continue;
+        if (l.id === 'm1-video' && l.moduleId === 'm1') {
+          l.contentUrl = 'https://www.youtube.com/watch?v=EqnFaHJQf_I';
+          l.description = 'Frontend, backend, dan database melalui contoh pesanan nasi goreng.';
+          continue;
+        }
+        const sesi = katalogMta26[l.id];
+        if (!Array.isArray(sesi) || 'm' + Number(sesi[0].id.slice(0,2)) !== l.moduleId) continue;
+        if (/youtu\.be|youtube\.com/i.test(l.resourceUrl || '')) l.resourceUrl = '';
+        l.contentUrl = '/kelas-mta-26/' + sesi[0].id + '.mp4';
+        l.description = sesi.map(s=>s.id + ' • ' + s.title).join('  ·  ');
+      }
+      return data;
+    }
+    function pemutarKelas26(lesson) {
+      const sesi = katalogMta26[lesson.id];
+      const base = '/kelas-mta-26/';
+      const list = sesi.map((s,j)=>`<button type="button" class="btn small ${j?'secondary':''}" aria-pressed="${j===0}" data-sesi="${s.id}" style="white-space:normal;line-height:1.5;text-align:left" onclick="pilihSesi26(this)">${s.id} · ${escapeHtml(s.title)}</button>`).join('');
+      const id = sesi[0].id;
+      return `<section data-kelas26 style="margin:16px 0">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${list}</div>
+        <video controls playsinline preload="metadata" aria-label="${escapeHtml(sesi[0].title)}" style="display:block;width:100%;max-width: min(400px,39vh);aspect-ratio:9/16;background:#071628;border-radius:14px;margin:auto" src="${base+id}.mp4">
+          <track kind="captions" label="Indonesia" srclang="id" src="${base+id}.vtt">
+        </video>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px">
+          <a data-file href="${base+id}.mp4" download style="color:var(--mint)">Unduh video</a>
+          <a data-notes href="${base+id}.txt" target="_blank" rel="noopener" style="color:var(--mint)">Catatan praktik</a>
+        </div></section>`;
+    }
+    function pilihSesi26(btn) {
+      const zone=btn.closest('[data-kelas26]'), player=zone.querySelector('video');
+      if(btn.getAttribute('aria-pressed')==='true')return;
+      const path='/kelas-mta-26/'+btn.dataset.sesi;
+      zone.querySelectorAll('[data-sesi]').forEach(b=>{
+        b.classList.toggle('secondary',b!==btn);
+        b.setAttribute('aria-pressed',String(b===btn));
+      });
+      player.pause();
+      player.src=path+'.mp4';
+      player.querySelector('track').src=path+'.vtt';
+      player.setAttribute('aria-label',btn.textContent);
+      zone.querySelector('[data-file]').href=path+'.mp4';
+      zone.querySelector('[data-notes]').href=path+'.txt';
+      player.load();
+      player.play().catch(()=>{});
+    }
     function openLessonPlayer(lessonId) {
       const lesson = APP_DATA.lessons.find(l => String(l.id) === String(lessonId));
       if (!lesson) {
@@ -2799,9 +2849,13 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
 
       // Tentukan komponen media yang akan dirender
       let mediaHtml = '';
-      if (type === 'video' && contentUrl) {
+      if (type === 'video' && Array.isArray(katalogMta26[lesson.id])) {
+        mediaHtml = pemutarKelas26(lesson);
+      } else if (type === 'video' && contentUrl) {
         const embedInfo = getMediaEmbedInfo(contentUrl);
-        if (embedInfo.type === 'html5') {
+        if (lesson.id==='m1-video') {
+          mediaHtml = '<iframe title="MadrasaTech • Logika Web App" style="display:block;margin:16px auto;width:100%;max-width:min(400px,39vh);aspect-ratio:9/16;border:0;border-radius:14px" src="https://www.youtube-nocookie.com/embed/EqnFaHJQf_I?rel=0" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe><a href="https://youtu.be/EqnFaHJQf_I" target="_blank" rel="noopener" style="color:var(--mint)">Buka di YouTube ↗</a>';
+        } else if (embedInfo.type === 'html5') {
           mediaHtml = `
             <div class="video-responsive-container">
               <video controls src="${escapeHtml(embedInfo.embedUrl)}"></video>
@@ -3089,7 +3143,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
             // Refresh data dan re-render classroom
             apiCall('getInitialData', SESSION_TOKEN).then(data => {
               if (data && data.success) {
-                APP_DATA = data;
+                APP_DATA = siapkanKelas26(data);
                 openLessonPlayer(lessonId);
               }
             });
@@ -4769,7 +4823,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       apiCall('getInitialData', SESSION_TOKEN)
         .then(res => {
           if (res && res.success) {
-            APP_DATA = res;
+            APP_DATA = siapkanKelas26(res);
             renderCurrentPage();
           }
         })

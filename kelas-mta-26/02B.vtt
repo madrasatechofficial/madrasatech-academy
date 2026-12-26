@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.409 --> 00:00:01.945
+Anda mengetik tiga angka,
+
+00:00:01.945 --> 00:00:02.766
+tetapi dua nol di
+
+00:00:02.766 --> 00:00:04.576
+depan langsung hilang.
+
+00:00:04.576 --> 00:00:06.110
+Mengapa?
+
+00:00:06.110 --> 00:00:07.301
+Spreadsheet membaca kode
+
+00:00:07.301 --> 00:00:09.063
+sebagai bilangan.
+
+00:00:09.063 --> 00:00:10.313
+Mari kita perbaiki sebelum
+
+00:00:10.313 --> 00:00:12.179
+menambah data.
+
+00:00:12.179 --> 00:00:14.380
+Pilih kolom identitas.
+
+00:00:14.380 --> 00:00:15.344
+Ubah formatnya menjadi
+
+00:00:15.344 --> 00:00:16.463
+teks biasa,
+
+00:00:16.463 --> 00:00:17.261
+lalu ketik ulang kode
+
+00:00:17.261 --> 00:00:19.107
+asli dari sumbernya.
+
+00:00:19.107 --> 00:00:20.179
+Mengganti format saja
+
+00:00:20.179 --> 00:00:21.214
+tidak mengembalikan digit
+
+00:00:21.214 --> 00:00:23.141
+yang sudah hilang.
+
+00:00:23.141 --> 00:00:24.248
+Jadikan kode sebagai
+
+00:00:24.248 --> 00:00:25.521
+teks.
+
+00:00:25.521 --> 00:00:26.795
+Tanggal harus bisa diurutkan
+
+00:00:26.795 --> 00:00:28.426
+menurut waktu.
+
+00:00:28.426 --> 00:00:29.580
+Jumlah harus berupa angka
+
+00:00:29.580 --> 00:00:31.664
+agar bisa dijumlahkan.
+
+00:00:31.664 --> 00:00:32.902
+Pilih format sesuai fungsi
+
+00:00:32.902 --> 00:00:35.006
+masing masing kolom.
+
+00:00:35.006 --> 00:00:35.911
+Pilih semua kolom yang
+
+00:00:35.911 --> 00:00:36.816
+saling terkait ketika
+
+00:00:36.816 --> 00:00:38.530
+mengurutkan nama.
+
+00:00:38.530 --> 00:00:40.993
+Pastikan judul dikecualikan.
+
+00:00:40.993 --> 00:00:41.814
+Ali bisa berpindah ke
+
+00:00:41.814 --> 00:00:42.541
+atas,
+
+00:00:42.541 --> 00:00:43.683
+tetapi identitasnya harus
+
+00:00:43.683 --> 00:00:45.430
+tetap sama.
+
+00:00:45.430 --> 00:00:46.228
+Tempel rumus ini di
+
+00:00:46.228 --> 00:00:47.073
+kolom pemeriksaan yang
+
+00:00:47.073 --> 00:00:48.573
+kosong pada baris kedua,
+
+00:00:48.573 --> 00:00:49.430
+lalu salin ke bawah
+
+00:00:49.430 --> 00:00:51.206
+untuk baris terisi.
+
+00:00:51.206 --> 00:00:52.325
+Hasil benar menandakan
+
+00:00:52.325 --> 00:00:53.266
+kode muncul lebih dari
+
+00:00:53.266 --> 00:00:55.000
+satu kali.
+
+00:00:55.000 --> 00:00:55.869
+Periksa kembali lima
+
+00:00:55.869 --> 00:00:56.917
+catatan rekaan untuk
+
+00:00:56.917 --> 00:00:58.547
+tugas Anda.
+
+00:00:58.547 --> 00:00:59.439
+Pastikan setiap kode
+
+00:00:59.439 --> 00:01:00.094
+unik,
+
+00:01:00.094 --> 00:01:00.856
+tanggal terurut dengan
+
+00:01:00.856 --> 00:01:01.535
+benar,
+
+00:01:01.535 --> 00:01:02.749
+dan penerima tautan latihan
+
+00:01:02.749 --> 00:01:05.442
+hanya bisa membaca.

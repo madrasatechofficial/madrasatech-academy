@@ -1,0 +1,59 @@
+MadrasaTech Academy     /     Modul 09A
+Meminta bantuan AI
+
+00:00   Hindari perintah kabur
+Permintaan seperti buat aplikasi saya lebih bagus sulit diuji. Kita akan meminta satu perubahan yang jelas untuk dashboard kehadiran.
+
+Masalah
+Konteks
+Hasil yang bisa diuji
+
+————————————————————————
+
+00:08   Berikan konteks
+Terangkan alat yang dipakai dan struktur datanya. Sertakan potongan kode yang diperlukan dengan data rekaan. Jangan kirim sandi, kunci akses, atau identitas siswa.
+
+Saya memakai Apps Script.
+Data berbentuk larik baris.
+Nama ada pada indeks 2.
+Kategori ada pada indeks 3.
+
+————————————————————————
+
+00:19   Minta satu fitur
+Minta pilihan kategori yang tetap bekerja bersama pencarian nama. Batasi jawaban pada bagian yang berubah dan minta contoh pengujian.
+
+Tambahkan filter kategori.
+Pilihan: Semua, Hadir, Izin.
+Pertahankan pencarian nama.
+Tunjukkan hanya bagian berubah.
+Sertakan tiga kasus uji.
+
+————————————————————————
+
+00:27   Periksa hasil di salinan
+Simpan cadangan dan baca perubahan sebelum mencoba di salinan. Pada contoh ini Rani hadir dan Dina izin. Cari huruf awal nama sambil mengubah filter. Cocokkan hasilnya.
+
+Pencarian   |   Filter   |   Hasil
+Ra   |   Hadir   |   Rani
+Di   |   Izin   |   Dina
+Ra   |   Izin   |   Kosong
+
+————————————————————————
+
+00:39   Jika hasilnya keliru
+Jika Rani tetap muncul pada kategori izin, kirim hasil yang diharapkan dan hasil aktual. Minta penjelasan lalu uji kembali sebelum menerbitkan versi baru.
+
+Harapan: Ra dan Izin kosong.
+Aktual: Rani tetap muncul.
+Periksa logika kedua filter.
+Jelaskan perubahan terkecil.
+
+————————————————————————
+
+00:49   Kumpulkan satu fitur
+Serahkan perintah yang benar benar Anda gunakan beserta tangkapan layar fitur yang sudah diuji. Jelaskan satu alasan Anda menerima perubahan itu.
+
+Prompt yang dipakai
+Uji dengan data rekaan
+Tangkapan layar hasil

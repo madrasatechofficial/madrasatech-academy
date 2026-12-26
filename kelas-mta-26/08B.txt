@@ -1,0 +1,46 @@
+MadrasaTech Academy     /     Modul 08B
+Terbitkan versi baru
+
+00:00   Simpan jejak versi
+Sudah menyimpan kode, tetapi halaman masih memakai aturan lama? Periksa versi yang sedang diterbitkan. Catat versi stabil sebelum memperbarui aplikasi.
+
+Versi   |   Perubahan   |   Status
+1   |   Formulir   |   Stabil
+2   |   Validasi   |   Uji
+
+————————————————————————
+
+00:10   Perbarui deployment
+Di proyek latihan, kelola deployment yang sudah dipakai. Pilih ikon edit dan pilih versi baru. Dengan memperbarui deployment yang sama, alamat aplikasi dapat dipertahankan.
+
+Deploy → Kelola deployment
+Pilih aplikasi latihan
+Edit → Versi baru
+
+————————————————————————
+
+00:22   Batasi akses
+Tulis perubahan pada deskripsi. Periksa akun pelaksana dan batasi akses sesuai kebutuhan. Untuk latihan pribadi, pertahankan akses hanya untuk akun sendiri.
+
+Deskripsi → Dua validasi
+Periksa akun pelaksana
+Periksa siapa yang bisa membuka
+Terapkan
+
+————————————————————————
+
+00:32   Uji sebagai pengguna
+Buka alamat aplikasi di jendela samaran. Periksa apakah akun yang belum masuk diminta masuk. Lanjutkan dengan akun yang diizinkan, lalu coba data benar dan salah.
+
+Jendela samaran
+Masuk dengan akun yang diizinkan
+Uji formulir
+
+————————————————————————
+
+00:43   Catatan rilis
+Di jurnal, tulis tanggal, alamat aplikasi, versi, dan hasil pengujian. Jika ada kegagalan baru, pilih kembali versi stabil pada deployment yang sama dan periksa ulang.
+
+Versi   |   Uji   |   Hasil
+2   |   Nama kosong   |   Ditolak
+2   |   Data sah   |   Tersimpan

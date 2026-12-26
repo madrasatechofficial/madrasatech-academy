@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.315
+Saat pengguna menekan
+
+00:00:01.315 --> 00:00:02.041
+kirim,
+
+00:00:02.041 --> 00:00:03.208
+halaman bisa memuat ulang
+
+00:00:03.208 --> 00:00:05.372
+dan isi formulir menghilang.
+
+00:00:05.372 --> 00:00:06.622
+Kita atur supaya hasilnya
+
+00:00:06.622 --> 00:00:08.643
+terlihat langsung.
+
+00:00:08.643 --> 00:00:09.786
+Tambahkan blok gaya ini
+
+00:00:09.786 --> 00:00:11.857
+di bagian kepala halaman.
+
+00:00:11.857 --> 00:00:12.822
+Aturan grid menyusun
+
+00:00:12.822 --> 00:00:13.988
+label dan isian secara
+
+00:00:13.988 --> 00:00:15.476
+vertikal.
+
+00:00:15.476 --> 00:00:16.833
+Jarak antarbidang memudahkan
+
+00:00:16.833 --> 00:00:19.104
+pengguna mengetuk layar.
+
+00:00:19.104 --> 00:00:20.223
+Buat blok skrip sesudah
+
+00:00:20.223 --> 00:00:21.664
+formulir.
+
+00:00:21.664 --> 00:00:22.819
+Ambil formulir dan tempat
+
+00:00:22.819 --> 00:00:25.057
+hasil lewat identitasnya.
+
+00:00:25.057 --> 00:00:26.211
+Urutan ini penting agar
+
+00:00:26.211 --> 00:00:28.697
+kedua elemen sudah tersedia.
+
+00:00:28.697 --> 00:00:29.745
+Lanjutkan di blok yang
+
+00:00:29.745 --> 00:00:31.041
+sama.
+
+00:00:31.041 --> 00:00:32.183
+Cegah muat ulang,
+
+00:00:32.183 --> 00:00:33.541
+ambil data formulir,
+
+00:00:33.541 --> 00:00:34.552
+lalu masukkan sapaan
+
+00:00:34.552 --> 00:00:35.529
+ke tempat hasil sebagai
+
+00:00:35.529 --> 00:00:36.769
+teks.
+
+00:00:36.769 --> 00:00:38.991
+Simpan perubahan.
+
+00:00:38.991 --> 00:00:39.944
+Coba kirim dengan nama
+
+00:00:39.944 --> 00:00:41.276
+kosong.
+
+00:00:41.276 --> 00:00:42.835
+Setelah diminta melengkapi,
+
+00:00:42.835 --> 00:00:43.788
+ketik Raka dan kirim
+
+00:00:43.788 --> 00:00:45.051
+lagi.
+
+00:00:45.051 --> 00:00:46.408
+Sapaan ini hanya pratinjau
+
+00:00:46.408 --> 00:00:47.813
+di layar.
+
+00:00:47.813 --> 00:00:48.765
+Belum ada baris baru
+
+00:00:48.765 --> 00:00:50.727
+di spreadsheet.
+
+00:00:50.727 --> 00:00:51.834
+Sesuaikan label untuk
+
+00:00:51.834 --> 00:00:53.392
+proyek Anda.
+
+00:00:53.392 --> 00:00:54.285
+Ambil tangkapan layar
+
+00:00:54.285 --> 00:00:55.225
+yang memperlihatkan tiga
+
+00:00:55.225 --> 00:00:56.594
+kolom dan tombolnya,
+
+00:00:56.594 --> 00:00:59.466
+lalu kumpulkan ke kelas.

@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.470
+Kali ini tombol harus
+
+00:00:01.470 --> 00:00:02.315
+benar benar menyimpan
+
+00:00:02.315 --> 00:00:03.658
+isian.
+
+00:00:03.658 --> 00:00:04.598
+Pakai proyek latihan
+
+00:00:04.598 --> 00:00:05.575
+dengan fungsi tabel dari
+
+00:00:05.575 --> 00:00:06.813
+modul tiga dan formulir
+
+00:00:06.813 --> 00:00:08.832
+dari modul empat.
+
+00:00:08.832 --> 00:00:10.308
+Pada berkas kode server,
+
+00:00:10.308 --> 00:00:11.285
+buat fungsi seperti di
+
+00:00:11.285 --> 00:00:12.594
+layar.
+
+00:00:12.594 --> 00:00:13.535
+Saat alamat aplikasi
+
+00:00:13.535 --> 00:00:14.392
+dibuka,
+
+00:00:14.392 --> 00:00:15.344
+fungsi ini menyajikan
+
+00:00:15.344 --> 00:00:16.297
+halaman index kepada
+
+00:00:16.297 --> 00:00:17.926
+pengguna.
+
+00:00:17.926 --> 00:00:19.069
+Tambahkan fungsi simpan
+
+00:00:19.069 --> 00:00:20.342
+data.
+
+00:00:20.342 --> 00:00:21.569
+Tolak nama kosong,
+
+00:00:21.569 --> 00:00:22.521
+lalu tulis lima nilai
+
+00:00:22.521 --> 00:00:24.473
+sesuai urutan kolom.
+
+00:00:24.473 --> 00:00:25.664
+Untuk latihan ini gunakan
+
+00:00:25.664 --> 00:00:26.723
+data rekaan dan batasi
+
+00:00:26.723 --> 00:00:28.994
+akses ke akun sendiri.
+
+00:00:28.994 --> 00:00:30.637
+Di dalam pengiriman formulir,
+
+00:00:30.637 --> 00:00:31.637
+pertahankan bagian yang
+
+00:00:31.637 --> 00:00:33.292
+mengambil data.
+
+00:00:33.292 --> 00:00:34.673
+Ganti sapaan dengan panggilan
+
+00:00:34.673 --> 00:00:36.208
+server ini.
+
+00:00:36.208 --> 00:00:37.351
+Tampilkan pesan berhasil
+
+00:00:37.351 --> 00:00:38.208
+hanya setelah server
+
+00:00:38.208 --> 00:00:39.944
+menjawab.
+
+00:00:39.944 --> 00:00:42.063
+Simpan kedua berkas.
+
+00:00:42.063 --> 00:00:43.122
+Buat deployment aplikasi
+
+00:00:43.122 --> 00:00:44.205
+web untuk akun sendiri
+
+00:00:44.205 --> 00:00:46.323
+dan buka alamat hasilnya.
+
+00:00:46.323 --> 00:00:47.299
+Panggilan ini membutuhkan
+
+00:00:47.299 --> 00:00:48.621
+halaman dari server,
+
+00:00:48.621 --> 00:00:51.393
+jadi gunakan alamat aplikasi.
+
+00:00:51.393 --> 00:00:52.595
+Masukkan Raka,
+
+00:00:52.595 --> 00:00:53.548
+pilih izin,
+
+00:00:53.548 --> 00:00:55.393
+dan tulis acara.
+
+00:00:55.393 --> 00:00:56.429
+Kirim sekali lalu cek
+
+00:00:56.429 --> 00:00:57.988
+baris terakhir.
+
+00:00:57.988 --> 00:00:59.155
+Serahkan alamat aplikasi
+
+00:00:59.155 --> 00:01:00.191
+dan tangkapan layar tabel
+
+00:01:00.191 --> 00:01:01.333
+latihan sesuai akses
+
+00:01:01.333 --> 00:01:02.155
+yang disepakati dengan
+
+00:01:02.155 --> 00:01:04.290
+mentor.

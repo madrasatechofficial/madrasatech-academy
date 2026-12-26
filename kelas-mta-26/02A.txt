@@ -1,0 +1,58 @@
+MadrasaTech Academy     /     Modul 02A
+Tabel yang siap dipakai
+
+00:00   Dua nama yang sama
+Bagaimana kalau ada dua siswa bernama Rani? Nama saja tidak cukup untuk membedakan catatan. Kita perlu penanda unik pada setiap baris.
+
+ID   |   Nama   |   Kategori
+A01   |   Rani   |   Hadir
+A02   |   Rani   |   Izin
+
+————————————————————————
+
+00:09   Siapkan berkas latihan
+Buat spreadsheet kosong di Google Sheets. Beri nama Database Latihan. Klik dua kali nama tab pertama dan ubah menjadi Data.
+
+Google Sheets → Kosong
+Database Latihan
+Sheet1 → Data
+
+————————————————————————
+
+00:18   Satu baris satu catatan
+Ketik judul kolom seperti di layar. Gunakan tanggal yang dikenali sebagai tanggal, lalu isi lima baris data rekaan. Jangan gabungkan sel atau menyisipkan judul di tengah tabel.
+
+id   |   tanggal   |   nama   |   kategori   |   keterangan
+A01   |   12 Jan   |   Rani   |   Hadir   |   Pagi
+A02   |   12 Jan   |   Dina   |   Izin   |   Surat
+A03   |   12 Jan   |   Ali   |   Hadir   |   Pagi
+A04   |   12 Jan   |   Ana   |   Izin   |   Acara
+A05   |   12 Jan   |   Budi   |   Hadir   |   Pagi
+
+————————————————————————
+
+00:30   Samakan penulisan
+Pilih lima sel di bawah kategori. Buat aturan validasi data berupa daftar pilihan Hadir dan Izin. Sekarang setiap orang menggunakan ejaan yang sama.
+
+Pilih D2 sampai D6
+Data → Validasi data
+Dropdown → Hadir / Izin
+
+————————————————————————
+
+00:40   Hitung di tab Rekap
+Buat tab kedua bernama Rekap. Gunakan rumus di layar untuk menghitung Hadir. Jika setelan lokal memakai titik koma, ganti koma pemisah argumennya.
+
+=COUNTIF(Data!D2:D,"Hadir")
+
+Hasil → 3
+Pemisah lain → titik koma
+
+————————————————————————
+
+00:50   Buktikan rekap berubah
+Ubah satu izin menjadi hadir. Total hadir harus naik menjadi empat. Bekukan baris judul lewat menu Tampilan, lalu kumpulkan tautan baca untuk berkas latihan berisi data rekaan saja.
+
+Kategori   |   Awal   |   Akhir
+Hadir   |   3   |   4
+Izin   |   2   |   1

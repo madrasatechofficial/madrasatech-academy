@@ -1,0 +1,66 @@
+MadrasaTech Academy     /     Modul 06A
+Dua kartu statistik
+
+00:00   Berapa siswa yang hadir?
+Daripada menghitung baris setiap membuka spreadsheet, buat dua kartu. Kartu pertama menunjukkan semua catatan. Kartu kedua hanya menghitung yang hadir.
+
+Total=5
+Hadir=3
+Rani     •     Hadir
+Dina     •     Izin
+Ali     •     Hadir
+
+————————————————————————
+
+00:10   Ambil data untuk layar
+Buat fungsi ambil data di server. Gunakan nilai tampilan agar tanggal ikut terkirim sebagai teks. Lewati baris judul dan keluarkan baris tanpa identitas.
+
+function ambilData() {
+  return tabel().getDataRange()
+    .getDisplayValues()
+    .slice(1)
+    .filter(r => r[0]);
+}
+
+————————————————————————
+
+00:20   Siapkan dua angka
+Di halaman index, buat dua tempat untuk angka. Berikan identitas berbeda agar masing masing kartu dapat diperbarui secara terpisah.
+
+<section>
+  Total <b id="total">0</b>
+  Hadir <b id="hadir">0</b>
+</section>
+
+————————————————————————
+
+00:29   Hitung berdasarkan kategori
+Di blok skrip, hitung panjang daftar untuk jumlah keseluruhan. Saring kategori Hadir pada indeks tiga, karena kolom keempat dimulai dari indeks nol.
+
+const el = id => document
+  .getElementById(id);
+function tampil(a) {
+  el('total').textContent = a.length;
+  el('hadir').textContent = a
+    .filter(r => r[3] === 'Hadir')
+    .length;
+}
+
+————————————————————————
+
+00:38   Muat saat halaman dibuka
+Letakkan panggilan ini setelah fungsi tampilan tersedia. Saat jawaban server tiba, fungsi tadi mengisi kedua angka. Perbarui deployment uji Anda.
+
+google.script.run
+  .withSuccessHandler(tampil)
+  .ambilData();
+
+————————————————————————
+
+00:49   Bandingkan dengan Rekap
+Pada contoh lima catatan, ubah satu izin menjadi hadir lalu muat ulang. Total tetap lima dan hadir naik menjadi empat. Cocokkan dengan rumus di tab Rekap.
+
+Total=5
+Hadir=4
+Dina     •     Hadir
+Rani     •     Hadir

@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.517
+Ketik dua huruf pertama
+
+00:00:01.517 --> 00:00:02.955
+nama Rani.
+
+00:00:02.955 --> 00:00:03.920
+Kita ingin baris Rani
+
+00:00:03.920 --> 00:00:05.003
+dan Raka terlihat tanpa
+
+00:00:05.003 --> 00:00:05.896
+mengubah jumlah pada
+
+00:00:05.896 --> 00:00:07.893
+kartu statistik.
+
+00:00:07.893 --> 00:00:09.072
+Tambahkan isian pencarian
+
+00:00:09.072 --> 00:00:09.988
+dan badan tabel di
+
+00:00:09.988 --> 00:00:11.583
+bawah kartu.
+
+00:00:11.583 --> 00:00:12.845
+Kita memakai fungsi singkat
+
+00:00:12.845 --> 00:00:13.726
+untuk mengambil elemen
+
+00:00:13.726 --> 00:00:15.938
+dari video sebelumnya.
+
+00:00:15.938 --> 00:00:17.235
+Saat teks berubah,
+
+00:00:17.235 --> 00:00:18.045
+buang spasi di tepi
+
+00:00:18.045 --> 00:00:19.009
+lalu ubah huruf menjadi
+
+00:00:19.009 --> 00:00:20.283
+kecil.
+
+00:00:20.283 --> 00:00:21.260
+Bandingkan dengan kolom
+
+00:00:21.260 --> 00:00:23.378
+nama pada indeks dua.
+
+00:00:23.378 --> 00:00:24.461
+Kirim hasil penyaringan
+
+00:00:24.461 --> 00:00:26.387
+ke fungsi isi.
+
+00:00:26.387 --> 00:00:27.518
+Kosongkan baris tampilan
+
+00:00:27.518 --> 00:00:29.017
+sebelumnya.
+
+00:00:29.017 --> 00:00:30.302
+Untuk setiap hasil,
+
+00:00:30.302 --> 00:00:31.136
+buat baris baru dan
+
+00:00:31.136 --> 00:00:32.445
+masukkan nama serta kategori
+
+00:00:32.445 --> 00:00:34.030
+sebagai teks.
+
+00:00:34.030 --> 00:00:35.054
+Data asli tetap di
+
+00:00:35.054 --> 00:00:36.896
+spreadsheet.
+
+00:00:36.896 --> 00:00:37.753
+Tambahkan pemanggilan
+
+00:00:37.753 --> 00:00:38.658
+ini di akhir fungsi
+
+00:00:38.658 --> 00:00:40.765
+tampil dari video tadi.
+
+00:00:40.765 --> 00:00:41.872
+Simpan dan uji halaman
+
+00:00:41.872 --> 00:00:42.789
+versi terbaru dengan
+
+00:00:42.789 --> 00:00:43.705
+pencarian huruf besar
+
+00:00:43.705 --> 00:00:45.572
+maupun kecil.
+
+00:00:45.572 --> 00:00:46.643
+Hapus kata pencarian
+
+00:00:46.643 --> 00:00:47.536
+dan pastikan seluruh
+
+00:00:47.536 --> 00:00:49.119
+baris kembali.
+
+00:00:49.119 --> 00:00:50.024
+Kirim tangkapan layar
+
+00:00:50.024 --> 00:00:51.250
+dua kartu statistik serta
+
+00:00:51.250 --> 00:00:52.417
+satu tabel saat pencarian
+
+00:00:52.417 --> 00:00:54.594
+aktif.

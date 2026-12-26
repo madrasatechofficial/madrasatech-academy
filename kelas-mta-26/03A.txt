@@ -1,0 +1,47 @@
+MadrasaTech Academy     /     Modul 03A
+Fungsi pertama dan log
+
+00:00   Mulai dari spreadsheet
+Bagaimana cara memastikan kode kita benar benar berjalan? Buka berkas latihan yang tadi dibuat, lalu masuk ke Apps Script melalui menu Ekstensi.
+
+Database Latihan
+Ekstensi → Apps Script
+Code.gs
+
+————————————————————————
+
+00:09   Tulis fungsi halo
+Di bagian kosong editor, tulis fungsi halo. Tanda kurung kurawal membatasi perintah yang dijalankan. Simpan nama Rani dalam sebuah variabel.
+
+function halo() {
+  const nama = 'Rani';
+  console.log('Halo ' + nama);
+}
+
+————————————————————————
+
+00:19   Jalankan dari editor
+Simpan proyek dan pilih fungsi halo pada daftar di atas. Klik Jalankan. Jika izin diminta, periksa akun serta akses yang diperlukan. Buka log eksekusi.
+
+Pilih fungsi → halo
+Klik Jalankan
+Log eksekusi → Halo Rani
+
+————————————————————————
+
+00:30   Ubah satu hal
+Ubah nilai Rani menjadi Alya dalam fungsi tadi. Simpan dan jalankan kembali. Pesan yang berubah menunjukkan bahwa log membaca nilai terbaru.
+
+const nama = 'Alya';
+console.log('Halo ' + nama);
+
+Hasil → Halo Alya
+
+————————————————————————
+
+00:40   Jika nama tidak dikenal
+Kalau muncul pesan bahwa variabel tidak dikenal, bandingkan huruf besar dan kecil pada nama variabel. Perbaiki baris tersebut sebelum mencoba lagi.
+
+ReferenceError
+Nama ≠ nama
+Periksa baris yang ditunjuk

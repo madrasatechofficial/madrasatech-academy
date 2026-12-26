@@ -1,0 +1,66 @@
+MadrasaTech Academy     /     Modul 08A
+Validasi di server
+
+00:00   Bagaimana jika nama kosong?
+Nama yang hanya berisi spasi bisa terlihat seperti masukan yang sah. Kita akan memeriksa data di server sebelum menulis satu baris pun.
+
+Nama → spasi
+Kategori → Hadir
+Coba kirim
+
+————————————————————————
+
+00:08   Aturan pertama
+Buat fungsi periksa. Ambil nama dan bersihkan spasi di kedua ujung. Jika hasilnya kosong, hentikan proses dengan pesan yang bisa dimengerti pengguna.
+
+function periksa(x) {
+  const nama = String(
+    x?.nama ?? '' 
+  ).trim();
+  if (!nama)
+    throw Error('Nama wajib diisi');
+  // lanjut di sini
+}
+
+————————————————————————
+
+00:18   Batasi kategori
+Sebelum penutup fungsi, masukkan aturan kedua. Terima hanya kategori Hadir atau Izin. Setelah lolos, kembalikan nama yang sudah dibersihkan.
+
+const pilihan = ['Hadir','Izin'];
+if (!pilihan.includes(x.kategori))
+  throw Error('Kategori salah');
+return nama;
+
+————————————————————————
+
+00:28   Panggil sebelum menulis
+Di awal fungsi simpan data, panggil pemeriksaan tadi untuk menggantikan pemeriksaan nama lama. Gunakan nama bersih saat menyimpan hasilnya.
+
+// Awal fungsi simpanData(x)
+const nama = periksa(x);
+x.nama = nama;
+// lanjutkan penulisan ke tabel
+
+————————————————————————
+
+00:37   Uji tanpa menulis data
+Lakukan dua pengujian terpisah di dalam fungsi uji. Jalankan nama kosong terlebih dahulu. Kemudian ganti isi fungsi dengan kasus kategori salah dan jalankan kembali.
+
+function uji() {
+  periksa({nama:' ',kategori:'Hadir'});
+}
+// Tes kedua, ganti isi fungsi
+function ujiKategori() {
+  periksa({nama:'Ana',kategori:'Lain'});
+}
+
+————————————————————————
+
+00:47   Hasil yang diharapkan
+Periksa bahwa kedua masukan salah ditolak dan masukan ketiga diterima. Simpan tangkapan layar pesan kesalahan untuk tugas modul ini.
+
+Nama   |   Kategori   |   Hasil
+Spasi   |   Hadir   |   Ditolak
+Ana   |   Lain   |   Ditolak
+Ana   |   Izin   |   Lolos

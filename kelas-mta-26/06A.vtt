@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.409 --> 00:00:01.445
+Daripada menghitung baris
+
+00:00:01.445 --> 00:00:02.861
+setiap membuka spreadsheet,
+
+00:00:02.861 --> 00:00:04.622
+buat dua kartu.
+
+00:00:04.622 --> 00:00:05.848
+Kartu pertama menunjukkan
+
+00:00:05.848 --> 00:00:07.563
+semua catatan.
+
+00:00:07.563 --> 00:00:08.860
+Kartu kedua hanya menghitung
+
+00:00:08.860 --> 00:00:10.596
+yang hadir.
+
+00:00:10.596 --> 00:00:11.703
+Buat fungsi ambil data
+
+00:00:11.703 --> 00:00:13.167
+di server.
+
+00:00:13.167 --> 00:00:14.251
+Gunakan nilai tampilan
+
+00:00:14.251 --> 00:00:15.358
+agar tanggal ikut terkirim
+
+00:00:15.358 --> 00:00:16.952
+sebagai teks.
+
+00:00:16.952 --> 00:00:18.119
+Lewati baris judul dan
+
+00:00:18.119 --> 00:00:19.083
+keluarkan baris tanpa
+
+00:00:19.083 --> 00:00:20.926
+identitas.
+
+00:00:20.926 --> 00:00:22.152
+Di halaman index,
+
+00:00:22.152 --> 00:00:23.057
+buat dua tempat untuk
+
+00:00:23.057 --> 00:00:24.366
+angka.
+
+00:00:24.366 --> 00:00:25.592
+Berikan identitas berbeda
+
+00:00:25.592 --> 00:00:26.688
+agar masing masing kartu
+
+00:00:26.688 --> 00:00:27.735
+dapat diperbarui secara
+
+00:00:27.735 --> 00:00:29.447
+terpisah.
+
+00:00:29.447 --> 00:00:30.554
+Di blok skrip,
+
+00:00:30.554 --> 00:00:31.494
+hitung panjang daftar
+
+00:00:31.494 --> 00:00:33.588
+untuk jumlah keseluruhan.
+
+00:00:33.588 --> 00:00:34.552
+Saring kategori Hadir
+
+00:00:34.552 --> 00:00:35.838
+pada indeks tiga,
+
+00:00:35.838 --> 00:00:36.636
+karena kolom keempat
+
+00:00:36.636 --> 00:00:38.967
+dimulai dari indeks nol.
+
+00:00:38.967 --> 00:00:40.063
+Letakkan panggilan ini
+
+00:00:40.063 --> 00:00:41.039
+setelah fungsi tampilan
+
+00:00:41.039 --> 00:00:42.455
+tersedia.
+
+00:00:42.455 --> 00:00:44.217
+Saat jawaban server tiba,
+
+00:00:44.217 --> 00:00:45.336
+fungsi tadi mengisi kedua
+
+00:00:45.336 --> 00:00:46.622
+angka.
+
+00:00:46.622 --> 00:00:47.848
+Perbarui deployment uji
+
+00:00:47.848 --> 00:00:49.416
+Anda.
+
+00:00:49.416 --> 00:00:50.999
+Pada contoh lima catatan,
+
+00:00:50.999 --> 00:00:52.011
+ubah satu izin menjadi
+
+00:00:52.011 --> 00:00:53.988
+hadir lalu muat ulang.
+
+00:00:53.988 --> 00:00:54.988
+Total tetap lima dan
+
+00:00:54.988 --> 00:00:57.048
+hadir naik menjadi empat.
+
+00:00:57.048 --> 00:00:58.119
+Cocokkan dengan rumus
+
+00:00:58.119 --> 00:01:00.498
+di tab Rekap.

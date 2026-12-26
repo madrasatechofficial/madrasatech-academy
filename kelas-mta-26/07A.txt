@@ -1,0 +1,53 @@
+MadrasaTech Academy     /     Modul 07A
+Rekap lewat email
+
+00:00   Laporan sebelum kelas
+Setiap pagi, apakah Anda masih membuka tabel hanya untuk menghitung jumlah catatan? Kita akan menyiapkan satu laporan singkat yang dikirim ke alamat sendiri.
+
+Catatan=5
+Hadir=3
+Rekap harian
+Tujuan → email sendiri
+
+————————————————————————
+
+00:09   Hitung isi tabel
+Gunakan fungsi ambil data dari modul enam. Hitung seluruh catatan, lalu gabungkan hasilnya dengan teks laporan. Contoh ini menghitung isi tabel hingga saat pengiriman.
+
+function kirimRekap() {
+  const a = ambilData();
+  const total = a.length;
+  const pesan =
+    'Jumlah catatan ' + total;
+  // lanjut di sini
+}
+
+————————————————————————
+
+00:20   Isi alamat penerima
+Sisipkan bagian ini di dalam fungsi sebelum kurung penutup. Ganti alamat contoh dengan alamat Anda sendiri. Untuk latihan, cukup kirim angka total tanpa identitas siswa.
+
+const tujuan = 'saya@example.com';
+MailApp.sendEmail(
+  tujuan,
+  'Rekap kelas',
+  pesan
+);
+
+————————————————————————
+
+00:31   Uji satu kali
+Simpan proyek, pilih fungsi kirim rekap, lalu jalankan sekali. Tinjau izin pengiriman email dan pastikan akun sudah benar. Periksa kotak masuk Anda.
+
+Pilih kirimRekap
+Jalankan → periksa izin
+Buka kotak masuk
+
+————————————————————————
+
+00:42   Periksa hasil
+Cocokkan angka pada pesan dengan jumlah baris yang mempunyai identitas. Jika email belum ditemukan, periksa folder spam dan riwayat eksekusi sebelum menjalankan ulang.
+
+Subjek → Rekap kelas
+Jumlah catatan 5
+Bandingkan dengan tabel

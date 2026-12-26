@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.767
+Sudah menyimpan kode,
+
+00:00:01.767 --> 00:00:02.660
+tetapi halaman masih
+
+00:00:02.660 --> 00:00:04.479
+memakai aturan lama?
+
+00:00:04.479 --> 00:00:05.586
+Periksa versi yang sedang
+
+00:00:05.586 --> 00:00:07.146
+diterbitkan.
+
+00:00:07.146 --> 00:00:08.467
+Catat versi stabil sebelum
+
+00:00:08.467 --> 00:00:10.714
+memperbarui aplikasi.
+
+00:00:10.714 --> 00:00:11.988
+Di proyek latihan,
+
+00:00:11.988 --> 00:00:12.857
+kelola deployment yang
+
+00:00:12.857 --> 00:00:14.488
+sudah dipakai.
+
+00:00:14.488 --> 00:00:15.488
+Pilih ikon edit dan
+
+00:00:15.488 --> 00:00:17.225
+pilih versi baru.
+
+00:00:17.225 --> 00:00:18.380
+Dengan memperbarui deployment
+
+00:00:18.380 --> 00:00:19.308
+yang sama,
+
+00:00:19.308 --> 00:00:20.368
+alamat aplikasi dapat
+
+00:00:20.368 --> 00:00:22.236
+dipertahankan.
+
+00:00:22.236 --> 00:00:23.212
+Tulis perubahan pada
+
+00:00:23.212 --> 00:00:24.735
+deskripsi.
+
+00:00:24.735 --> 00:00:25.807
+Periksa akun pelaksana
+
+00:00:25.807 --> 00:00:26.985
+dan batasi akses sesuai
+
+00:00:26.985 --> 00:00:28.473
+kebutuhan.
+
+00:00:28.473 --> 00:00:29.973
+Untuk latihan pribadi,
+
+00:00:29.973 --> 00:00:31.009
+pertahankan akses hanya
+
+00:00:31.009 --> 00:00:33.006
+untuk akun sendiri.
+
+00:00:33.006 --> 00:00:34.113
+Buka alamat aplikasi
+
+00:00:34.113 --> 00:00:35.970
+di jendela samaran.
+
+00:00:35.970 --> 00:00:37.042
+Periksa apakah akun yang
+
+00:00:37.042 --> 00:00:39.064
+belum masuk diminta masuk.
+
+00:00:39.064 --> 00:00:39.957
+Lanjutkan dengan akun
+
+00:00:39.957 --> 00:00:41.088
+yang diizinkan,
+
+00:00:41.088 --> 00:00:42.064
+lalu coba data benar
+
+00:00:42.064 --> 00:00:43.835
+dan salah.
+
+00:00:43.835 --> 00:00:44.823
+Di jurnal,
+
+00:00:44.823 --> 00:00:45.835
+tulis tanggal,
+
+00:00:45.835 --> 00:00:47.157
+alamat aplikasi,
+
+00:00:47.157 --> 00:00:48.002
+versi,
+
+00:00:48.002 --> 00:00:50.015
+dan hasil pengujian.
+
+00:00:50.015 --> 00:00:51.610
+Jika ada kegagalan baru,
+
+00:00:51.610 --> 00:00:52.777
+pilih kembali versi stabil
+
+00:00:52.777 --> 00:00:53.574
+pada deployment yang
+
+00:00:53.574 --> 00:00:56.411
+sama dan periksa ulang.

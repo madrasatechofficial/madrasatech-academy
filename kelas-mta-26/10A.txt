@@ -1,0 +1,58 @@
+MadrasaTech Academy     /     Modul 10A
+Dari aplikasi ke produk
+
+00:00   Siapa yang membutuhkannya?
+Seorang wali kelas ingin mengetahui siapa yang hadir tanpa menghitung satu per satu. Kita jadikan kebutuhan itu dasar sebuah produk latihan.
+
+Wali kelas
+Rekap absensi
+Laporan lebih cepat
+
+————————————————————————
+
+00:08   Pilih tiga fitur inti
+Pilih tiga fitur yang menyelesaikan pekerjaan utama. Tunda pilihan warna tambahan dan fitur yang belum diminta agar versi pertama mudah dipelajari.
+
+Catat kehadiran
+Cari nama
+Rekap per kategori
+Simpan untuk versi awal
+
+————————————————————————
+
+00:17   Siapkan salinan bersih
+Buat salinan khusus distribusi. Pastikan tidak ada data asli, kunci akses, atau alamat pribadi. Sisakan dua baris rekaan dan periksa pengaturan berbagi serta pemicu.
+
+Buat salinan khusus produk
+Dua baris data rekaan
+Periksa izin dan pemicu
+
+————————————————————————
+
+00:29   Panduan satu halaman
+Tulis panduan singkat dari menyalin berkas hingga membuat catatan pertama. Minta satu rekan mencoba hanya dengan panduan itu. Perbaiki bagian yang membingungkan.
+
+Salin templat
+Atur akses dan terbitkan
+Masukkan satu catatan
+
+————————————————————————
+
+00:39   Kartu produk contoh
+Tentukan bentuk produk dan harga uji. Misalnya, templat Absen Ringkas untuk satu kelas seharga lima puluh ribu rupiah. Jelaskan apakah pembeli boleh mengubah dan membagikan ulang.
+
+Produk   |   Absen Ringkas
+Sasaran   |   Wali kelas
+Bentuk   |   Templat
+Harga contoh   |   Rp50.000
+Lisensi   |   Satu kelas
+
+————————————————————————
+
+00:51   Siapkan kartu Anda
+Gabungkan nama, sasaran, tiga fitur, bentuk produk, harga, dan ketentuan penggunaan. Unggah kartu produk Anda sebagai tugas modul sepuluh.
+
+Nama dan sasaran
+Tiga fitur utama
+Bentuk dan harga
+Ketentuan penggunaan

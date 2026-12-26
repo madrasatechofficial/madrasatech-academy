@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.505
+Kemarin Rani berada di
+
+00:00:01.505 --> 00:00:03.051
+baris kedua.
+
+00:00:03.051 --> 00:00:04.348
+Setelah diurutkan,
+
+00:00:04.348 --> 00:00:06.325
+posisinya berpindah.
+
+00:00:06.325 --> 00:00:07.527
+Bagaimana cara memperbarui
+
+00:00:07.527 --> 00:00:08.634
+data Rani tanpa mengubah
+
+00:00:08.634 --> 00:00:10.488
+catatan Dina?
+
+00:00:10.488 --> 00:00:11.679
+Kita sudah mencoba operasi
+
+00:00:11.679 --> 00:00:13.035
+tambah.
+
+00:00:13.035 --> 00:00:14.082
+Sekarang gunakan identitas
+
+00:00:14.082 --> 00:00:15.451
+tetap untuk membaca,
+
+00:00:15.451 --> 00:00:16.344
+mengubah,
+
+00:00:16.344 --> 00:00:17.570
+lalu menghapus satu catatan
+
+00:00:17.570 --> 00:00:19.640
+di salinan latihan.
+
+00:00:19.640 --> 00:00:20.688
+Di editor,
+
+00:00:20.688 --> 00:00:21.830
+cari identitas pada kolom
+
+00:00:21.830 --> 00:00:23.199
+pertama.
+
+00:00:23.199 --> 00:00:24.461
+Lewati judul dan hentikan
+
+00:00:24.461 --> 00:00:26.854
+proses jika tidak ditemukan.
+
+00:00:26.854 --> 00:00:27.854
+Tambahkan satu karena
+
+00:00:27.854 --> 00:00:28.795
+indeks larik dimulai
+
+00:00:28.795 --> 00:00:30.447
+dari nol.
+
+00:00:30.447 --> 00:00:31.447
+Gunakan contoh dengan
+
+00:00:31.447 --> 00:00:32.388
+identitas seperti di
+
+00:00:32.388 --> 00:00:33.685
+layar.
+
+00:00:33.685 --> 00:00:34.589
+Angka empat menunjuk
+
+00:00:34.589 --> 00:00:35.792
+kolom kategori pada tabel
+
+00:00:35.792 --> 00:00:37.268
+lima kolom.
+
+00:00:37.268 --> 00:00:38.316
+Jalankan fungsi lalu
+
+00:00:38.316 --> 00:00:39.399
+pastikan hanya kategori
+
+00:00:39.399 --> 00:00:41.383
+Rani yang berubah.
+
+00:00:41.383 --> 00:00:42.216
+Di salinan uji yang
+
+00:00:42.216 --> 00:00:43.752
+hanya berisi data rekaan,
+
+00:00:43.752 --> 00:00:44.823
+periksa kembali identitas
+
+00:00:44.823 --> 00:00:45.883
+sebelum menjalankan fungsi
+
+00:00:45.883 --> 00:00:47.252
+hapus.
+
+00:00:47.252 --> 00:00:48.716
+Di aplikasi bersama,
+
+00:00:48.716 --> 00:00:49.847
+batasi tindakan ini untuk
+
+00:00:49.847 --> 00:00:50.704
+pengguna yang berwenang
+
+00:00:50.704 --> 00:00:53.012
+dan minta konfirmasi.
+
+00:00:53.012 --> 00:00:54.060
+Cari kembali identitas
+
+00:00:54.060 --> 00:00:56.131
+Rani setelah dihapus.
+
+00:00:56.131 --> 00:00:57.107
+Hasil yang benar adalah
+
+00:00:57.107 --> 00:00:58.167
+pesan bahwa identitas
+
+00:00:58.167 --> 00:00:59.274
+tidak ditemukan,
+
+00:00:59.274 --> 00:01:00.441
+sementara data Dina masih
+
+00:01:00.441 --> 00:01:02.490
+utuh.
