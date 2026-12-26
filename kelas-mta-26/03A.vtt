@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.399 --> 00:00:01.649
+Bagaimana cara memastikan
+
+00:00:01.649 --> 00:00:02.542
+kode kita benar benar
+
+00:00:02.542 --> 00:00:03.944
+berjalan?
+
+00:00:03.944 --> 00:00:04.979
+Buka berkas latihan yang
+
+00:00:04.979 --> 00:00:05.979
+tadi dibuat,
+
+00:00:05.979 --> 00:00:06.658
+lalu masuk ke Apps
+
+00:00:06.658 --> 00:00:09.226
+Script melalui menu Ekstensi.
+
+00:00:09.226 --> 00:00:10.810
+Di bagian kosong editor,
+
+00:00:10.810 --> 00:00:12.631
+tulis fungsi halo.
+
+00:00:12.631 --> 00:00:13.512
+Tanda kurung kurawal
+
+00:00:13.512 --> 00:00:14.476
+membatasi perintah yang
+
+00:00:14.476 --> 00:00:16.048
+dijalankan.
+
+00:00:16.048 --> 00:00:17.095
+Simpan nama Rani dalam
+
+00:00:17.095 --> 00:00:19.176
+sebuah variabel.
+
+00:00:19.176 --> 00:00:20.259
+Simpan proyek dan pilih
+
+00:00:20.259 --> 00:00:21.330
+fungsi halo pada daftar
+
+00:00:21.330 --> 00:00:22.736
+di atas.
+
+00:00:22.736 --> 00:00:24.580
+Klik Jalankan.
+
+00:00:24.580 --> 00:00:26.009
+Jika izin diminta,
+
+00:00:26.009 --> 00:00:27.092
+periksa akun serta akses
+
+00:00:27.092 --> 00:00:28.665
+yang diperlukan.
+
+00:00:28.665 --> 00:00:30.958
+Buka log eksekusi.
+
+00:00:30.958 --> 00:00:32.042
+Ubah nilai Rani menjadi
+
+00:00:32.042 --> 00:00:34.113
+Alya dalam fungsi tadi.
+
+00:00:34.113 --> 00:00:36.518
+Simpan dan jalankan kembali.
+
+00:00:36.518 --> 00:00:37.768
+Pesan yang berubah menunjukkan
+
+00:00:37.768 --> 00:00:38.863
+bahwa log membaca nilai
+
+00:00:38.863 --> 00:00:40.526
+terbaru.
+
+00:00:40.526 --> 00:00:41.502
+Kalau muncul pesan bahwa
+
+00:00:41.502 --> 00:00:42.942
+variabel tidak dikenal,
+
+00:00:42.942 --> 00:00:43.883
+bandingkan huruf besar
+
+00:00:43.883 --> 00:00:44.811
+dan kecil pada nama
+
+00:00:44.811 --> 00:00:46.265
+variabel.
+
+00:00:46.265 --> 00:00:47.432
+Perbaiki baris tersebut
+
+00:00:47.432 --> 00:00:50.027
+sebelum mencoba lagi.

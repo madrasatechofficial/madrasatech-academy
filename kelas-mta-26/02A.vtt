@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.399 --> 00:00:01.554
+Bagaimana kalau ada dua
+
+00:00:01.554 --> 00:00:03.408
+siswa bernama Rani?
+
+00:00:03.408 --> 00:00:04.527
+Nama saja tidak cukup
+
+00:00:04.527 --> 00:00:06.634
+untuk membedakan catatan.
+
+00:00:06.634 --> 00:00:07.717
+Kita perlu penanda unik
+
+00:00:07.717 --> 00:00:09.833
+pada setiap baris.
+
+00:00:09.833 --> 00:00:10.976
+Buat spreadsheet kosong
+
+00:00:10.976 --> 00:00:12.751
+di Google Sheets.
+
+00:00:12.751 --> 00:00:15.167
+Beri nama Database Latihan.
+
+00:00:15.167 --> 00:00:15.988
+Klik dua kali nama
+
+00:00:15.988 --> 00:00:17.060
+tab pertama dan ubah
+
+00:00:17.060 --> 00:00:18.926
+menjadi Data.
+
+00:00:18.926 --> 00:00:20.140
+Ketik judul kolom seperti
+
+00:00:20.140 --> 00:00:21.533
+di layar.
+
+00:00:21.533 --> 00:00:22.426
+Gunakan tanggal yang
+
+00:00:22.426 --> 00:00:23.926
+dikenali sebagai tanggal,
+
+00:00:23.926 --> 00:00:24.902
+lalu isi lima baris
+
+00:00:24.902 --> 00:00:26.485
+data rekaan.
+
+00:00:26.485 --> 00:00:27.485
+Jangan gabungkan sel
+
+00:00:27.485 --> 00:00:28.533
+atau menyisipkan judul
+
+00:00:28.533 --> 00:00:30.411
+di tengah tabel.
+
+00:00:30.411 --> 00:00:31.256
+Pilih lima sel di
+
+00:00:31.256 --> 00:00:32.958
+bawah kategori.
+
+00:00:32.958 --> 00:00:33.947
+Buat aturan validasi
+
+00:00:33.947 --> 00:00:35.208
+data berupa daftar pilihan
+
+00:00:35.208 --> 00:00:37.125
+Hadir dan Izin.
+
+00:00:37.125 --> 00:00:38.054
+Sekarang setiap orang
+
+00:00:38.054 --> 00:00:39.006
+menggunakan ejaan yang
+
+00:00:39.006 --> 00:00:40.551
+sama.
+
+00:00:40.551 --> 00:00:41.682
+Buat tab kedua bernama
+
+00:00:41.682 --> 00:00:42.921
+Rekap.
+
+00:00:42.921 --> 00:00:44.076
+Gunakan rumus di layar
+
+00:00:44.076 --> 00:00:45.979
+untuk menghitung Hadir.
+
+00:00:45.979 --> 00:00:47.229
+Jika setelan lokal memakai
+
+00:00:47.229 --> 00:00:48.241
+titik koma,
+
+00:00:48.241 --> 00:00:50.941
+ganti koma pemisah argumennya.
+
+00:00:50.941 --> 00:00:52.072
+Ubah satu izin menjadi
+
+00:00:52.072 --> 00:00:53.381
+hadir.
+
+00:00:53.381 --> 00:00:54.512
+Total hadir harus naik
+
+00:00:54.512 --> 00:00:56.094
+menjadi empat.
+
+00:00:56.094 --> 00:00:57.237
+Bekukan baris judul lewat
+
+00:00:57.237 --> 00:00:58.285
+menu Tampilan,
+
+00:00:58.285 --> 00:00:59.177
+lalu kumpulkan tautan
+
+00:00:59.177 --> 00:01:00.368
+baca untuk berkas latihan
+
+00:01:00.368 --> 00:01:03.354
+berisi data rekaan saja.

@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.827
+Sebelum menulis kode,
+
+00:00:01.827 --> 00:00:04.157
+gambar formulir sederhana.
+
+00:00:04.157 --> 00:00:05.383
+Kita butuh nama,
+
+00:00:05.383 --> 00:00:06.335
+kategori,
+
+00:00:06.335 --> 00:00:07.252
+keterangan,
+
+00:00:07.252 --> 00:00:08.550
+satu tombol kirim,
+
+00:00:08.550 --> 00:00:09.716
+dan tempat untuk menampilkan
+
+00:00:09.716 --> 00:00:11.310
+hasil.
+
+00:00:11.310 --> 00:00:13.560
+Kembali ke proyek latihan.
+
+00:00:13.560 --> 00:00:14.607
+Di samping daftar berkas
+
+00:00:14.607 --> 00:00:15.833
+pilih tanda tambah,
+
+00:00:15.833 --> 00:00:16.929
+pilih jenis halaman seperti
+
+00:00:16.929 --> 00:00:17.714
+di layar,
+
+00:00:17.714 --> 00:00:19.961
+lalu beri nama index.
+
+00:00:19.961 --> 00:00:20.926
+Masukkan kerangka ini
+
+00:00:20.926 --> 00:00:21.866
+ke dalam bagian badan
+
+00:00:21.866 --> 00:00:23.247
+halaman.
+
+00:00:23.247 --> 00:00:24.319
+Label memberi tahu pengguna
+
+00:00:24.319 --> 00:00:26.283
+apa yang perlu diisi.
+
+00:00:26.283 --> 00:00:27.378
+Atribut terakhir membuat
+
+00:00:27.378 --> 00:00:29.566
+nama wajib diisi.
+
+00:00:29.566 --> 00:00:31.113
+Sebelum penutup formulir,
+
+00:00:31.113 --> 00:00:33.339
+tambahkan pilihan kategori.
+
+00:00:33.339 --> 00:00:34.458
+Kita gunakan dua pilihan
+
+00:00:34.458 --> 00:00:35.089
+yang sudah ada di
+
+00:00:35.089 --> 00:00:36.435
+spreadsheet agar penulisannya
+
+00:00:36.435 --> 00:00:38.241
+konsisten.
+
+00:00:38.241 --> 00:00:39.717
+Masih di dalam formulir,
+
+00:00:39.717 --> 00:00:40.979
+tambahkan keterangan,
+
+00:00:40.979 --> 00:00:42.003
+tombol kirim,
+
+00:00:42.003 --> 00:00:43.932
+serta tempat hasil.
+
+00:00:43.932 --> 00:00:44.908
+Periksa bahwa setiap
+
+00:00:44.908 --> 00:00:45.908
+label mengapit isian
+
+00:00:45.908 --> 00:00:47.548
+yang benar.
+
+00:00:47.548 --> 00:00:48.643
+Simpan salinan halaman
+
+00:00:48.643 --> 00:00:49.655
+sebagai berkas lokal
+
+00:00:49.655 --> 00:00:51.595
+dan buka di peramban.
+
+00:00:51.595 --> 00:00:52.679
+Pastikan ketiga kolom
+
+00:00:52.679 --> 00:00:54.298
+dapat diisi.
+
+00:00:54.298 --> 00:00:55.131
+Berikutnya kita akan
+
+00:00:55.131 --> 00:00:56.083
+mengatur tampilan dan
+
+00:00:56.083 --> 00:00:58.626
+respons tombol.

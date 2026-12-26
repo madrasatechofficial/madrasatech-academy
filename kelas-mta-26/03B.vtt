@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.398 --> 00:00:01.375
+Kita akan menambahkan
+
+00:00:01.375 --> 00:00:03.621
+satu catatan dari editor.
+
+00:00:03.621 --> 00:00:04.919
+Sebelum mengetik kode,
+
+00:00:04.919 --> 00:00:05.800
+cocokkan urutan lima
+
+00:00:05.800 --> 00:00:06.835
+kolom dengan tab Data
+
+00:00:06.835 --> 00:00:09.250
+pada spreadsheet latihan.
+
+00:00:09.250 --> 00:00:10.274
+Tambahkan fungsi tabel
+
+00:00:10.274 --> 00:00:11.155
+di proyek yang terikat
+
+00:00:11.155 --> 00:00:12.786
+ke spreadsheet.
+
+00:00:12.786 --> 00:00:13.976
+Ambil berkas aktif lalu
+
+00:00:13.976 --> 00:00:15.714
+pilih tab Data.
+
+00:00:15.714 --> 00:00:16.583
+Nama tab harus sama
+
+00:00:16.583 --> 00:00:17.310
+persis,
+
+00:00:17.310 --> 00:00:19.652
+termasuk huruf besarnya.
+
+00:00:19.652 --> 00:00:21.830
+Buat fungsi tambah data.
+
+00:00:21.830 --> 00:00:23.045
+Gunakan identitas unik
+
+00:00:23.045 --> 00:00:24.973
+dan tanggal saat ini.
+
+00:00:24.973 --> 00:00:26.366
+Masukkan nama Nisa,
+
+00:00:26.366 --> 00:00:27.533
+kategori Hadir,
+
+00:00:27.533 --> 00:00:29.426
+dan keterangan Pagi.
+
+00:00:29.426 --> 00:00:30.295
+Perintah ini menulis
+
+00:00:30.295 --> 00:00:31.271
+satu baris di bagian
+
+00:00:31.271 --> 00:00:32.839
+bawah.
+
+00:00:32.839 --> 00:00:33.875
+Simpan lalu jalankan
+
+00:00:33.875 --> 00:00:35.518
+fungsi sekali.
+
+00:00:35.518 --> 00:00:36.530
+Kembali ke spreadsheet
+
+00:00:36.530 --> 00:00:38.648
+dan periksa baris terakhir.
+
+00:00:38.648 --> 00:00:40.457
+Setiap kali fungsi dijalankan,
+
+00:00:40.457 --> 00:00:42.788
+akan ada catatan baru.
+
+00:00:42.788 --> 00:00:43.811
+Untuk tabel rapat tanpa
+
+00:00:43.811 --> 00:00:44.811
+baris kosong,
+
+00:00:44.811 --> 00:00:45.859
+kurangi nomor baris terakhir
+
+00:00:45.859 --> 00:00:46.823
+dengan satu karena ada
+
+00:00:46.823 --> 00:00:48.122
+judul.
+
+00:00:48.122 --> 00:00:49.122
+Jalankan fungsi baca
+
+00:00:49.122 --> 00:00:50.313
+data dan periksa hasil
+
+00:00:50.313 --> 00:00:51.810
+di log.
+
+00:00:51.810 --> 00:00:52.810
+Jika awalnya ada lima
+
+00:00:52.810 --> 00:00:53.679
+catatan,
+
+00:00:53.679 --> 00:00:55.701
+sekarang harus ada enam.
+
+00:00:55.701 --> 00:00:56.713
+Sesuaikan isi fungsi
+
+00:00:56.713 --> 00:00:57.987
+dengan proyek Anda,
+
+00:00:57.987 --> 00:00:58.797
+lalu kirim tangkapan
+
+00:00:58.797 --> 00:01:01.818
+layar baris yang ditambahkan.
