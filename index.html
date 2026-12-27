@@ -1231,7 +1231,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       .main-content > .top-header, .main-content > #pageContainer { max-width:1360px; margin-left:auto; margin-right:auto; }
     }
   </style>
-<script src="mta-showcase.js?v=149d35"></script>
+<script src="mta-showcase.js?v=149wa"></script>
 <style>mta-showcase{display:block;scroll-margin-top:72px}#berandaPublik .bp-top{background:#061126}#berandaPublik .bp-top .bp-btn.kuning{background:#ffcf47;color:#061126}</style>
 </head>
 <body>
@@ -1537,9 +1537,9 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         btn.style.display='none';
         $('#temanHasil').style.display='block';
         const jalur='Pendaftaran kelas MTA';
-        const langkah='Hubungi admin melalui WhatsApp untuk petunjuk pembayaran Rp149.000.';
+        const langkah='Simpan nomor referensi ini. Minta tautan Lynk.id kepada admin. Pastikan nama kelas dan harga Rp149.000 sesuai sebelum membayar. Jika sudah membayar, cukup kirim bukti transaksi.';
         $('#temanStatus').textContent=jalur+ref+' sudah tercatat. '+langkah;
-        $('#temanWa').href=waLink(res.admin||'6285719357948','Assalamu’alaikum, saya sudah mengisi formulir kelas MTA'+ref+'. Mohon petunjuk pembayaran Rp149.000.');
+        $('#temanWa').href=waLink(res.admin||'6285719357948','Assalamu’alaikum, saya sudah mengisi formulir kelas MTA'+ref+'. Mohon kirim tautan Lynk.id yang sudah dicek untuk kelas MadrasaTech Academy Rp149.000.');
         document.querySelectorAll('#kgForm input').forEach(el=>{ if(el.type==='checkbox') el.checked=false; else el.value=''; });
         $('#loginModal').scrollTop=0;
       }).catch(()=>kgErr('Koneksi terputus. Coba lagi atau hubungi admin.'))
@@ -1657,7 +1657,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
               ${(B.jadwal || []).length ? B.jadwal.map(j => `<div class="bp-tgl"><span>${fmtTgl(j.mulai)}</span><span style="font-weight:600;">${jam(j.mulai)}</span></div>`).join('') : (BERANDA ? '<div class="bp-tgl"><span>Jadwal berikutnya segera diumumkan</span></div>' : '<div class="bp-skel" style="height:44px;opacity:.4;margin-top:8px"></div>')}
               <div style="font-size:12.5px;margin-top:10px;">Ada rekaman, bisa diputar ulang.</div>
             </div>
-            <div class="bp-kartu"><h3 style="color:#0b6b3d;margin:0 0 10px">Kelas MadrasaTech Academy</h3><span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><span>Harga acuan <s>Rp229.231</s></span><span style="background:#cbf9e7;color:#07563e;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap">Diskon 35%</span></span><div class="bp-harga">Rp149.000</div><p>Isi data peserta, lalu hubungi admin melalui WhatsApp untuk mendapatkan petunjuk pembayaran.</p><button class="bp-btn hijau" onclick="bukaMandiri()">Daftar kelas</button></div>
+            <div class="bp-kartu"><h3 style="color:#0b6b3d;margin:0 0 10px">Kelas MadrasaTech Academy</h3><span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><span>Harga acuan <s>Rp229.231</s></span><span style="background:#cbf9e7;color:#07563e;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap">Diskon 35%</span></span><div class="bp-harga">Rp149.000</div><p>Isi formulir, lalu minta tautan pembayaran Lynk.id melalui WhatsApp admin.</p><button class="bp-btn hijau" onclick="bukaMandiri()">Daftar kelas</button></div>
           </div>
           <div class="bp-aksi" style="margin-top:16px;">
           </div>
@@ -1699,7 +1699,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         <section class="bp-sec bp-rv bp-faq" id="bpFaq"><div class="bp-wrap" style="max-width:820px;">
           <div class="bp-kicker">TANYA JAWAB</div><h2>Pertanyaan yang Sering Ditanyakan</h2>
           <details><summary>Harus bisa coding dulu?</summary><p>Tidak. Kelas dirancang untuk guru dan pemula. Anda menceritakan kebutuhan aplikasi, AI membantu menulis kodenya, dan kami dampingi langkah demi langkah.</p></details>
-            <details><summary>Berapa biaya kelas?</summary><p>Harga kelas Rp149.000 per peserta. Setelah mengisi formulir, simpan nomor referensi untuk konfirmasi pembayaran kepada admin.</p></details>
+            <details><summary>Berapa biaya kelas?</summary><p>Harga kelas Rp149.000 per peserta. Simpan nomor referensi dan minta tautan Lynk.id melalui WhatsApp admin. Jika nominal berbeda, hubungi admin sebelum membayar.</p></details>
           <details><summary>Kapan Bootcamp Zoom dimulai?</summary><p>Tiga sesi setiap Sabtu pukul 19.45 WIB: 26 Desember 2026, 2 Januari 2027, dan 9 Januari 2027. Semua sesi direkam dan bisa diputar ulang di aplikasi kelas.</p></details>
           <details><summary>Bisa belajar lewat HP?</summary><p>Materi dan aplikasi kelas bisa dibuka di HP. Untuk praktik membuat aplikasi, laptop paling nyaman, tetapi HP sudah cukup untuk mulai.</p></details>
           <details><summary>Apakah akun dan data saya aman?</summary><p>Kami tidak pernah meminta password akun Google Anda. Aplikasi yang Anda buat tersimpan di Google Sheets dan Apps Script milik Anda sendiri.</p></details>
@@ -6288,7 +6288,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       <div id="gratisView" style="display:none;">
         <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><span>Harga acuan <s>Rp229.231</s></span><span style="background:#cbf9e7;color:#07563e;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap">Diskon 35%</span></span><div class="rg-kicker">KELAS MTA · Rp149.000</div>
         <h3 id="kgJudul">Pendaftaran kelas</h3>
-        <div id="kgForm"><p class="kg-sisa">Isi data peserta untuk mendapatkan nomor referensi. Petunjuk pembayaran tersedia melalui WhatsApp admin.</p>
+        <div id="kgForm"><p class="kg-sisa">Isi data peserta untuk mendapatkan nomor referensi. Setelah itu, minta tautan pembayaran Lynk.id melalui WhatsApp admin.</p>
           <label for="kgName">Nama Lengkap * <small>(dipakai di sertifikat)</small></label>
           <input type="text" id="kgName" placeholder="Contoh: Ahmad Fauzi, S.Pd">
           <label for="kgProf">Profesi *</label>
@@ -6300,7 +6300,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         </div>
         <div id="temanHasil" style="display:none" role="status">
           <p id="temanStatus"></p>
-          <a id="temanWa" class="btn" style="display:block;text-align:center" target="_blank" rel="noopener">Lanjut ke WhatsApp admin ↗</a>
+          <a id="temanWa" class="btn" style="display:block;text-align:center" target="_blank" rel="noopener">Minta tautan Lynk.id via WhatsApp ↗</a>
           <button type="button" class="btn secondary" onclick="gratisKeKode()">Sudah punya kode akses</button>
         </div>
         <div id="kgError" class="rg-error" style="display:none;"></div>
@@ -6388,8 +6388,8 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         <div class="cd-ringkas"><b>Pendaftaran kelas MTA</b>Siapkan email aktif dan nomor WhatsApp.</div>
         <ol>
           <li><h4>Isi 4 data dan kirim</h4><p>Nama lengkap, profesi, email (jadi akun login) dan nomor WhatsApp. Tekan <b>Kirim pengajuan</b>.</p></li>
-          <li><h4>Simpan nomor referensi, lalu hubungi admin</h4><p>Muncul nomor referensi yang diawali <b>MD-</b>. Tekan <b>Lanjut ke WhatsApp admin</b> dan kirim pesannya.</p></li>
-          <li><h4>Bayar Rp149.000</h4><p>Admin mengirim petunjuk pembayaran lewat WhatsApp. Setelah membayar, kirim bukti bayar beserta nomor referensi ke admin.</p></li>
+          <li><h4>Simpan nomor referensi, lalu hubungi admin</h4><p>Muncul nomor referensi yang diawali <b>MD-</b>. Tekan <b>Minta tautan Lynk.id via WhatsApp</b> dan kirim pesannya.</p></li>
+          <li><h4>Bayar Rp149.000</h4><p>Buka tautan Lynk.id yang diberikan admin. Pastikan nama kelas dan harga sesuai. Gunakan email pendaftaran. Kirim bukti pembayaran dan nomor referensi ke admin. Jika sudah membayar, jangan bayar lagi.</p></li>
           <li><h4>Terima kode akses dan buat akun</h4><p>Setelah dana masuk, kode akses dan link pendaftaran dikirim lewat WhatsApp. Buka link, isi data dengan <b>email yang sama</b>, buat PIN, lalu masukkan kode.</p></li>
           <li><h4>Masuk dan ikut Zoom</h4><p>Masuk dengan email dan PIN. Link Zoom ada di menu <b>Bootcamp &amp; Jadwal</b>.</p></li>
         </ol>
