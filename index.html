@@ -2425,13 +2425,19 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       panel.id='mtaStudio';panel.className='card';
       panel.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;padding:16px;background:#093d30;color:white;border-radius:16px';
       panel.innerHTML='<div style="flex:1;min-width:145px"><b>Studio MTA</b><div style="font-size:13px;color:#ceebdd">Teleprompter · Rekaman · Video TTS</div></div><button type="button" style="background:#ffe48d;color:#302505;border:0;padding:12px 18px;border-radius:12px;cursor:pointer;font-weight:bold">Buka Studio ↗</button>';
-      panel.querySelector('button').onclick=()=>{
+      const social=document.createElement('button');
+      social.id='mtaSocialLaunch';social.type='button';social.textContent='Social Media Studio ↗';
+      social.style.cssText='background:#45e1bb;color:#061126;padding:12px 17px;border:0;border-radius:12px;font-weight:bold;cursor:pointer';
+      panel.append(social);
+      const launchStudio=(mode)=>{
         if(!SESSION_TOKEN||CURRENT_USER!==account||account.role!=='admin')return;
         const form=document.createElement('form'),field=document.createElement('input');
-        form.action='https://mta-studio-enep.vercel.app/api/studio';form.method='post';form.target='_blank';form.rel='noopener';
+        form.action='https://mta-studio-enep.vercel.app/api/studio'+(mode==='social'?'?social=1':'');form.method='post';form.target='_blank';form.rel='noopener';
         field.type='hidden';field.name='token';field.value=SESSION_TOKEN;
         form.append(field);document.body.append(form);form.submit();form.remove();
       };
+      panel.querySelector('button').onclick=()=>launchStudio('record');
+      social.onclick=()=>launchStudio('social');
       container.prepend(panel);
     }
 
