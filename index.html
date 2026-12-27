@@ -1231,7 +1231,7 @@ if (location.hostname.indexOf('googleusercontent') < 0 && location.hostname.inde
       .main-content > .top-header, .main-content > #pageContainer { max-width:1360px; margin-left:auto; margin-right:auto; }
     }
   </style>
-<script src="mta-showcase.js?v=145wa"></script>
+<script src="mta-showcase.js?v=199coret"></script>
 <style>mta-showcase{display:block;scroll-margin-top:72px}#berandaPublik .bp-top{background:#061126}#berandaPublik .bp-top .bp-btn.kuning{background:#ffcf47;color:#061126}</style>
 </head>
 <body>
@@ -1657,7 +1657,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
               ${(B.jadwal || []).length ? B.jadwal.map(j => `<div class="bp-tgl"><span>${fmtTgl(j.mulai)}</span><span style="font-weight:600;">${jam(j.mulai)}</span></div>`).join('') : (BERANDA ? '<div class="bp-tgl"><span>Jadwal berikutnya segera diumumkan</span></div>' : '<div class="bp-skel" style="height:44px;opacity:.4;margin-top:8px"></div>')}
               <div style="font-size:12.5px;margin-top:10px;">Ada rekaman, bisa diputar ulang.</div>
             </div>
-            <div class="bp-kartu"><h3 style="color:#0b6b3d;margin:0 0 10px">Kelas MadrasaTech Academy</h3><span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><span>Harga acuan <s>Rp223.077</s></span><span style="background:#cbf9e7;color:#07563e;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap">Diskon 35%</span></span><div class="bp-harga">Rp145.000</div><p>Isi formulir, lalu minta tautan pembayaran Lynk.id melalui WhatsApp admin.</p><button class="bp-btn hijau" onclick="bukaMandiri()">Daftar kelas</button></div>
+            <div class="bp-kartu"><h3 style="color:#0b6b3d;margin:0 0 10px">Kelas MadrasaTech Academy</h3><span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><s>Rp199.000</s></span><div class="bp-harga">Rp145.000</div><p>Isi formulir, lalu minta tautan pembayaran Lynk.id melalui WhatsApp admin.</p><button class="bp-btn hijau" onclick="bukaMandiri()">Daftar kelas</button></div>
           </div>
           <div class="bp-aksi" style="margin-top:16px;">
           </div>
@@ -1800,7 +1800,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
         const img = String(x.gambar || '').indexOf('https:') === 0 ? x.gambar : '';
         const segera = /segera/i.test(x.badge);
         const status = x.gratisMember ? '<b class="ok">● Gratis untuk member</b>' : segera ? '<b class="wt">● Segera hadir</b>' : '<b class="ok">● Tersedia</b>';
-        const harga = x===kelas ? '<span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><span>Harga acuan <s>Rp223.077</s></span><span style="background:#cbf9e7;color:#07563e;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap">Diskon 35%</span></span><b>Rp145.000</b>' : x.harga > 0 ? `Mulai <b>${rpBp(x.harga)}</b>${x.hargaCoret > x.harga ? `<s>${rpBp(x.hargaCoret)}</s>` : ''}` : x.gratisMember ? '<b>Gratis</b>' : '<b style="font-size:14px;">Harga sesuai kebutuhan</b>';
+        const harga = x===kelas ? '<span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><s>Rp199.000</s></span><b>Rp145.000</b>' : x.harga > 0 ? `Mulai <b>${rpBp(x.harga)}</b>${x.hargaCoret > x.harga ? `<s>${rpBp(x.hargaCoret)}</s>` : ''}` : x.gratisMember ? '<b>Gratis</b>' : '<b style="font-size:14px;">Harga sesuai kebutuhan</b>';
         const tombol = x===kelas ? '<button type="button" class="pl" onclick="bukaMandiri()">Daftar kelas</button>' : x.gratisMember ? '<button type="button" class="pl" onclick="berandaDaftar()">Daftar untuk unduh</button>'
           : x.link ? `<a class="pl" href="${escapeHtml(safeLink(x.link))}" target="_blank" rel="noopener">${x.harga > 0 ? 'Pilih paket' : 'Pesan via WA'}</a>` : '';
         return `<div class="bp-prod">
@@ -6286,7 +6286,7 @@ function urutBatch_(a,b){return nomorBatch_(a)-nomorBatch_(b);}
       </div>
 
       <div id="gratisView" style="display:none;">
-        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><span>Harga acuan <s>Rp223.077</s></span><span style="background:#cbf9e7;color:#07563e;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap">Diskon 35%</span></span><div class="rg-kicker">KELAS MTA · Rp145.000</div>
+        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:normal;text-transform:none"><s>Rp199.000</s></span><div class="rg-kicker">KELAS MTA · Rp145.000</div>
         <h3 id="kgJudul">Pendaftaran kelas</h3>
         <div id="kgForm"><p class="kg-sisa">Isi data peserta untuk mendapatkan nomor referensi. Setelah itu, minta tautan pembayaran Lynk.id melalui WhatsApp admin.</p>
           <label for="kgName">Nama Lengkap * <small>(dipakai di sertifikat)</small></label>
